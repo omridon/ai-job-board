@@ -1,0 +1,46 @@
+# AI Job Board (demo)
+
+A personal job board that AI agents keep up to date, so a job seeker spends time on the best roles, not on searching.
+
+This repo holds the **demo**: the page code and **made-up sample data**. No real person, company pipeline, CV or recruiter is in it.
+
+Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
+
+## How it works (one line per step)
+
+1. **Collect** - scheduled AI tasks read job sites, company career pages (ATS feeds), email job alerts and WhatsApp groups 4 times a day.
+2. **Stage** - every new lead lands in one inbox table (a Notion database). Many writers, one reader.
+3. **Check** - one task opens each lead in a real browser, checks it is still live, removes duplicates and scores the fit against the CV.
+4. **Serve** - only that one task writes to the board: a single web page plus one JSON data file.
+5. **Analyze** - the same JSON loads into DuckDB for SQL: funnel by status, CV match, which sources pay off.
+
+## Where things live
+
+| Part | Where | Notes |
+|---|---|---|
+| Board page | `board/index.html` | One self-contained HTML file. Hosted as a Claude artifact. |
+| Board data | `board/data/snapshot.json` | The single source of truth the page reads. Demo data here. |
+| Lead inbox (staging) | Notion database | Not in this repo. |
+| Agents and schedules | Claude scheduled tasks | Cloud tasks for APIs and email; one browser task on the owner's PC. |
+| Analytics DB | `db/` (DuckDB) | Built from the JSON with `db/build_duckdb.py`. |
+
+## Run the DuckDB part
+
+```
+pip install duckdb
+python db/build_duckdb.py board/data/snapshot.json db/demo_job_board.duckdb
+duckdb db/demo_job_board.duckdb < db/queries.sql
+```
+
+Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
+
+## Rules the agents follow
+
+- Read only on job sites. Agents never apply, message or connect. The person sends every CV.
+- A role is "ready" only after a live check in a browser in the same run.
+- The CV match counts only true facts from the CV. A gap stays a gap.
+- Real data stays private. The public demo uses sample data only.
+
+## Status
+
+Demo version 2026-12-21. Built with Claude.

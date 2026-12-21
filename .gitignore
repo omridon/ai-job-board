@@ -1,0 +1,5 @@
+# never commit real data or local databases built from it
+*.duckdb
+!db/demo_job_board.duckdb
+private/
+real_*.json

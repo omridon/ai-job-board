@@ -1,0 +1,1037 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cosearch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}.cosearch input{min-height:44px;min-width:min(420px,100%);background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:0 12px;font:inherit}
+.cotiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 12px}.cot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}.cot b{font-size:22px;color:var(--gold)}.cot span{color:var(--soft);font-size:15px}.cot i{color:var(--mute);font-size:14px;font-style:normal}.cot.bad b{color:var(--bad)}.cot.ok b{color:var(--ok)}.cot.warn b{color:var(--warn)}
+.coins p{margin:6px 0;padding:10px 14px;border-radius:10px;background:var(--panel);border-left:4px solid var(--line)}.coins p.bad{border-color:var(--bad)}.coins p.warn{border-color:var(--warn)}.coins p.ok{border-color:var(--ok)}
+.cotab{width:100%;border-collapse:collapse;font-size:16px}.cotab th,.cotab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.cotab small{color:var(--mute)}.cop{display:inline-block;padding:2px 8px;border-radius:8px;border:1px solid var(--line);font-size:14px}.cop.bad{color:var(--bad);border-color:var(--bad)}.cop.ok{color:var(--ok);border-color:var(--ok)}.cop.warn{color:var(--warn);border-color:var(--warn)}.cop.mute{color:var(--mute)}
+nav.sec button{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:500;cursor:pointer}
+nav.sec button:hover,nav.sec button:focus-visible{border-color:var(--gold);outline:none}nav.sec button.on{background:var(--gold);color:#050c20;border-color:var(--gold);font-weight:600}
+nav.sec button i{font-style:normal;font-size:13px;opacity:.75}nav.sec button i:empty{display:none}
+main>section{display:none}main>section.act{display:block}
+.dbl{font-size:20px;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;margin:10px 0 14px}
+button.dtile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}button.dtile:hover,button.dtile:focus-visible{border-color:var(--gold)}
+tr.hot td{color:var(--bad);font-weight:600}.coins p.mute{border-color:var(--mute)}button.lk{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline}
+@media(max-width:640px){nav.sec button{white-space:nowrap;flex:0 0 auto}}
+.mflow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}.mflow span{flex:0 0 auto;max-width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}.mflow b{color:var(--gold);flex:0 0 auto}
+.mapgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}button.mapc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}button.mapc:hover,button.mapc:focus-visible{border-color:var(--gold)}
+.mapc b{font:700 20px "Libre Baskerville",Georgia,serif;color:var(--gold)}.mapc em{font-style:normal;font-weight:600}.mapc span{color:var(--soft);font-size:15px}.mapc u{text-decoration:none;color:var(--mute)}
+.scroll{overflow-x:auto;max-width:100%}
+.seg{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px;margin:8px 0 12px}.seg i{display:block;min-width:4px}
+.seg .cv,.fz.cv .fg i{background:var(--bad)}.seg .hu,.fz.hu .fg i{background:var(--ok)}.seg .wa,.fz.wa .fg i{background:var(--warn)}.seg .ot,.fz.ot .fg i{background:var(--mute)}
+.fzs{display:flex;flex-direction:column;gap:6px}button.fz{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(60px,1fr) 200px;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid transparent;width:100%}
+button.fz:hover,button.fz:focus-visible{border-color:var(--gold);background:var(--panel2)}.fz .fl,.fz .fv{display:flex;flex-direction:column;gap:1px}.fz small{color:var(--soft);font-size:14px;line-height:1.3}.fz .fv{text-align:right}.fz .fv b{font-size:22px;color:var(--gold)}
+.fz .fg{display:block;height:12px;border-radius:6px;background:var(--panel2);overflow:hidden}.fz .fg i{display:block;height:100%;border-radius:6px}
+h4.fh{font:700 17px "Libre Baskerville",Georgia,serif;margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.dgp{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.dgp .pill[aria-pressed="true"]{background:var(--gold);color:#050c20;border-color:var(--gold)}
+table.dgt{width:100%;border-collapse:collapse}table.dgt th,table.dgt td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}table.dgt th:first-child,table.dgt td:first-child{text-align:left}table.dgt th{cursor:pointer;color:var(--soft);font-weight:600}table.dgt tr:hover td{background:var(--panel2)}
+.cotiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:640px){button.fz{grid-template-columns:1fr auto}.fz .fg{grid-column:1/-1;order:3}}
+#dashbox .grid2{align-items:start}
+.tw{overflow-x:auto;max-width:100%}
+@media(max-width:640px){.cotiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dbl{font-size:18px}}
+.seg .gh,.fz.gh .fg i{background:#b48cff}
+table.ght{width:100%;border-collapse:collapse}table.ght th,table.ght td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}table.ght th{cursor:pointer;color:var(--soft);font-weight:600;white-space:nowrap}table.ght td.n{white-space:nowrap}table.ght tr:hover td{background:var(--panel2)}table.ght small{color:var(--mute)}
+.ght .btn{min-height:36px;padding:0 12px;font-size:15px;white-space:nowrap}.ght .acts{display:flex;gap:6px;flex-wrap:wrap}
+.gcl{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.gcl select,.gcl input{min-height:36px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:0 8px;font:inherit;font-size:15px}.gcl input{flex:1 1 140px;min-width:120px}
+.pmwrap{overflow-x:auto;border-radius:28px}.pmbox{position:relative;min-width:860px}.pmap{display:block;width:100%;height:auto;font-family:inherit}
+.pmap .st{cursor:pointer;outline:none}.pmap .st .pool{stroke:#fff;stroke-width:6;transition:transform .15s;transform-box:fill-box;transform-origin:center}.pmap .st:hover .pool,.pmap .st:focus-visible .pool,.pmap .st.on .pool{transform:scale(1.12);stroke:#0b1b3f}
+.pmap .sh{fill:#0b1b3f;opacity:.18}.pmap .em{font-size:40px}.pmap .pl{font-size:17px;font-weight:800;fill:#0b1b3f}.pmap .tb{font-size:13px;font-weight:600;fill:#4a5a7a}.pmap .nb{font-size:15px;font-weight:800;fill:#ffd166}
+.pmap .flow2{animation:pmflow 2.2s linear infinite}@keyframes pmflow{to{stroke-dashoffset:-64}}@media(prefers-reduced-motion:reduce){.pmap .flow2{animation:none}}
+.pmpop{position:absolute;z-index:5;width:300px;background:#fff;color:#0b1b3f;border-radius:18px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35);border:4px solid var(--pc,#3aa9f5)}
+.pmpop b{display:block;font:800 20px "Libre Baskerville",Georgia,serif}.pmpop em{display:block;font-style:normal;font-weight:700;margin:4px 0}.pmpop span{display:block;font-size:15px;color:#33415f}
+.pmpop .row{display:flex;gap:8px;margin-top:10px}.pmpop button{min-height:40px;border-radius:20px;border:0;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}.pmpop .go{background:#0b1b3f;color:#ffd166}.pmpop .x{background:#e8edf7;color:#0b1b3f}
+details.mwords{margin-top:14px}details.mwords summary{cursor:pointer;font-weight:600;min-height:32px}
+table.dgt tr.none td{color:var(--mute);font-style:italic}
+.gscore{display:inline-block;min-width:44px;text-align:center;font-weight:800;font-size:18px;border-radius:12px;padding:3px 8px}.gs-hi{background:#ff6b6b;color:#1a0505}.gs-mid{background:#ffd166;color:#2a1d00}.gs-lo{background:#4dd0a8;color:#032119}.gwhy{display:block;max-width:220px;opacity:.8}.gnone{display:inline-block;padding:6px 12px;border:1px dashed #5a6b8f;border-radius:18px;font-size:14px;opacity:.85}
+@media(max-width:700px){nav.sec{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}nav.sec>*{flex:0 0 auto}#jobs table.gen{display:block;max-width:100%;overflow-x:auto}#jobs .tabs,#jobs .chips{flex-wrap:wrap}}
+@media(max-width:700px){html,body{overflow-x:clip}}
+nav.sec{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:4px;scrollbar-width:thin}nav.sec button{min-height:38px!important;padding:0 11px!important;font-size:14.5px;white-space:nowrap;flex:0 0 auto}
+.tabx{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:8px}.tabsm{min-height:34px;padding:0 10px;border-radius:17px;border:1px dashed var(--line);background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}.tabsm.on{border-style:solid;border-color:var(--gold);color:var(--gold)}.tabsm .n{opacity:.7;font-size:13px}
+details.filt{margin:8px 0 12px;padding:8px 14px}details.filt>summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px}
+.pill.fu{cursor:default}
+th.srt{cursor:pointer;user-select:none}th.srt:hover{text-decoration:underline}
+.cohead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.cohead .btn{min-height:36px;padding:0 12px;font-size:14px}
+.tblw{overflow-x:auto}.rtbl{width:100%;border-collapse:collapse;font-size:15px}.rtbl th,.rtbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.rtbl th{color:var(--soft);font-weight:600}.rtbl a{color:var(--gold)}
+.demotag{background:#ffd166;color:#0b1b3f;border-radius:8px;padding:1px 8px;font-size:.6em;vertical-align:middle;margin-left:6px}.demobar{background:#ffd166;color:#0b1b3f;padding:10px 16px;font-size:15px;line-height:1.4;text-align:center}
+</style>
+<title>AI Job Board - Demo</title>
+<meta name="claude:search" content="A job-search tracking board. It lists job openings by status: to send, applied, interviewing, parked and closed. Each role shows a fit label, a CV match score, the gaps against the job, and a CV file to download. It has filter chips, a card view, a table view and notes per role. Also called a job tracker or an application pipeline board.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One page, three floors: NOW (what to do), JOBS (the list), SCREENING (why outcomes happen).
+   Navy and gold. Colour always carries a text label. */
+:root{color-scheme:dark;--bg:#050c20;--panel:#0c1a3b;--panel2:#10224c;--line:#2a4278;--ink:#f5f1e6;--soft:#c0c7d1;--gold:#d4af37;--dusk:#5e7bb5;--ok:#8fe0ae;--warn:#f0b45a;--bad:#ff8a8a;--mute:#9aa3b2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:var(--gold)}
+.wrap{max-width:1680px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:#050c20;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-top:8px;padding-bottom:8px}
+.brand{font:700 22px "Libre Baskerville",Georgia,serif;margin-right:auto}
+nav.sec{display:flex;gap:6px;flex-wrap:wrap}
+nav.sec a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+nav.sec a:hover,nav.sec a:focus-visible{border-color:var(--gold);outline:none}
+section{padding:26px 0 10px}
+h2{font:700 clamp(24px,3vw,32px)/1.15 "Libre Baskerville",Georgia,serif;margin:0 0 4px}
+h3{font:700 20px/1.2 "Libre Baskerville",Georgia,serif;margin:0 0 8px}
+.lede{color:var(--soft);margin:0 0 12px;max-width:75ch}
+.fresh{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;font-size:15px}
+.fresh span{border:1px solid var(--line);border-radius:12px;padding:2px 10px;color:var(--soft)}
+.fresh b{color:var(--ink);font-weight:500}.fresh .no b{color:var(--warn)}
+/* NOW */
+.alerts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.alert{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.alert.hot{border-left-color:var(--bad)}.alert.calm{border-left-color:var(--dusk)}
+.alert .k{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.alert.hot .k{color:var(--bad)}.alert.calm .k{color:var(--soft)}
+.alert p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px}
+.btn:hover{border-color:var(--gold)}.btn.main{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
+.btn.ghost{color:var(--soft);border-style:dashed}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.pill:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.bar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* JOBS */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tab{min-height:46px;padding:0 16px;border-radius:23px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-weight:500}
+.tab b{font:700 20px "Libre Baskerville",Georgia,serif;margin-right:6px;color:var(--ink)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tab.on b{color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 320px;min-height:46px;font:17px "Public Sans",sans-serif;padding:0 14px;border-radius:23px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+select{min-height:46px;font:16px "Public Sans",sans-serif;padding:0 12px;border-radius:23px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.gl{font-size:15px;color:var(--soft);margin-right:2px}.sep{width:14px}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip .n{color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--panel2);border-color:var(--gold)}
+.count{color:var(--soft);font-size:15px;margin:8px 0 0}
+.list{display:grid;gap:12px;margin-top:10px}
+@media(min-width:1300px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.card.flash{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.co{font:700 22px/1.2 "Libre Baskerville",Georgia,serif}
+.ti{color:var(--soft)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:15px;padding:3px 10px;border-radius:12px;border:1px solid var(--dusk);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.warn{border-color:var(--warn);color:var(--warn)}.pill.bad{border-color:var(--bad);color:var(--bad)}.pill.mute{border-color:var(--mute);color:var(--mute)}
+.pill.flat{cursor:default}
+.next b,.why b{color:var(--gold);font-weight:600}
+details.more{border-top:1px solid var(--line);padding-top:6px}
+details.more summary{cursor:pointer;color:var(--soft);min-height:32px;font-size:16px}
+details.more[open] summary{color:var(--ink)}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:15px}
+.kv span{border:1px solid var(--line);border-radius:12px;padding:2px 10px;color:var(--soft)}.kv b{color:var(--ink);font-weight:500}
+.note{color:var(--soft);font-size:16px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:15px}
+td.c{text-align:center;white-space:nowrap}
+.y{color:var(--ok)}.n0{color:var(--bad)}
+.tw{overflow-x:auto}
+.adj{margin:8px 0 0;padding-left:20px}.adj li{margin:4px 0}
+.route{background:var(--panel2);border:1px solid var(--gold);border-radius:12px;padding:10px 12px}
+.rnote{flex:1;min-width:240px;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--soft)}
+.lk{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline}
+/* SCREENING */
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.bars{display:grid;gap:6px}
+.bar{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:10px;align-items:center;min-height:40px;border-radius:8px;padding:0 6px}
+.bar:hover{background:var(--panel2)}.bar[aria-pressed=true]{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--gold)}
+.bar .t{font-size:16px}.bar .v{font:700 20px "Libre Baskerville",Georgia,serif}
+.bar .g{height:16px;background:#16295a;border-radius:8px;overflow:hidden}.bar .g i{display:block;height:100%;border-radius:8px;background:var(--dusk)}
+.bar.good .g i{background:var(--ok)}.bar.badb .g i{background:var(--bad)}.bar.wait .g i{background:var(--warn)}
+.bl{font-size:20px;margin:0 0 12px;max-width:80ch}.bl b{color:var(--gold)}
+.src{font-size:14px;color:var(--mute);margin-top:8px}
+.eye{display:grid;gap:10px}
+.cvline{background:#081433;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.cvline.gap{border-color:var(--warn);color:var(--warn)}
+ol.lev{margin:0;padding-left:22px}ol.lev li{margin:8px 0}
+footer{color:var(--mute);font-size:15px;padding:24px 0 60px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#toast button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--bg);background:transparent;color:var(--bg);font-weight:600;cursor:pointer}
+[hidden]{display:none!important}
+.btn.jd-full{border:2px solid #1f9a5d;background:rgba(31,154,93,.20)}.btn.jd-sum{border:2px solid #d98a10;background:rgba(217,138,16,.18)}.btn.jd-full:before,.btn.jd-sum:before{content:"";width:10px;height:10px;border-radius:50%;margin-right:8px;background:#1f9a5d}.btn.jd-sum:before{background:#d98a10}.list.tablemode{display:block!important}.cvp{border-radius:10px;padding:8px 12px;font-size:15px;margin:6px 0}.cvp.ok{background:rgba(143,224,174,.16);border:1px solid #8fe0ae}.cvp.todo{background:rgba(240,180,90,.14);border:1px dashed #f0b45a}.cvc{color:var(--soft);font-size:14px}.gaps{border-radius:10px;padding:8px 12px;font-size:15px;margin:6px 0;background:rgba(255,138,138,.10);border:1px solid #ff8a8a}.gaps.none{background:rgba(143,224,174,.10);border-color:#8fe0ae}.gaps ul{margin:6px 0 4px 18px;padding:0}.gaps li{margin:3px 0}.gaps .ask{color:var(--soft);font-size:14px}.cvp .row{margin-top:8px}.cvp.near{background:rgba(240,180,90,.14);border:1px solid #f0b45a}.card.tile.t-send{background:linear-gradient(90deg,rgba(143,224,174,.10),transparent 40%)}.card.tile.t-tailor{background:linear-gradient(90deg,rgba(240,180,90,.10),transparent 40%)}.card.tile.t-gap{background:linear-gradient(90deg,rgba(255,138,138,.10),transparent 40%)}.vt{display:inline-flex;gap:4px}.vt .btn.on{background:var(--ink);color:var(--bg)}
+table.jt{font-size:15px}table.jt th{position:sticky;top:0;background:var(--panel2);cursor:pointer;user-select:none;white-space:nowrap}
+table.jt tr.f th{cursor:default;padding:4px}table.jt tr.f input{width:100%;min-width:70px;min-height:32px;padding:2px 6px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px}
+table.jt tbody tr.r{cursor:pointer}table.jt tbody tr.r:hover td{background:rgba(255,255,255,.04)}table.jt tbody tr.r.open td{background:rgba(240,180,90,.08)}
+table.jt td{vertical-align:top}table.jt td.x{width:22px;color:var(--gold)}tr.xr>td{padding:6px 0 14px}
+tr.gh td{background:var(--panel2);font-weight:700;cursor:pointer}tr.gh td .n{color:var(--soft);font-weight:400}
+th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\25B2";opacity:1}th.srt.desc::after{content:"\00a0\25BC";opacity:1}
+.box>h3.tg,section>h2.tg{cursor:pointer}.box>h3.tg::before,section>h2.tg::before{content:"\25BE ";color:var(--gold)}.box.shut>h3.tg::before,section.shut>h2.tg::before{content:"\25B8 "}
+.box.shut>:not(h3){display:none!important}section.shut>:not(h2){display:none!important}
+@media(max-width:640px){body{font-size:17px}.brand{display:none}nav.sec{flex-wrap:nowrap;overflow-x:auto;width:100%}nav.sec a{white-space:nowrap;flex:0 0 auto}html{scroll-padding-top:66px}.bar{grid-template-columns:1fr auto}.bar .g{grid-column:1/-1;order:3}}
+
+/* Prospects and Channels (2026-12-14) */
+.big{font-size:22px;margin:4px 0 8px}.mut{color:var(--mute)}
+.pbars{display:grid;gap:6px;margin:8px 0 14px;max-width:900px}
+.pbar{display:grid;grid-template-columns:minmax(140px,240px) 1fr 48px;align-items:center;gap:10px;background:transparent;border:1px solid transparent;border-radius:10px;padding:4px 6px;color:var(--ink);text-align:left;cursor:pointer}
+.pbar.static{cursor:default}.pbar[aria-pressed=true]{border-color:var(--gold)}
+.pbar .pt{height:14px;background:var(--panel2);border-radius:7px;overflow:hidden}.pbar .pt i{display:block;height:100%;border-radius:7px}
+.pbar b{text-align:right}
+.ptab td,.ptab th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:16px;vertical-align:top}
+.ptab td.n{color:var(--mute)}.ptab td:nth-child(2),.ptab td:nth-child(6),.ptab td:nth-child(7),.ptab td.acts{white-space:nowrap}.ptab .acts a{margin-right:6px}
+.flow{display:grid;grid-template-columns:minmax(200px,1.2fr) 60px minmax(180px,1fr) 60px minmax(160px,.9fr);align-items:center;gap:6px;margin:12px 0 18px}
+.fcol{display:flex;flex-direction:column;gap:6px}.fh{font-weight:600;color:var(--gold);font-size:15px}
+.fnode{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.fnode.big2{display:block;font-size:16px;padding:10px 12px}
+.fpipe{position:relative;height:120px;display:flex;flex-direction:column;justify-content:space-around}
+.fpipe span{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--line) 0,var(--line) 40%,var(--gold) 50%,var(--line) 60%,var(--line) 100%);background-size:300% 100%;animation:flowx 2.4s linear infinite}
+.fpipe span:nth-child(2){animation-delay:.8s}.fpipe span:nth-child(3){animation-delay:1.6s}
+@keyframes flowx{from{background-position:100% 0}to{background-position:0 0}}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px;background:var(--mute)}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 0 rgba(143,224,174,.7);animation:pulse 1.8s infinite}.dot.warn{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,224,174,.7)}70%{box-shadow:0 0 0 8px rgba(143,224,174,0)}100%{box-shadow:0 0 0 0 rgba(143,224,174,0)}}
+@media (prefers-reduced-motion:reduce){.fpipe span,.dot.ok{animation:none}}
+.chg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.chc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.chc.ok{border-color:var(--ok)}
+.chh{display:flex;gap:8px;align-items:center;font-size:17px}.chk{font-size:14px;color:var(--soft);margin-top:4px}
+.chm{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.fpipe{height:24px;flex-direction:row}.fpipe span{width:3px;height:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">AI Job Board <span class="demotag">DEMO</span></div>
+  <nav class="sec" role="tablist" aria-label="Board tabs"><button type="button" role="tab" data-page="map">Map <i></i></button><button type="button" role="tab" data-page="canon">Profile <i></i></button><button type="button" role="tab" data-page="dash">Dashboard <i></i></button><button type="button" role="tab" data-page="now">Now <i></i></button><button type="button" role="tab" data-page="jobs">Jobs <i></i></button><button type="button" role="tab" data-page="prospects">Not sent yet <i></i></button><button type="button" role="tab" data-page="ghosts">Ghosts <i></i></button><button type="button" role="tab" data-page="company">Company <i></i></button><button type="button" role="tab" data-page="recruiters">Recruiters <i></i></button><button type="button" role="tab" data-page="channels">Channels <i></i></button><button type="button" role="tab" data-page="screen">Screening <i></i></button></nav>
+</div></header><div class="demobar">Demo with <b>fake companies and fake data</b>. It shows how my real AI job board works: agents collect jobs 4 times a day, score each one against my CV, and track every application until the loop is closed. Buttons are read-only here.</div>
+<main class="wrap">
+<section id="dash">
+  <h2>Dashboard</h2>
+  <p class="lede">Your job search as a funnel: how many you sent, how many answered, and where it stops.</p>
+  <div id="dashbox"></div>
+</section>
+
+<section id="now">
+  <h2>Now</h2>
+  <p class="lede" id="stamp">Loading the board...</p>
+  <div class="alerts" id="alerts"></div>
+  <div class="fresh" id="fresh" aria-label="How fresh each source is"></div>
+</section>
+
+<section id="recruiters">
+  <h2>LinkedIn recruiters</h2>
+  <p class="lede">Recruiters in my LinkedIn network, one row per profile. A contact list, not a job list.</p>
+  <div id="recbox"></div>
+  <p class="note">Status words: Contacted = proof of a message or call. Not contacted = checked, no contact. Not yet verified = no proof either way (no proof of contact is not proof of no contact). One row per profile link. Demo rows are made up: fake names, fake agencies, no real profiles.</p>
+</section>
+<section id="ghosts">
+  <h2>Ghosts: sent, then silence</h2>
+  <p class="lede">Applications with no answer for more than 14 days. Close each loop: follow up once, or close it as ghosted.</p>
+  <div id="ghostbox"></div>
+</section>
+
+<section id="company">
+  <h2>Company lookup</h2>
+  <p class="lede">One company, all its history: how many times you sent, when, how far you got, how fast they answered, and what to do next.</p>
+  <div id="cobox"></div>
+  <h2 style="margin-top:28px">Recruiting agencies</h2>
+  <p class="lede">Demo data: made-up agencies. One agency can hold many clients, so check before you send twice.</p>
+  <div id="agbox"></div>
+</section>
+
+<section id="jobs">
+  <h2>Jobs</h2>
+  <p class="lede">Send only at a CV match of 90 or more. Target 95. Below 90, the card says what to change.</p>
+  <details class="box" id="legend" open style="margin:8px 0 12px">
+    <summary style="cursor:pointer;font-weight:600;min-height:32px">What the colors mean (click to hide)</summary>
+    <div class="grid2" style="margin-top:10px">
+      <div><h3>Two numbers on every card</h3>
+        <p class="note"><b>Fit</b> = should I apply? It counts the job's must-haves you truly have. It is about you, not the CV page.</p>
+        <p class="note"><b>CV match</b> = will a recruiter see it in 7 seconds? It compares the job's top 5 requirements with the first 3 lines of your CV. It is about the page.</p>
+        <p class="note">So a role can be Fit 90 and CV match 78: you can do the job, but the CV does not show it fast enough yet.</p></div>
+      <div class="tw"><table>
+        <tr><th>Pill</th><th><span class="pill ok flat">Green</span></th><th><span class="pill warn flat">Amber</span></th><th><span class="pill bad flat">Red</span></th><th><span class="pill mute flat">Grey</span></th></tr>
+        <tr><td>CV match</td><td>Send as is (90+)</td><td>Tailor a 1-pager to reach 90+</td><td>Gap: under 90 even tailored</td><td>Not scored yet</td></tr>
+        <tr><td>Fit</td><td>80+, apply</td><td>70-79, apply with a referral</td><td>Under 70 or knock-out</td><td>Not scored</td></tr>
+        <tr><td>Background</td><td>New company</td><td>Applied there before</td><td>Same role before</td><td>Not checked</td></tr>
+        <tr><td>Posted</td><td>30 days or less</td><td>31-90 days</td><td>Over 90 days</td><td>Date not shown</td></tr>
+        <tr><td>Alert edge</td><td>-</td><td>Gold: this week</td><td>Red: act today</td><td>Blue: for your info</td></tr>
+      </table></div>
+    </div>
+    <p class="src">Every pill is a button: click it to show only that kind. Click again to undo. Gold buttons are the main action; dashed buttons are optional.</p>
+  </details>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search: company, title, note. Try fit:go, tag:green, age:fresh, gate:send, -lead" aria-label="Search the board">
+    <select id="sort" aria-label="Sort">
+      <option value="smart">Sort: best to send first</option><option value="new">Newest update</option><option value="score">Fit, high to low</option><option value="posted">Newest posting</option><option value="applied">Applied date</option><option value="co">Company A-Z</option>
+    </select>
+
+    <button class="btn ghost" id="clr" hidden>Clear filters</button>
+    <span class="vt" role="group" aria-label="View"><button class="btn" id="vtable" data-view="table">Table</button><button class="btn" id="vcards" data-view="cards">Cards</button></span>
+    <select id="grp" aria-label="Group rows"><option value="">Group: none</option><option value="status">Group: status</option><option value="company">Group: company</option><option value="reason">Group: close reason</option><option value="fit">Group: fit</option><option value="gate">Group: CV match gate</option><option value="source">Group: source</option><option value="cv">Group: CV version</option></select>
+    <span class="vt" id="xall" hidden><button class="btn ghost" data-xall="open">Open all</button><button class="btn ghost" data-xall="close">Close all</button></span>
+  </div>
+  <details class="box filt" id="filt"><summary>Filters <span id="filtn" class="n"></span></summary>
+    <div class="tools" style="margin-top:8px"><select id="cvf" aria-label="Filter by CV version"></select><select id="srcf" aria-label="Filter by source"></select></div>
+    <div class="chips" id="chips"></div>
+  </details>
+  <p class="count" id="qcount"></p>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="prospects">
+  <h2>Not sent yet</h2>
+  <p class="lede">Every prospect you have not sent to yet, in one list. Sort by when it was first seen or by score.</p>
+  <div id="pros"></div>
+</section>
+
+<section id="channels">
+  <h2>Channels</h2>
+  <p class="lede">Where your prospects come from, like connectors in a data pipeline. Each channel shows if it is flowing and what it brought.</p>
+  <div id="chan"></div>
+</section>
+
+<section id="screen">
+  <h2>Screening vs Outcomes</h2>
+  <p class="lede">Why the first screen says yes or no. Built from the same rows as the cards above, so the two always agree.</p>
+  <div id="scr"></div>
+</section>
+
+<section id="canon">
+  <h2>Profile: the one source of truth</h2>
+  <p class="count" id="canonUpd"></p>
+  <div class="grid2">
+    <div class="box"><h3>Who I am</h3><table class="gen"><tbody id="canonWho"></tbody></table></div>
+    <div class="box"><h3>Canon CV</h3><div id="canonCv"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box"><h3>What I am looking for</h3><div id="canonTgt"></div></div>
+    <div class="box"><h3>Rules every agent follows</h3><ol class="lev" id="canonRules"></ol></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h3>Definitions (semantic layer)</h3><p class="count">One meaning per word. Every tab, task and agent uses these.</p><div style="overflow-x:auto"><table class="gen"><thead><tr><th>Term</th><th>What it means</th><th>How it is computed</th><th>Base (who is counted)</th><th>Note</th></tr></thead><tbody id="canonDefs"></tbody></table></div></div>
+</section>
+<section id="rules">
+  <h2>Rules</h2>
+  <div class="grid2">
+    <div class="box"><h3>The send gate (your rule, 1 Dec)</h3>
+      <ol class="lev">
+        <li><b>Knock-outs first.</b> Years, place, language, level. One fail = do not apply, unless you have a referral.</li>
+        <li><b>Fit</b> answers "should I apply?". It counts what is true about you. Fit 80+ = apply. 70-79 = only with a referral. Under 70 = park.</li>
+        <li><b>7-second CV match</b> answers "is the CV ready for this job?". 90 = minimum to send. 95 = target.</li>
+        <li><b>Below 90:</b> the card lists the changes that reach 95. Only true facts. Reorder, use the job's own words, put the job title on top, add a real number.</li>
+        <li><b>Still below 90 after that?</b> The gap is real. Park it or find a referral.</li>
+      </ol></div>
+    <div class="box"><h3>How the CV match is scored (100 points)</h3>
+      <div class="tw"><table>
+        <tr><th>What the recruiter can see</th><th>Points</th></tr>
+        <tr><td>Must-haves proven by a CV bullet</td><td>50 x (proven / all)</td></tr>
+        <tr><td>Top 5 repeated requirements in the first 3 lines</td><td>4 each, max 20</td></tr>
+        <tr><td>The job's exact word used (same meaning only)</td><td>2 each, max 10</td></tr>
+        <tr><td>Each top-5 requirement has a number</td><td>2 each, max 10</td></tr>
+        <tr><td>Top line = the job title (a true equivalent)</td><td>10</td></tr>
+      </table></div>
+      <p class="src">Method: Tom's 5-3-1:1-# (meetup notes, 8 Nov) turned into points in the research brief of 1 Dec. A keyword-tool percent is never the score.</p></div>
+    <div class="box"><h3>Background tag</h3>
+      <div class="tw"><table>
+        <tr><td><span class="pill ok flat">New company</span></td><td>Never applied there. New company, new posting.</td></tr>
+        <tr><td><span class="pill warn flat">Same company, other role</span></td><td>You applied there before, for a different role.</td></tr>
+        <tr><td><span class="pill bad flat">Same role before</span></td><td>Same posting or same title before. Check first.</td></tr>
+      </table></div></div>
+    <div class="box"><h3>Who wins when sources disagree</h3>
+      <div class="tw"><table>
+        <tr><th>Field</th><th>Winner</th></tr>
+        <tr><td>Posting open or closed</td><td>Employer page, then LinkedIn badge</td></tr>
+        <tr><td>Applied</td><td>Your click here or a receipt mail, then the LinkedIn Applied list</td></tr>
+        <tr><td>Rejected</td><td>Rejection mail. "Silent 21 days" is a guess and says so</td></tr>
+        <tr><td>Interview time</td><td>Calendar</td></tr>
+        <tr><td>Park, not relevant, closed</td><td>Your click beats every agent</td></tr>
+      </table></div>
+      <p class="src">Sync runs on a schedule, not live. "Aligned" means: matches each source as of its last run, shown under Now.</p></div>
+  </div>
+  <div id="remote"></div>
+  <div id="res"></div>
+</section>
+<section id="map">
+  <h2>Map of the board</h2>
+  <p class="lede">Jobs flow like water. Tap a place to see what is there, then jump in.</p>
+  <div class="pmwrap"><div class="pmbox"><svg class="pmap" viewBox="0 0 1200 640" role="group" aria-label="Map of the board">
+<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8ec9a"/><stop offset="1" stop-color="#6fd08a"/></linearGradient></defs>
+<rect width="1200" height="640" rx="28" fill="url(#gr)"/>
+<ellipse cx="1060" cy="590" rx="200" ry="70" fill="#8fdf9c" opacity=".7"/><ellipse cx="150" cy="430" rx="170" ry="60" fill="#8fdf9c" opacity=".7"/>
+<path d="M700,172 C680,282 600,332 540,402 S380,502 300,470" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" opacity=".55"/><path d="M700,172 C680,282 600,332 540,402 S380,502 300,470" fill="none" stroke="#7fd4ff" stroke-width="34" stroke-linecap="round"/><path class="flow2" d="M700,172 C680,282 600,332 540,402 S380,502 300,470" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 22" opacity=".9"/>
+<path d="M110,125 C200,95 240,172 300,150 S430,60 500,110 S620,212 700,172 S860,70 930,120 S1090,240 1012,332 S900,442 800,470" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round" opacity=".55"/><path d="M110,125 C200,95 240,172 300,150 S430,60 500,110 S620,212 700,172 S860,70 930,120 S1090,240 1012,332 S900,442 800,470" fill="none" stroke="#3aa9f5" stroke-width="48" stroke-linecap="round"/><path class="flow2" d="M110,125 C200,95 240,172 300,150 S430,60 500,110 S620,212 700,172 S860,70 930,120 S1090,240 1012,332 S900,442 800,470" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 26" opacity=".9"/>
+<g transform="translate(60,300)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(180,330)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(120,520)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(420,260)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(450,560)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(640,560)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(880,260)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(1120,150)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(1130,480)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(960,560)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(230,60)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(620,40)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(1060,40)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g><g transform="translate(700,330)"><rect x="-4" y="6" width="8" height="18" rx="3" fill="#9c6b3f"/><circle r="18" fill="#3fae5a"/><circle cx="-8" cy="-6" r="10" fill="#59c774"/></g>
+<g transform="translate(300,62)"><rect x="-92" y="-22" width="184" height="40" rx="20" fill="#0b1b3f"/><text x="0" y="5" text-anchor="middle" fill="#ffd166" font-size="20" font-weight="800">START HERE &#8595;</text></g>
+<g transform="translate(1000,600)"><text text-anchor="middle" fill="#0b1b3f" font-size="17" font-weight="700" opacity=".75">Follow the river: 1 to 7. Side canal: 8 to 10.</text></g>
+<g class="st" data-st="channels" tabindex="0" role="button" aria-label="The Springs: the Channels tab" transform="translate(110,125)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#38c6d9"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🚰</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">The Springs</text><text class="tb" y="20" text-anchor="middle">Channels</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">1</text></g></g><g class="st" data-st="now" tabindex="0" role="button" aria-label="Start here: the Now tab" transform="translate(300,150)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#ffb347"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🚩</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Start here</text><text class="tb" y="20" text-anchor="middle">Now</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">2</text></g></g><g class="st" data-st="prospects" tabindex="0" role="button" aria-label="Launch Pool: the Not sent yet tab" transform="translate(500,110)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#7be495"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🎯</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Launch Pool</text><text class="tb" y="20" text-anchor="middle">Not sent yet</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">3</text></g></g><g class="st" data-st="jobs" tabindex="0" role="button" aria-label="The Big Slide: the Jobs tab" transform="translate(700,172)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#ff6f91"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🎢</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">The Big Slide</text><text class="tb" y="20" text-anchor="middle">Jobs</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">4</text></g></g><g class="st" data-st="ghosts" tabindex="0" role="button" aria-label="Ghost Lagoon: the Ghosts tab" transform="translate(930,120)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#b48cff"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">👻</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Ghost Lagoon</text><text class="tb" y="20" text-anchor="middle">Ghosts</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">5</text></g></g><g class="st" data-st="screen" tabindex="0" role="button" aria-label="Filter Falls: the Screening tab" transform="translate(1012,332)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#ffd166"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🔍</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Filter Falls</text><text class="tb" y="20" text-anchor="middle">Screening</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">6</text></g></g><g class="st" data-st="dash" tabindex="0" role="button" aria-label="Lookout Tower: the Dashboard tab" transform="translate(800,470)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#4dd0a8"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🗼</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Lookout Tower</text><text class="tb" y="20" text-anchor="middle">Dashboard</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">7</text></g></g><g class="st" data-st="recruiters" tabindex="0" role="button" aria-label="Lifeguard Hut: the Recruiters tab" transform="translate(1118,132)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#8fd3ff"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🛟</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Lifeguard Hut</text><text class="tb" y="20" text-anchor="middle">Recruiters</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">10</text></g></g><g class="st" data-st="company" tabindex="0" role="button" aria-label="History Island: the Company tab" transform="translate(540,402)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#ff9f6e"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">🏝</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">History Island</text><text class="tb" y="20" text-anchor="middle">Company</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">8</text></g></g><g class="st" data-st="canon" tabindex="0" role="button" aria-label="Home Harbor: the Profile tab" transform="translate(300,470)"><ellipse class="sh" cx="4" cy="52" rx="50" ry="10"/><circle class="pool" r="48" fill="#9ad0f5"/><circle r="38" fill="#fff" opacity=".28"/><text class="em" y="14" text-anchor="middle">⚓</text><g transform="translate(0,72)"><rect x="-78" y="-17" width="156" height="46" rx="14" fill="#fff"/><text class="pl" y="2" text-anchor="middle">Home Harbor</text><text class="tb" y="20" text-anchor="middle">Profile</text></g><g transform="translate(-40,-40)"><circle r="15" fill="#0b1b3f"/><text class="nb" y="5" text-anchor="middle">9</text></g></g>
+</svg><div class="pmpop" id="pmpop" hidden></div></div></div>
+  <details class="box mwords"><summary>Words on the board (what Fit, CV match and the labels mean)</summary><div class="scroll"><table><tr><th>Word</th><th>What it means</th><th>Where you see it</th></tr><tr><td><b>Fit</b></td><td>How well you match the job's must-haves. GO = 80 or more, CONDITIONAL = 70 to 79 (one fact to confirm), NO-GO = under 70.</td><td>Jobs</td></tr><tr><td><b>CV match</b></td><td>How well the CV for that job shows the fit in the first seconds, 0 to 100. The send gate is 90.</td><td>Jobs</td></tr><tr><td><b>To send</b></td><td>Checked live, fit is GO or CONDITIONAL, not sent yet.</td><td>Jobs</td></tr><tr><td><b>Applied</b></td><td>You sent it. A Gmail receipt or your click sets this.</td><td>Jobs</td></tr><tr><td><b>Interviewing</b></td><td>A human process is running.</td><td>Jobs</td></tr><tr><td><b>Parked</b></td><td>Seen, not for now (NO-GO, wrong place, or waiting on a fact).</td><td>Jobs</td></tr><tr><td><b>Closed</b></td><td>Rejected, role closed, or closed by you with a reason.</td><td>Jobs</td></tr><tr><td><b>New company</b></td><td>History label: you never applied there.</td><td>Jobs, Company</td></tr><tr><td><b>Same company, other role</b></td><td>History label: you applied there before, for a different role.</td><td>Jobs, Company</td></tr><tr><td><b>Same role before</b></td><td>History label: same posting or same title before. Do not re-apply.</td><td>Jobs, Company</td></tr><tr><td><b>Tailored one-pager</b></td><td>A one-page CV built for that ad. 'Closest one-pager' means it was built for another ad.</td><td>Jobs</td></tr><tr><td><b>Stopped at the CV screen</b></td><td>Rejected before any person spoke to you.</td><td>Dashboard, Screening, Company</td></tr><tr><td><b>Reached a human</b></td><td>A recruiter, HR or manager answered beyond an automatic mail.</td><td>Dashboard, Screening</td></tr><tr><td><b>Waiting</b></td><td>Sent, no first answer yet.</td><td>Dashboard, Screening</td></tr></table></div><p class="note">Who updates the board: the AI curator chat and its scheduled scans. You are the only one who sends applications.</p></details>
+</section>
+<footer id="foot"></footer>
+</main>
+<div id="toast" hidden role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+
+<script>
+{
+const TABS=[["ready","To send"],["progress","In progress"],["done","Closed"],["all","All"]];
+const TABX=[["remote","Remote abroad"],["applied","Applied"],["interviewing","Interviewing"],["parked","Parked"],["closed","Closed only"]];
+const TABKEYS=TABS.concat(TABX);
+const STL={ready:"To send",applied:"Applied",interviewing:"Interviewing",parked:"Parked",closed:"Closed"};
+const HIST={green:["New company","ok","Never applied there. New company, new posting."],yellow:["Applied there before","warn","Applied there before, for a different role."],red:["Same role before","bad","Same posting or same title before."],amber:["Earlier contact, not confirmed","warn","Gmail shows contact with this company, but the role or outcome is not confirmed."],none:["Background not checked","mute","No history check on record."]};
+const HCH=[["green","New company","#8fe0ae"],["yellow","Same company, other role","#f0b45a"],["red","Same role before","#ff8a8a"],["amber","Earlier contact, not confirmed","#e8c26a"],["none","Not checked","#9aa3b2"]];
+const FCH=[["go","Fit 80+","#8fe0ae"],["cond","Fit 70-79","#f0b45a"],["nogo","Fit under 70","#ff8a8a"],["none","Not scored","#9aa3b2"]];
+const ACH=[["fresh","Posted 30 days or less","#8fe0ae"],["old","31-90 days","#f0b45a"],["stale","Over 90 days","#ff8a8a"],["unknown","Age not shown","#9aa3b2"]];
+const TCH=[["analyst","Analyst","#8fe0ae"],["lead","Lead / head / manager","#7fb8ff"],["ds","Data scientist","#b48cff"],["eng","Data / BI engineer","#f0b45a"],["other","Other","#9aa3b2"]];
+const rtag=j=>{const t=String(j.title||"").toLowerCase();const an=/analy|insight|\bbi\b|intelligence|econom|monetiz|business performance|growth|data research|statistic/.test(t),ds=/scien|machine learning|\bml\b/.test(t);if(/engineer|developer|dataops|devops|architect/.test(t)&&!/analyst/.test(t))return "eng";if(/\blead(er)?\b|\bhead\b|manager|director|\bvp\b/.test(t)&&(an||ds||/data/.test(t)))return "lead";if(ds)return "ds";if(an||/data/.test(t))return "analyst";return "other"};
+const GCH=[["send","2-pager as is: 90+ (send)","#8fe0ae"],["tailor95","Tailored 1-pager: reaches 95+","#8fd0e0"],["tailor","Tailored 1-pager: reaches 90-94","#f0b45a"],["gap","Real gap: under 90 even tailored","#ff8a8a"],["unscored","Job text not read yet","#9aa3b2"]];
+const RSN={overqualified:"Overqualified for the role",underqualified:"Missing a must (under-qualified)",rejected_cv:"Rejected at the CV screen",rejected_interview:"Rejected after an interview",home_test:"Rejected after the home test",no_answer:"No answer (ghosted)",company_closed:"Company shut down or stopped hiring",role_filled:"Role closed or filled",no_longer_accepting:"No longer accepting (before I applied)",withdrew:"I withdrew",not_for_me:"Not for me (pay, location, level, domain)",duplicate:"Duplicate of another row",too_old:"Posting too old",real_gap:"Real gap I cannot close",wait_referral:"Waiting for a referral first",other:"Other (see note)",none:"No reason yet"};
+const RBY={ready:{closed:["no_longer_accepting","not_for_me","overqualified","underqualified","duplicate","other"],parked:["no_longer_accepting","too_old","not_for_me","real_gap","wait_referral","other"]},applied:{closed:["rejected_cv","no_answer","role_filled","overqualified","underqualified","withdrew","other"]},interviewing:{closed:["rejected_interview","home_test","overqualified","underqualified","role_filled","withdrew","other"]},parked:{closed:["no_longer_accepting","not_for_me","duplicate","other"],parked:["no_longer_accepting","too_old","not_for_me","real_gap","wait_referral","other"]},closed:{closed:["overqualified","underqualified","rejected_cv","rejected_interview","home_test","no_answer","role_filled","no_longer_accepting","withdrew","not_for_me","duplicate","other"]}};
+const RCOL={overqualified:"#b48cff",underqualified:"#ff8a8a",rejected_cv:"#ff8a8a",rejected_interview:"#f0b45a",home_test:"#f0b45a",no_answer:"#9aa3b2",role_filled:"#7fb8ff",no_longer_accepting:"#7fb8ff",withdrew:"#8fe0ae",not_for_me:"#8fe0ae",duplicate:"#9aa3b2",too_old:"#9aa3b2",real_gap:"#ff8a8a",wait_referral:"#f0b45a",other:"#9aa3b2",none:"#5b6470"};
+const rcode=j=>{const r=String(j.closed_reason||"").trim();if(RSN[r])return r;const t=r.toLowerCase();if(!t)return (j.status==="closed"||j.status==="parked")?"none":"";
+  if(/overqual/.test(t))return "overqualified";if(/knock-out|underqual|missing a must/.test(t))return "underqualified";if(/no longer/.test(t))return "no_longer_accepting";if(/no answer|ghost/.test(t))return "no_answer";if(/ended after interview/.test(t))return "rejected_interview";if(/home/.test(t))return "home_test";if(/reject/.test(t))return "rejected_cv";if(/filled|role closed/.test(t))return "role_filled";if(/too old/.test(t))return "too_old";if(/not for me|not relevant/.test(t))return "not_for_me";if(/withdr/.test(t))return "withdrew";if(/duplicate/.test(t))return "duplicate";return "other"};
+const RCH=()=>Object.keys(RSN).map(k=>[k,RSN[k],RCOL[k]]);
+const ROUTES=[["cold","Cold apply"],["referral","Referral"],["recruiter","Recruiter came to me"],["agency","Agency"]];
+let F={h:[],f:[],a:[],g:[],r:[],t:[],cv:"",src:""},sortBy="smart",q="",tab="ready";
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+try{const s=JSON.parse(LS.get("jb2_filters")||"null");if(s)for(const k of ["h","f","a","g","r","t"])if(Array.isArray(s[k]))F[k]=s[k];if(s){F.cv=s.cv||"";F.src=s.src||""}}catch(e){}
+sortBy=LS.get("jb2_sort")||"smart";
+let snooze={};try{snooze=JSON.parse(LS.get("jb2_snooze")||"{}")||{}}catch(e){}
+let viewR=LS.get("jb2_view_ready")||"cards",viewO=LS.get("jb3_view")||"cards",grpBy=LS.get("jb2_grp")||"",tsort={k:"",d:1},tfil={},openRows=new Set(),openGroups=new Set(),allGroupsOpen=true;
+let RECS=[],recF="",recQ="";let jobs=[],snap=[],dbDocs=[],meta={},db=null,readOnly=true,loaded=false,pick=null,rpick=null,scrF={k:"",v:""};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const days=d=>{const m=String(d||"").match(/^\d{4}-\d{2}-\d{2}/);if(!m)return null;const t=Date.parse(m[0]+"T12:00:00");return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)};
+const score=j=>{const m=String(j.fit||"").match(/\d+/);return m?+m[0]:null};
+const htag=j=>j.hist&&HIST[j.hist.tag]?j.hist.tag:"none";
+const ftag=j=>{const s=score(j),f=String(j.fit||"");if(/NO-GO|skip/i.test(f))return "nogo";if(s===null)return "none";return s>=80?"go":s>=70?"cond":"nogo"};
+const pAge=j=>days(j.posted);
+const atag=j=>{const n=pAge(j);return n===null?"unknown":n<=30?"fresh":n<=90?"old":"stale"};
+const gtag=j=>!j.align?"unscored":j.align.score>=90?"send":(j.align.ceiling||0)>=95?"tailor95":(j.align.ceiling||0)>=90?"tailor":"gap";
+const FU=j=>{const n=days(j.applied);if(n===null)return null;const t=new Date(j.applied);if(isNaN(t))return null;t.setDate(t.getDate()+14);return{hot:n>=14,d:t.toISOString().slice(0,10)}};
+const due=j=>j.status==="applied"&&(()=>{const n=days(j.applied);return n!==null&&n>=13&&n<=16})();
+const srcKey=j=>String(j.source||"not recorded").trim();
+const link=j=>/^https:\/\//.test(j.link||"")?j.link:"";
+function parseQ(raw){const out=[],re=/(-?)(?:(\w+):)?("([^"]*)"|\S+)/g;let m;raw=String(raw||"").trim();
+  while((m=re.exec(raw))){let key=(m[2]||"").toLowerCase(),val=(m[4]!=null?m[4]:m[3]).toLowerCase();if(!key&&val[0]==="#"&&val.length>1){key="tag";val=val.slice(1)}if(val)out.push({neg:m[1]==="-",key,val})}return out}
+const FITQ={go:"go",cond:"cond",conditional:"cond",nogo:"nogo","no-go":"nogo",none:"none"};
+const hay=j=>[j.company,j.title,j.note,j.next,j.source,j.cv,j.fit,j.hist&&j.hist.note,STL[j.status],j.route,j.cause_note,RSN[rcode(j)],j.closed_note].join(" ").toLowerCase();
+function matchOne(j,c){const v=c.val;switch(c.key){
+  case "tag":case "h":return htag(j)===v;
+  case "role":case "type":return rtag(j)===v;
+  case "status":case "s":return v==="due"?due(j):j.status===v;
+  case "fit":case "f":return ftag(j)===(FITQ[v]||v);
+  case "age":return atag(j)===v;
+  case "gate":case "g":return gtag(j)===v;
+  case "cv":return String(j.cv||"").toLowerCase().includes(v);
+  case "reason":case "r":return rcode(j)===v||String(RSN[rcode(j)]||"").toLowerCase().includes(v);
+  case "src":case "source":return String(j.source||"").toLowerCase().includes(v);
+  case "co":case "company":return String(j.company||"").toLowerCase().includes(v);
+  default:return hay(j).includes(c.key?c.key+":"+v:v)}}
+function base(skip){const qs=parseQ(q);return jobs.filter(j=>qs.every(c=>{const r=matchOne(j,c);return c.neg?!r:r})
+  &&(skip==="h"||!F.h.length||F.h.includes(htag(j)))&&(skip==="f"||!F.f.length||F.f.includes(ftag(j)))
+  &&(skip==="a"||!F.a.length||F.a.includes(atag(j)))&&(skip==="g"||!F.g.length||F.g.includes(gtag(j)))&&(skip==="r"||!F.r.length||F.r.includes(rcode(j)))&&(skip==="t"||!F.t.length||F.t.includes(rtag(j)))
+  &&(skip==="cv"||!F.cv||String(j.cv||"not verified")===F.cv)&&(skip==="src"||!F.src||srcKey(j)===F.src))}
+const isRem=j=>j.remote_intl===true||/^REMOTE ABROAD/.test(j.note||"");
+const inTab=(rows,k)=>k==="all"?rows:k==="progress"?rows.filter(j=>j.status==="applied"||j.status==="interviewing"):k==="done"?rows.filter(j=>j.status==="closed"||j.status==="parked"):k==="due"?rows.filter(due):k==="remote"?rows.filter(j=>isRem(j)&&j.status!=="closed"):rows.filter(j=>j.status===k);
+const filtersOn=()=>!!(q.trim()||F.t.length||F.h.length||F.f.length||F.a.length||F.g.length||F.r.length||F.cv||F.src);
+const saveF=()=>LS.set("jb2_filters",JSON.stringify(F));
+function clearF(){F={h:[],f:[],a:[],g:[],r:[],t:[],cv:"",src:""};q="";$("q").value="";saveF()}
+
+/* ---------- NOW ---------- */
+function alertsData(){const A=[];
+  jobs.filter(j=>j.status==="interviewing").forEach(j=>A.push({id:"iv-"+j.id,cls:"hot",k:"In process",t:`${j.company} - ${j.title}`,d:j.next||"Next step not set.",act:[["find",j.id,"Open card"]]}));
+  jobs.filter(j=>j.status==="ready"&&pAge(j)!==null&&pAge(j)<=2&&(score(j)||0)>=80&&htag(j)!=="red").sort((a,b)=>(score(b)||0)-(score(a)||0)).slice(0,2)
+    .forEach(j=>A.push({id:"fresh-"+j.id,cls:"hot",k:"Fresh posting",t:`${j.company} - ${j.title}`,d:`Posted ${pAge(j)===0?"today":pAge(j)+" day"+(pAge(j)===1?"":"s")+" ago"}. Fit ${score(j)}. Early applicants get seen first.`,act:[["find",j.id,"Open card"],link(j)?["href",link(j),"Open job"]:null]}));
+  const tl=jobs.filter(j=>j.status==="ready"&&/^tailor/.test(gtag(j)));if(tl.length)A.push({id:"tailor-"+tl.length,cls:"",k:"Tailored 1-pager needed",t:`${tl.length} role${tl.length===1?"":"s"} reach 90+ only with a tailored 1-pager`,d:"Open a card, then \"Why, background and sources\": it lists each change and its points.",act:[["gate","tailor95,tailor","Show them"]]});
+  const gp=jobs.filter(j=>j.status==="ready"&&gtag(j)==="gap");if(gp.length)A.push({id:"gap-"+gp.length,cls:"calm",k:"Real gaps",t:`${gp.length} role${gp.length===1?"":"s"} stay under 90 even with a tailored 1-pager`,d:"Park them, or apply only with a referral.",act:[["gate","gap","Show them"]]});
+  const us=jobs.filter(j=>j.status==="ready"&&!j.align);if(us.length)A.push({id:"unscored-"+us.length,cls:"calm",k:"Not compared yet",t:`${us.length} role${us.length===1?"":"s"} with no job text read`,d:`Ask the AI curator: "score the To send list".`,act:[["gate","unscored","Show them"]]});
+  const fu=jobs.filter(due);if(fu.length)A.push({id:"due-"+fu.map(j=>j.id).join("|").length+"-"+fu.length,cls:"",k:"Follow up",t:`${fu.length} application${fu.length===1?"":"s"} at 13-16 days`,d:fu.slice(0,6).map(j=>j.company).join(", ")+(fu.length>6?" and more":"")+". A short note now is on time.",act:[["tab","due","Show them"]]});
+  jobs.filter(j=>j.status==="ready"&&pAge(j)!==null&&pAge(j)>30).slice(0,3).forEach(j=>A.push({id:"old-"+j.id,cls:"",k:"Likely closed",t:`${j.company} - ${j.title}`,d:`Posted ${pAge(j)} days ago. Still open?`,act:[link(j)?["href",link(j),"Open job"]:null,["act",j.id+"|closed|no longer accepting","No longer accepting"]]}));
+  const red=jobs.filter(j=>j.status==="ready"&&htag(j)==="red");if(red.length)A.push({id:"red-"+red.length,cls:"",k:"Check first",t:`${red.length} To-send role${red.length===1?"":"s"} you applied to before`,d:red.map(j=>j.company).join(", ")+". Same role before: read the background.",act:[["tag","red","Show them"]]});
+  const sil=jobs.filter(j=>j.status==="applied"&&days(j.applied)!==null&&days(j.applied)>=21);if(sil.length)A.push({id:"silent-"+sil.length,cls:"calm",k:"Silent 21+ days",t:`${sil.length} application${sil.length===1?"":"s"} with no answer`,d:"Likely a quiet no (a guess, not a mail). Close them one by one or leave them.",act:[["tab","applied","Show Applied"]]});
+  const nr=jobs.filter(j=>j.status==="closed"&&rcode(j)==="none"&&days(j.closed)!==null&&days(j.closed)<=14);if(nr.length)A.push({id:"noreason-"+nr.length,cls:"calm",k:"Add a close reason",t:`${nr.length} role${nr.length===1?"":"s"} closed in the last 14 days with no reason`,d:"A reason feeds Screening vs Outcomes. Open Closed, filter No reason yet, tap Change reason.",act:[["tab","closed","Open Closed"]]});
+  const wk=jobs.filter(j=>j.status==="closed"&&days(j.closed)!==null&&days(j.closed)<=7);if(wk.length)A.push({id:"wk-"+wk.length,cls:"calm",k:"Closed this week",t:`${wk.length} closed in the last 7 days`,d:wk.slice(0,8).map(j=>j.company).join(", ")+(wk.length>8?" and more":"")+".",act:[["jump","screen","See why"]]});
+  const now=Date.now();return A.filter(a=>!(snooze[a.id]>now))}
+let showAllAlerts=false;
+function renderNow(){if(!loaded)return;const A=alertsData(),N=showAllAlerts?A.length:5;
+  $("alerts").innerHTML=(A.length?A.slice(0,N).map(a=>`<div class="alert ${a.cls}"><div class="k">${esc(a.k)}</div><p><b>${esc(a.t)}</b></p><p class="note" style="margin:0">${esc(a.d)}</p><div class="row">${a.act.filter(Boolean).map((x,i)=>x[0]==="href"?`<a class="btn${i===0?" main":""}" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[2])}</a>`:`<button class="btn${i===0?" main":""}" data-al="${x[0]}" data-v="${esc(x[1])}">${esc(x[2])}</button>`).join("")}<button class="btn ghost" data-snz="${esc(a.id)}" title="Hide this alert for 24 hours">Snooze 1 day</button></div></div>`).join(""):`<div class="empty">Nothing urgent. Next step: open To send below.</div>`)
+    +(A.length>5&&!showAllAlerts?`<div class="alert calm"><p>${A.length-5} more alert${A.length-5===1?"":"s"}.</p><div class="row"><button class="btn" data-al="more" data-v="">Show all</button></div></div>`:"");
+  const lc=jobs.map(j=>j.live_checked||"").sort().pop()||"";
+  const srcs=[["Board data",meta.updated||""],["Browser live checks (LinkedIn, employer pages)",lc],["Gmail outcomes ledger",meta.screening_src||""],["Calendar",""],["Notion lead inbox",""]];
+  $("fresh").innerHTML=srcs.map(([n,v])=>`<span class="${v?"":"no"}">${esc(n)}: <b>${v?esc(v):"last run not recorded here"}</b></span>`).join("");
+  const c={};jobs.forEach(j=>c[j.status]=(c[j.status]||0)+1);
+  $("stamp").textContent=`Board ${meta.version||""}. Updated ${meta.updated||"unknown"} Israel time. ${jobs.length} roles: ${c.ready||0} to send, ${c.applied||0} applied, ${c.interviewing||0} interviewing.${readOnly?" Read-only: open it signed in to Claude to use the buttons.":""}`}
+
+/* ---------- JOBS ---------- */
+function renderTabs(){const b=base();$("tabs").innerHTML=TABS.map(([k,l])=>{const all=inTab(jobs,k).length,n=inTab(b,k).length;return `<button class="tab${tab===k?" on":""}" role="tab" aria-selected="${tab===k}" data-tab="${k}"><b>${filtersOn()?n:all}</b>${esc(l)}${filtersOn()?` <span style="opacity:.7">of ${all}</span>`:""}</button>`}).join("")+`<span class="tabx"><span class="gl">Only:</span>`+TABX.map(([k,l])=>`<button class="tabsm${tab===k?" on":""}" data-tab="${k}" aria-pressed="${tab===k}">${esc(l)} <span class="n">${inTab(jobs,k).length}</span></button>`).join("")+`</span>`+(tab==="due"?`<button class="tab on" data-tab="due"><b>${jobs.filter(due).length}</b>Follow-up due</button>`:"")}
+function opt(sel,vals,cur,all){const v=[...vals.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  sel.innerHTML=`<option value="">${all}</option>`+v.map(([k,n])=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k)} (${n})</option>`).join("")+(cur&&!vals.has(cur)?`<option value="${esc(cur)}" selected>${esc(cur)} (0)</option>`:"")}
+function grpR(){const rows=inTab(base("r"),tab),c={};rows.forEach(j=>{const k=rcode(j);if(k)c[k]=(c[k]||0)+1});const ks=RCH().filter(([k])=>c[k]||F.r.includes(k));if(!ks.length)return "";return `<span class="gl">Close reason:</span>`+ks.map(([k,l,col])=>`<button class="chip" data-g="r" data-v="${k}" aria-pressed="${F.r.includes(k)}"><i style="background:${col}"></i>${esc(l)} <span class="n">${c[k]||0}</span></button>`).join("")}
+function renderChips(){const grp=(name,g,defs,fn)=>{const rows=inTab(base(g),tab);return `<span class="gl">${name}:</span>`+defs.map(([k,l,col])=>`<button class="chip" data-g="${g}" data-v="${k}" aria-pressed="${F[g].includes(k)}"><i style="background:${col}"></i>${esc(l)} <span class="n">${rows.filter(j=>fn(j)===k).length}</span></button>`).join("")};
+  $("chips").innerHTML=`<button class="chip" data-preset="an" aria-pressed="${F.t.join()==="analyst,lead,ds"}" title="Show analyst, lead and data-scientist roles only"><b>Analyst roles only</b></button>`+grp("Role type","t",TCH,rtag)+`<span class="sep"></span>`+grp("Send gate","g",GCH,gtag)+`<span class="sep"></span>`+grp("Background","h",HCH,htag)+`<span class="sep"></span>`+grp("Fit","f",FCH,ftag)+`<span class="sep"></span>`+grp("Posting age","a",ACH,atag)+((tab==="closed"||tab==="parked"||tab==="all")?`<span class="sep"></span>`+grpR():"");
+  const cvm=new Map(),sm=new Map();inTab(base("cv"),tab).forEach(j=>{const k=String(j.cv||"not verified");cvm.set(k,(cvm.get(k)||0)+1)});inTab(base("src"),tab).forEach(j=>{const k=srcKey(j);sm.set(k,(sm.get(k)||0)+1)});
+  opt($("cvf"),cvm,F.cv,"CV: all");opt($("srcf"),sm,F.src,"Source: all");$("clr").hidden=!filtersOn()}
+function alignBlock(j){const a=j.align;if(!a)return `<p class="note"><b>7-second CV match:</b> not scored yet, because the job text was not read yet. Fit (above) says if you should apply; the CV match says if your CV shows it in 7 seconds. Ask the AI curator: "score ${esc(j.company)}".</p>`;
+  const yn=v=>v?`<span class="y">yes</span>`:`<span class="n0">no</span>`;
+  return `<p class="note"><b>7-second CV match: ${a.score} of 100.</b> Must-haves proven: ${a.musts_proven} of ${a.musts_total}. Job title on top: ${a.headline?"yes":"no"}.${a.ceiling?` Honest ceiling after tailoring: about ${a.ceiling}.`:""}</p>
+  <div class="tw"><table><tr><th>Top 5 the job repeats</th><th class="c">In first 3 lines</th><th class="c">Job's exact word</th><th class="c">Has a number</th></tr>${a.top5.map(r=>`<tr><td>${esc(r.req)}</td><td class="c">${yn(r.top)}</td><td class="c">${yn(r.exact)}</td><td class="c">${yn(r.num)}</td></tr>`).join("")}</table></div>
+  ${a.adjust&&a.adjust.length?`<p class="note" style="margin-bottom:0"><b>Adjust to reach 95:</b></p><ul class="adj">${a.adjust.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p class="src">${esc(a.by||"")}</p>`}
+function cvBlock(j){const o=j.onepager;
+  if(!o||!o.url)return `<div class="cvp todo"><b>CV for this job:</b> no one-pager on file yet. Ask the AI curator: "one-pager for ${esc(j.company)}".</div>`;
+  const tl=o.kind!=="closest";
+  return `<div class="cvp ${tl?"ok":"near"}"><b>CV for this job:</b> ${tl?"tailored one-pager, built for this ad":"closest one-pager on file. It is NOT tailored to this ad and has no score for it"}${o.from?` (${esc(o.from)})`:""}${o.built?`, built ${esc(o.built)}`:""}.
+  <div class="row"><button class="btn main" data-cv="${esc(j.id)}">Download CV (PDF)</button><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Open PDF</a></div>${o.confirm?`<span class="cvc"><b>Check before you send:</b> ${esc(o.confirm)}</span>`:""}</div>`}
+function gapsBlock(j){const a=j.align;if(!a||!a.top5)return "";
+  const miss=a.top5.filter(r=>!r.top&&!r.exact&&!r.num),nonum=a.top5.filter(r=>r.exact&&!r.num),
+    said=(a.adjust||[]).filter(x=>/^(real gaps?|gaps?|flag|warning|advantage you lack)\b/i.test(x)),
+    mg=Math.round(((a.musts_total||0)-(a.musts_proven||0))*100)/100,n=miss.length+said.length+(mg>0?1:0);
+  if(!n&&!nonum.length)return `<div class="gaps none"><b>Gaps:</b> none found in the job's top 5. Only wording and order are left, and the one-pager does that.</div>`;
+  return `<div class="gaps${n?"":" none"}"><b>Gaps for this job: ${n} real${nonum.length?`, ${nonum.length} with no number`:""}.</b><ul>
+  ${mg>0?`<li><b>Must-haves:</b> ${a.musts_proven} of ${a.musts_total} shown on your CV.</li>`:""}
+  ${miss.map(r=>`<li><b>Not on your CV:</b> ${esc(r.req)}. <span class="ask">Did you do this? Where, what did you build, and what number shows it?</span></li>`).join("")}
+  ${said.map(x=>`<li>${esc(x)}</li>`).join("")}
+  ${nonum.map(r=>`<li><b>On your CV, but with no number:</b> ${esc(r.req)}. <span class="ask">What number shows it?</span></li>`).join("")}
+  </ul><span class="ask">To close a gap, tell the AI curator in chat: "gaps for ${esc(j.company)}" and your answers. True facts only. The CV and the score are then rebuilt.</span></div>`}
+let dlCap=null;
+function jdBtn(j){const f=j.jd.kind==="full";return `<button class="btn ${f?"jd-full":"jd-sum"}" data-jd="${esc(j.id)}" title="${f?"Green: the job ad text as read from the job page on "+esc(j.jd.built)+". Click to download the PDF.":"Amber: board notes only (musts, gaps). Not the original ad. Open the job link for the full text."}">${f?"Job description (PDF)":"JD notes (PDF)"}</button>`}
+async function dlJD(id,btn){const j=jobs.find(x=>x.id===id),o=j&&j.jd;if(!o||!o.url)return;const old=btn.textContent;btn.disabled=true;btn.textContent="Getting the file...";
+  try{if(!dlCap)dlCap=null;if(!dlCap)throw {code:"unavailable"};
+    const r=await fetch(o.url);if(!r.ok)throw {code:"file "+r.status};const blob=await r.blob();
+    await dlCap.save({filename:o.file||"Job_description.pdf",data:blob});toast("Saved: "+(o.file||"Job_description.pdf"),null)}
+  catch(e){const c=e&&e.code?e.code:(e&&e.message)||"error";if(c==="declined"){toast("Download cancelled.",null)}else{window.open(o.url,"_blank","noopener");toast("Opened the PDF in a new tab ("+c+").",null)}}
+  finally{btn.disabled=false;btn.textContent=old}}
+async function dlCV(id,btn){const j=jobs.find(x=>x.id===id),o=j&&j.onepager;if(!o||!o.url)return;const old=btn.textContent;btn.disabled=true;btn.textContent="Getting the file...";
+  try{if(!dlCap)dlCap=null;if(!dlCap)throw {code:"unavailable"};
+    const r=await fetch(o.url);if(!r.ok)throw {code:"file "+r.status};const blob=await r.blob();
+    await dlCap.save({filename:o.file||"Demo_CV.pdf",data:blob});toast("CV saved: "+(o.file||"Demo_CV.pdf"),null)}
+  catch(e){const c=e&&e.code?e.code:(e&&e.message)||"error";toast(c==="declined"?"Download cancelled.":"The download did not work here ("+c+"). Use the Open PDF button next to it.",null)}
+  finally{btn.disabled=false;btn.textContent=old}}
+function card(j){const n=days(j.applied),L=link(j),ft=ftag(j),ht=htag(j),g=gtag(j),pa=pAge(j),H=HIST[ht];
+  const gatePill=j.status!=="ready"&&!j.align?"":g==="send"?`<button class="pill ok" data-g="g" data-v="send" title="The 2-pager CV scores ${j.align.score} with no edits: send it as is. Click to filter">Send as is &middot; ${j.align.score}</button>`:g==="tailor95"?`<button class="pill ok" data-g="g" data-v="tailor95" title="The 2-pager CV scores ${j.align.score}. A tailored 1-pager with true edits reaches ${j.align.ceiling} (95+). Click to filter">Tailor &middot; ${j.align.score} &rarr; ${j.align.ceiling}</button>`:g==="tailor"?`<button class="pill warn" data-g="g" data-v="tailor" title="The 2-pager CV scores ${j.align.score}. A tailored 1-pager with true edits reaches ${j.align.ceiling} (90-94). Click to filter">Tailor &middot; ${j.align.score} &rarr; ${j.align.ceiling}</button>`:g==="gap"?`<button class="pill bad" data-g="g" data-v="gap" title="Even a tailored 1-pager stays under 90. The missing points are real gaps, not wording. Click to filter">Gap &middot; max ${j.align.ceiling}</button>`:`<button class="pill mute" data-g="g" data-v="unscored" title="The job text was not read yet, so the CV was not compared. Click to filter">Not scored yet</button>`;
+  const agePill=(j.status==="ready"||j.status==="parked")?(pa===null?`<button class="pill mute" data-g="a" data-v="unknown">Posted: not shown</button>`:`<button class="pill ${pa<=30?"ok":pa<=90?"warn":"bad"}" data-g="a" data-v="${atag(j)}">Posted ${pa===0?"today":pa+(pa===1?" day ago":" days ago")}</button>`):"";
+  let acts="";
+  if(L)acts+=`<a class="btn${j.status==="ready"?" main":""}" href="${esc(L)}" target="_blank" rel="noopener">Open job</a>`;
+  if(j.status==="applied"){const fu=FU(j);if(fu)acts=`<span class="pill ${fu.hot?"bad":"mute"} flat fu" title="Follow up 14 days after you applied">${fu.hot?"Follow up now":"Follow up by"} ${fu.d}</span>`+acts}
+  if(!readOnly){const B=(a,l,r)=>`<button class="btn" data-act="${esc(j.id)}|${a}|${r||""}">${l}</button>`;
+    const RP=(st,l)=>`<button class="btn" data-rpick="${esc(j.id)}|${st}">${l}</button>`;
+    if(j.status==="ready")acts+=`<button class="btn" data-pick="${esc(j.id)}">I applied</button>`+RP("closed","Close (why?)")+RP("parked","Park (why?)");
+    if(j.status==="applied")acts+=B("interviewing","Got a call")+RP("closed","Close (why?)");
+    if(j.status==="interviewing")acts+=RP("closed","Close (why?)");
+    if(j.status==="parked")acts+=B("ready","Back to list")+RP("closed","Close (why?)")+RP("parked","Change reason");
+    if(j.status==="closed")acts+=B("ready","Back to list")+RP("closed","Change reason")}
+  const rp=pick===j.id?`<div class="route"><b>How did you apply?</b> One tap saves it.<div class="row" style="margin-top:8px">${ROUTES.map(([k,l])=>`<button class="btn" data-act="${esc(j.id)}|applied|${k}">${l}</button>`).join("")}<button class="btn ghost" data-pick="">Cancel</button></div></div>`:"";
+  const rr=rpick&&rpick.id===j.id?(()=>{const opts=(RBY[j.status]||{})[rpick.st]||Object.keys(RSN).filter(k=>k!=="none");return `<div class="route"><b>${rpick.st==="closed"?"Why is it closed?":"Why park it?"}</b> Add a note if you want, then tap one reason. It saves at once and goes to Screening vs Outcomes.<div class="row" style="margin-top:8px"><input id="rnote-${esc(j.id)}" class="rnote" placeholder="Note (optional), e.g. 'told I am too senior'" value="${esc(rpick.st===j.status?j.closed_note||"":"")}"></div><div class="row" style="margin-top:8px">${opts.map(k=>`<button class="btn" data-rsave="${esc(j.id)}|${rpick.st}|${k}"><i class="dot" style="background:${RCOL[k]}"></i>${esc(RSN[k])}</button>`).join("")}<button class="btn ghost" data-rpick="">Cancel</button></div></div>`})():"";
+  const rc=rcode(j);
+  const t=j.timing;
+  const GC={send:"#8fe0ae",tailor:"#f0b45a",gap:"#ff8a8a",unscored:"#9aa3b2"};
+  return `<article class="card${j.status==="ready"?" tile t-"+g:""}" id="c-${esc(j.id)}" ${j.status==="ready"?`style="border-left:6px solid ${GC[g]}"`:""}><div><div class="cohead"><div class="co">${esc(j.company)}</div>${j.jd&&j.jd.url?jdBtn(j):""}</div><div class="ti">${esc(j.title)}</div></div>
+  <div class="pills">${gatePill}<button class="pill ${ft==="go"?"ok":ft==="cond"?"warn":ft==="nogo"?"bad":"mute"}" data-g="f" data-v="${ft}" title="Fit: should I apply? Click to filter">Fit: ${esc(j.fit||"not scored")}</button><button class="pill ${H[1]}" data-g="h" data-v="${ht}" title="${esc(H[2])} Click to filter">${H[0]}</button>${agePill}${due(j)?`<span class="pill warn flat">Follow up now</span>`:""}${j.status!==tab&&tab==="all"?`<span class="pill flat">${esc(STL[j.status]||j.status)}</span>`:""}</div>
+  ${j.status==="ready"?cvBlock(j)+gapsBlock(j):""}
+  <div class="next"><b>Next:</b> ${esc(j.next||"not set")}</div>
+  ${t&&j.status!=="ready"?`<div class="why"><b>Outcome:</b> ${esc(t.stage)}${t.days!=null?` (${esc(t.days)} days to the answer)`:""}${j.cause_note?`. ${esc(j.cause_note)}`:""}</div>`:""}
+  ${rc&&(j.status==="closed"||j.status==="parked")?`<div class="why"><b>${j.status==="closed"?"Closed":"Parked"}:</b> <button class="pill flat" data-g="r" data-v="${rc}" style="border-color:${RCOL[rc]}" title="Click to filter by this reason">${esc(RSN[rc])}</button>${j.close_stage?` at the ${esc(STL[j.close_stage]||j.close_stage)} stage`:""}${j.closed?`, ${esc(j.closed)}`:""}${j.closed_note?`. ${esc(j.closed_note)}`:""}</div>`:""}
+  <div class="row">${acts}</div>${rp}${rr}
+  <details class="more"><summary>Why, background and sources</summary>
+    ${alignBlock(j)}
+    ${j.hist&&j.hist.note?`<p class="note"><b>Background:</b> ${esc(j.hist.note)}</p>`:""}
+    ${j.note?`<p class="note"><b>Notes:</b> ${esc(j.note)}</p>`:""}
+    <div class="kv"><span>Status: <b>${esc(STL[j.status]||j.status)}</b></span><span>CV: <b>${esc(j.cv||"not verified")}</b></span><span>Applied: <b>${esc(j.applied||"not applied")}${n!==null?` (${n} days ago)`:""}</b></span>${j.route?`<span>Route: <b>${esc(j.route)}</b></span>`:""}<span>Updated: <b>${esc(j.updated||"not recorded")}</b></span><span>Source: <b>${esc(j.source||"not recorded")}</b></span>${j.live_checked?`<span>Live check: <b>${esc(j.live_checked)}</b></span>`:""}${j.posted_src?`<span>Age source: <b>${esc(j.posted_src)}</b></span>`:""}${rc?`<span>Close reason: <b>${esc(RSN[rc])}</b></span>`:""}${j.user_action?`<span>Your last click: <b>${esc(j.user_action.action)} ${esc(String(j.user_action.at||"").slice(0,10))}</b></span>`:""}</div>
+  </details></article>`}
+function renderList(){setTimeout(enhance,0);renderTabs();renderChips();{const fo=filtersOn(),fd=$("filt");if(fd){if(fo)fd.open=true;$("filtn").textContent=fo?"(on)":""}}const b=base();let rows=inTab(b,tab);
+  const dt=j=>String(j.updated||j.applied||""),byNew=(a,b)=>dt(b).localeCompare(dt(a)),HO={green:0,yellow:1,amber:1,red:2,none:1},GO={send:0,tailor95:1,tailor:2,unscored:3,gap:4},AS=j=>j.align?j.align.score:null;
+  const num=(x,y,up)=>{if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return up?x-y:y-x};
+  if(sortBy==="score")rows.sort((a,b)=>num(score(a),score(b))||byNew(a,b));
+  else if(sortBy==="posted")rows.sort((a,b)=>num(pAge(a),pAge(b),true)||byNew(a,b));
+  else if(sortBy==="applied")rows.sort((a,b)=>String(b.applied||"").localeCompare(String(a.applied||""))||byNew(a,b));
+  else if(sortBy==="co")rows.sort((a,b)=>String(a.company||"").localeCompare(String(b.company||"")));
+  else if(sortBy==="smart"&&tab==="ready")rows.sort((a,b)=>GO[gtag(a)]-GO[gtag(b)]||num(AS(a),AS(b))||HO[htag(a)]-HO[htag(b)]||num(score(a),score(b))||num(pAge(a),pAge(b),true));
+  else rows.sort(byNew);
+  const label=tab==="due"?"Follow-up due":(TABKEYS.find(t=>t[0]===tab)||["",""])[1],total=inTab(jobs,tab).length;
+  $("qcount").textContent=loaded?`Showing ${rows.length} of ${total} in ${label}${filtersOn()?" (filters on)":""}.`:"";
+  let empty=tab==="ready"?`Nothing to send right now. New leads are checked 4 times a day. Next step: follow up on Applied.`:`Nothing in ${esc(label)}.`;
+  if(filtersOn()){const other=TABS.filter(t=>t[0]!==tab&&t[0]!=="all").map(([k,l])=>[k,l,inTab(b,k).length]).filter(x=>x[2]>0);
+    empty=`No match in ${esc(label)} for these filters.`+(other.length?` Matches in: `+other.map(([k,l,n])=>`<button class="lk" data-tab="${k}">${esc(l)} (${n})</button>`).join(", ")+`.`:"")+` <button class="lk" data-clear="1">Clear filters</button>`}
+  const view=curView();$("vtable").classList.toggle("on",view==="table");$("vcards").classList.toggle("on",view==="cards");$("xall").hidden=view!=="table";$("grp").hidden=view!=="table";
+  if(!rows.length){$("list").innerHTML=`<div class="empty">${empty}</div>`;return}
+  $("list").classList.toggle("tablemode",view==="table");
+  if(view==="cards"){$("list").innerHTML=(tab==="remote"&&REMOTE?`<div style="grid-column:1/-1"><details class="box" open style="margin:0"><summary style="cursor:pointer;font-weight:600">Companies that hire people living in Israel (${REMOTE.companies.length}) - green high, amber medium, grey low proof</summary>${remTiles(REMOTE)}</details><h3 style="margin:16px 0 0">Roles (${rows.length})</h3></div>`:"")+rows.map(card).join("");return}
+  renderTable(rows)}
+/* ---------- TABLE VIEW (sort, filter per column, group, expand) ---------- */
+const COLS=[
+  ["company","Company",j=>j.company||""],
+  ["title","Role",j=>j.title||""],
+  ["status","Status",j=>STL[j.status]||j.status],
+  ["fit","Fit",j=>score(j),j=>j.fit||"not scored"],
+  ["match","CV match",j=>j.align?j.align.score:null,j=>j.align?`${j.align.score} (max ${j.align.ceiling})`:"-"],
+  ["rt","Role type",j=>(TCH.find(x=>x[0]===rtag(j))||[])[1]||""],
+  ["bg","Background",j=>HIST[htag(j)][0]],
+  ["posted","Posted (days)",j=>pAge(j),j=>pAge(j)===null?"-":String(pAge(j))],
+  ["applied","Applied",j=>j.applied||""],
+  ["closed","Closed",j=>j.closed||""],
+  ["reason","Close reason",j=>rcode(j)?RSN[rcode(j)]:""],
+  ["stage","Ended at",j=>j.close_stage?STL[j.close_stage]||j.close_stage:""],
+  ["source","Source",j=>srcKey(j)],
+  ["cv","CV",j=>String(j.cv||"")],
+  ["jd","Job description",j=>j.jd?(j.jd.kind==="full"?"Ad text (green)":"Notes only (amber)"):""],
+  ["op","One-pager",j=>j.status!=="ready"?"":(j.onepager&&j.onepager.file?"Ready":"Not built")],
+  ["updated","Updated",j=>j.updated||""]];
+const GRP={status:j=>STL[j.status]||j.status,company:j=>j.company||"-",reason:j=>rcode(j)?RSN[rcode(j)]:"(no reason - not closed)",fit:j=>({go:"Fit 80+",cond:"Fit 70-79",nogo:"Fit under 70",none:"Not scored"})[ftag(j)],gate:j=>({send:"2-pager as is: 90+",tailor95:"Tailored 1-pager: 95+",tailor:"Tailored 1-pager: 90-94",gap:"Real gap: under 90 even tailored",unscored:"Not compared"})[gtag(j)],source:srcKey,cv:j=>String(j.cv||"not verified")};
+function cmpV(a,b){if(a===b)return 0;if(a===null||a==="")return 1;if(b===null||b==="")return -1;if(typeof a==="number"&&typeof b==="number")return a-b;return String(a).localeCompare(String(b),undefined,{numeric:true})}
+const curView=()=>tab==="ready"?viewR:viewO;
+function renderTable(rows){
+  const fk=Object.keys(tfil).filter(k=>tfil[k]);
+  rows=rows.filter(j=>fk.every(k=>{const c=COLS.find(x=>x[0]===k);const v=(c[3]||c[2])(j);return String(v??"").toLowerCase().includes(tfil[k].toLowerCase())}));
+  if(tsort.k){const c=COLS.find(x=>x[0]===tsort.k);rows=rows.slice().sort((a,b)=>{const x=c[2](a),y=c[2](b);if(x===null||x==="")return 1;if(y===null||y==="")return -1;return cmpV(x,y)*tsort.d})}
+  const head=`<thead><tr>${`<th class="x" title="Click a row to open it"></th>`}${COLS.map(([k,l])=>`<th class="srt${tsort.k===k?(tsort.d>0?" asc":" desc"):""}" data-tsort="${k}" title="Click to sort; click again to reverse">${esc(l)}</th>`).join("")}</tr>
+    <tr class="f"><th></th>${COLS.map(([k,l])=>`<th><input data-tfil="${k}" value="${esc(tfil[k]||"")}" placeholder="filter" aria-label="Filter ${esc(l)}"></th>`).join("")}</tr></thead>`;
+  const rowHtml=j=>{const o=openRows.has(j.id);return `<tr class="r${o?" open":""}" data-trow="${esc(j.id)}"><td class="x">${o?"&#9662;":"&#9656;"}</td>${COLS.map(c=>`<td>${esc((c[3]||c[2])(j)??"")}</td>`).join("")}</tr>${o?`<tr class="xr"><td colspan="${COLS.length+1}">${card(j)}</td></tr>`:""}`};
+  let body="";
+  if(grpBy&&GRP[grpBy]){const m=new Map();rows.forEach(j=>{const g=GRP[grpBy](j);if(!m.has(g))m.set(g,[]);m.get(g).push(j)});
+    [...m.entries()].sort((a,b)=>b[1].length-a[1].length||String(a[0]).localeCompare(String(b[0]))).forEach(([g,rs])=>{const key=grpBy+":"+g,o=allGroupsOpen?!openGroups.has(key):openGroups.has(key);
+      body+=`<tr class="gh" data-tgrp="${esc(key)}"><td colspan="${COLS.length+1}">${o?"&#9662;":"&#9656;"} ${esc(g)} <span class="n">(${rs.length})</span></td></tr>`+(o?rs.map(rowHtml).join(""):"")})}
+  else body=rows.map(rowHtml).join("");
+  $("list").innerHTML=`<p class="src" style="margin:0 0 6px">${rows.length} rows. Click a header to sort, type in a filter box, click a row to open its card with all actions.</p><div class="tw" style="max-height:78vh;overflow:auto"><table class="jt">${head}<tbody>${body}</tbody></table></div>`}
+
+/* ---------- SCREENING ---------- */
+const roleType=j=>{const t=String(j.title||"");if(/not named|not stated|not recorded/i.test(t))return "Role not named";if(/\b(head|vp|director|manager)\b/i.test(t))return "Head or manager";if(/\b(lead|leader)\b/i.test(t))return "Team lead";if(/\b(senior|sr|principal|staff)\b/i.test(t))return "Senior";return "Mid-level"};
+function stageClass(j){const s=String(j.timing&&j.timing.stage||"");if(/^Closed by you/i.test(s))return "own";if(/^Waiting/i.test(s))return "wait";if(/^Outcome not verified/i.test(s))return "unk";if(/^Closed:/i.test(s))return "roleclosed";if(/^Rejected at CV stage|automated assessment/i.test(s))return "cv";return "human"}
+function causeOf(j,repeat){const txt=(String(j.note||"")+" "+String(j.cause_note||"")+" "+String(j.timing.stage||"")).toLowerCase(),rt=roleType(j),s=score(j),d=j.timing.days;
+  if(stageClass(j)==="roleclosed"||/position filled|role filled|position closed|no longer open|no longer available|recently filled/.test(txt))return ["Role closed or filled","The mail says the role closed or was filled. Not about your CV."];
+  if(rt==="Team lead"||rt==="Head or manager")return ["Level: lead or manager must","Title asks to lead or manage. Managing analysts is not on your CV."];
+  if(s!==null&&s<70)return ["Targeting: low fit","Fit was under 70 when you applied."];
+  if(repeat[j.company]>1)return ["Same company, again",`${repeat[j.company]} CV-stage noes at this company.`];
+  if(d!=null&&d<=3)return ["Fast no (3 days or less)","A fast template no points to the first glance or a knock-out question. A clue, not proof."];
+  if(rt==="Mid-level")return ["Level: role below yours","Mid-level title against a 7+ year CV."];
+  return ["CV glance: cause not proven","Senior role, slow or untimed no. Nothing on record explains it."]}
+function scrRows(){const T=jobs.filter(j=>(j.timing&&j.timing.stage||(j.status==="closed"&&RSN[rcode(j)]&&rcode(j)!=="none"))&&!isGhost(j)),rep={};T.forEach(j=>{const c=stageClass(j);if(c==="cv"||c==="roleclosed")rep[j.company]=(rep[j.company]||0)+1});
+  return T.map(j=>{if(!j.timing)j.timing={stage:"Closed by you: "+RSN[rcode(j)],answer:j.closed||""};const c=stageClass(j),rc=rcode(j),own=j.status==="closed"&&rc&&rc!=="none",cz=own?["Your reason: "+RSN[rc],"You set this when you closed it. It beats the rule-based guess."+(j.closed_note?" Note: "+j.closed_note:"")]:(c==="cv"||c==="roleclosed")?causeOf(j,rep):null,d=j.timing.days;return {j,c,cause:cz?cz[0]:"",rule:cz?cz[1]:"",rt:roleType(j),sp:(c==="cv"||c==="roleclosed")?(d==null?"Time not known":d<=3?"3 days or less":d<=7?"4 to 7 days":"Over 7 days"):"",route:j.route||"not recorded",rc:own?rc:""}})}
+const CL={own:"Closed by you, no outcome mail",human:"Reached a human",cv:"Stopped at the CV screen",roleclosed:"Role closed first",wait:"Waiting for a first answer",unk:"Outcome not verified"};
+function barList(items,max,kind){return `<div class="bars">${items.map(([label,n,cls,k,v])=>`<button class="bar ${cls||""}" data-scr="${esc(k)}" data-v="${esc(v)}" aria-pressed="${scrF.k===k&&scrF.v===v}" title="Click to list these below"><span class="t">${esc(label)}</span><span class="g"><i style="width:${max?Math.max(2,Math.round(n/max*100)):0}%"></i></span><span class="v">${n}</span></button>`).join("")}</div>`}
+function renderScr(){setTimeout(enhance,0);if(!loaded)return;const R=scrRows(),cnt=k=>R.filter(r=>r.c===k).length,H=cnt("human"),CV=cnt("cv"),RC=cnt("roleclosed"),W=cnt("wait"),U=cnt("unk"),ans=H+CV+RC,tot=R.length;
+  if(!tot){$("scr").innerHTML=`<div class="empty">No outcomes yet. Analysis shows after the first answers arrive.</div>`;return}
+  const pct=(a,b)=>b>=20?` (${Math.round(a/b*100)}%: ${a} of ${b})`:` (${a} of ${b}; too few for a percent)`;
+  const rej=R.filter(r=>r.c==="cv"||r.c==="roleclosed"),cm=new Map();rej.forEach(r=>cm.set(r.cause,(cm.get(r.cause)||0)+1));
+  const causes=[...cm.entries()].sort((a,b)=>b[1]-a[1]),cmax=causes.length?causes[0][1]:0;
+  const SP=["3 days or less","4 to 7 days","Over 7 days","Time not known"],spn=SP.map(s=>rej.filter(r=>r.sp===s).length);
+  const RT=["Senior","Mid-level","Team lead","Head or manager","Role not named"];
+  const rt=RT.map(t=>[t,R.filter(r=>r.rt===t&&r.c==="human").length,R.filter(r=>r.rt===t&&(r.c==="cv"||r.c==="roleclosed")).length]);
+  const RO=["cold","referral","recruiter","agency","not recorded"],ro=RO.map(t=>[t,R.filter(r=>r.route===t&&r.c==="human").length,R.filter(r=>r.route===t&&(r.c==="cv"||r.c==="roleclosed")).length]).filter(x=>x[1]+x[2]>0);
+  const top=causes.filter(c=>c[0]!=="Role closed or filled")[0];
+  let rows=R;if(scrF.k==="c")rows=R.filter(r=>r.c===scrF.v);else if(scrF.k==="cause")rows=rej.filter(r=>r.cause===scrF.v);else if(scrF.k==="sp")rows=rej.filter(r=>r.sp===scrF.v);else if(scrF.k==="rc")rows=R.filter(r=>r.rc===scrF.v);else if(scrF.k==="ans")rows=R.filter(r=>r.c==="human"||r.c==="cv"||r.c==="roleclosed");
+  const rcm=new Map();R.filter(r=>r.rc).forEach(r=>rcm.set(r.rc,(rcm.get(r.rc)||0)+1));const rcs=[...rcm.entries()].sort((a,b)=>b[1]-a[1]),rcmax=rcs.length?rcs[0][1]:0;
+  const noR=jobs.filter(j=>j.status==="closed"&&rcode(j)==="none").length;
+  const rcBox=`<div class="box" style="margin-top:14px"><h3>Why roles closed: your reasons</h3>${rcs.length?barList(rcs.map(([k,n])=>[RSN[k],n,"","rc",k]),rcmax):`<p class="note">No reasons yet. Close a card with "Close (why?)" and it shows here.</p>`}<p class="src">Count of closed rows where you picked a reason (${R.filter(r=>r.rc).length}). Your reason beats the rule-based guess in the table below. ${noR} closed rows have no reason yet: <button class="lk" data-al="tab" data-v="closed" data-rnone="1">open them</button>.</p></div>`;
+  rows=rows.slice().sort((a,b)=>String(b.j.timing.answer||b.j.applied||"").localeCompare(String(a.j.timing.answer||a.j.applied||"")));
+  const cv=meta.cv_top||{lines:[]};
+  $("scr").innerHTML=`
+  <p class="bl"><b>${CV+RC} of ${ans} answered applications stopped before any human talk.</b> ${H} reached a human${pct(H,ans)}.${top?` Most common tag (a rule-based guess): ${esc(top[0].toLowerCase())} (${top[1]}).`:""}</p>
+  <div class="grid2">
+    <div class="box"><h3>Most applications end at the first screen</h3>
+      ${barList([["Applications with an outcome row",tot,"","c",""],["Got a first answer",ans,"","ans",""],[CL.human,H,"good","c","human"],[CL.cv,CV,"badb","c","cv"],[CL.roleclosed,RC,"badb","c","roleclosed"],[CL.wait,W,"wait","c","wait"],[CL.unk,U,"","c","unk"]],tot)}
+      <p class="src">Count of applications. Base: ${tot} board rows with an outcome record from Gmail. Click a bar to list its rows below.</p></div>
+    <div class="box"><h3>Why the first screen said no</h3>
+      ${causes.length?barList(causes.map(([c,n])=>[c,n,"badb","cause",c]),cmax):`<p class="note">No CV-stage noes on record.</p>`}
+      <p class="src">Count of CV-stage noes (${rej.length}). Each tag is a rule-based guess, not the employer's reason. The rule is shown in the table.</p></div>
+    <div class="box"><h3>Inside the recruiter's 7 seconds</h3>
+      <div class="eye">
+        <p class="note" style="margin:0">The first look goes to: job titles, current company, dates, and the top of page 1. Then must-haves they can spot at once.</p>
+        <div class="cvline gap"><b>Line 0 - title line:</b> ${esc(cv.headline||"not recorded")}. The recruiter gets no instant title match. Your standing choice of 25 Nov; Tom's rule and the research both put the job's title here. Your call.</div>
+        ${(cv.lines||[]).map((l,i)=>`<div class="cvline"><b>Line ${i+1}:</b> ${esc(l)}</div>`).join("")}
+        <p class="note" style="margin:0">For each job, the top 5 words the posting repeats must show in these lines, in the posting's own words, each with a number. That is the 7-second CV match on every card.</p>
+      </div>
+      <p class="src">CV ${esc(cv.version||"")}. First-look facts: Ladders eye-tracking 2018 (7.4 seconds; vendor study, sample size not published). Greenhouse and Comeet state a person makes the reject decision.</p></div>
+    <div class="box"><h3>How fast the no arrived</h3>
+      ${barList(SP.map((s,i)=>[s,spn[i],"","sp",s]),Math.max(...spn,1))}
+      <p class="src">Count of CV-stage noes by days from receipt mail to answer. A fast no hints at a knock-out or first glance; a slow one at a queue sweep. Hints only.</p>
+      <h3 style="margin-top:14px">By role level</h3>
+      <div class="tw"><table><tr><th>Level in the title</th><th class="c">Reached a human</th><th class="c">Stopped at CV</th></tr>${rt.filter(x=>x[1]+x[2]>0).map(x=>`<tr><td>${x[0]}</td><td class="c">${x[1]}</td><td class="c">${x[2]}</td></tr>`).join("")}</table></div>
+      <h3 style="margin-top:14px">By route</h3>
+      <div class="tw"><table><tr><th>Route</th><th class="c">Reached a human</th><th class="c">Stopped at CV</th></tr>${ro.map(x=>`<tr><td>${x[0]}</td><td class="c">${x[1]}</td><td class="c">${x[2]}</td></tr>`).join("")}</table></div>
+      <p class="src">Route is on record for few rows. From now on "I applied" asks for it, so this table fills up.</p></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h3>What to change</h3>
+    <ol class="lev">
+      <li><b>Win the first 3 lines.</b> Job title on top, the posting's top 5 words in lines 1-3, each with a number. Only true ones. Check after 10 answers.</li>
+      <li><b>Skip real gaps.</b> Lead roles that need "managed analysts", and roles where a must-have is not on the CV. Words cannot close them.</li>
+      <li><b>Go warm on every send.</b> Message the poster or a contact the same day. A referral alone did not save Company F or Company G (demo), so do both: warm route and a 90+ match.</li>
+      <li><b>Apply early.</b> Fresh postings get read first. The Now band flags roles under 2 days old.</li>
+      <li><b>Late-stage losses are a different problem.</b> Company M, Company S, Company R and Company L (demo) passed the CV. That is interview and home-test work, not CV work.</li>
+    </ol>
+    <p class="src">Outside yardstick, vendor data, mostly US: cold applications reach an interview about 3% of the time, tailored ones about 5.7% (Huntr 2025-2026, self-reported). Compare with your own counts first.</p></div>
+  ${rcBox}
+  <div class="box" style="margin-top:14px" id="scrtable"><h3>${scrF.k?`Rows: ${esc(scrF.k==="c"?CL[scrF.v]||"all":scrF.k==="ans"?"got a first answer":scrF.k==="rc"?RSN[scrF.v]:scrF.v)}`:"All outcome rows"} (${rows.length})</h3>
+    ${scrF.k?`<p><button class="lk" data-scr="" data-v="">Show all rows</button></p>`:""}
+    <div class="tw"><table><tr><th>Company and role</th><th>Result</th><th class="c">Days</th><th>Fit then</th><th>Likely reason and the rule behind it</th></tr>
+    ${rows.map(r=>`<tr><td><button class="lk" data-find="${esc(r.j.id)}">${esc(r.j.company)}</button><br><span style="color:var(--soft)">${esc(r.j.title)}</span></td><td>${esc(r.j.timing.stage)}${r.j.timing.answer?`<br><span style="color:var(--soft)">${esc(r.j.timing.answer)}</span>`:""}</td><td class="c">${r.j.timing.days!=null?esc(r.j.timing.days):"-"}</td><td>${esc(r.j.fit||"not scored")}</td><td>${r.cause?`<b>${esc(r.cause)}.</b> ${esc(r.rule)}`:""}${r.j.cause_note?` <span style="color:var(--soft)">${esc(r.j.cause_note)}</span>`:""}</td></tr>`).join("")}
+    </table></div>
+    <p class="src">Source: ${esc(meta.screening_src||"Gmail outcomes ledger")}. Days = receipt mail to answer (the receipt time stands in for the apply time). Click a company to open its card.</p></div>`}
+
+/* ---------- resources ---------- */
+let REMOTE=null;
+const remCC=c=>/^High/.test(c)?"ok":/^Medium/.test(c)?"warn":"mute";
+const remCol=c=>/^High/.test(c)?"#4caf7a":/^Medium/.test(c)?"#e0a43a":"#8a94a6";
+function remTiles(R){return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px">`+R.companies.map(c=>`<div class="box" style="margin:0;border-left:5px solid ${remCol(c.conf)};padding:12px 14px"><div style="font-weight:700;font-size:17px">${/^https?:\/\//.test(c.url||"")?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.company)}</a>`:esc(c.company)}</div><div class="note" style="margin:4px 0">${esc(c.hq)}</div><div style="font-size:14px;line-height:1.45"><b>How:</b> ${esc(c.how)}<br><b>Roles now:</b> ${esc(c.roles)}<br><b>Time zone:</b> ${esc(c.tz)}</div><div class="pills" style="margin-top:8px"><span class="pill ${remCC(c.conf)} flat">${esc(c.conf)}</span><span class="pill flat">Evidence ${esc(c.ev)}</span></div></div>`).join("")+`</div>`}
+function renderRemote(R){if(!R||!R.companies)return;REMOTE=R;
+  $("remote").innerHTML=`<details class="box" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Remote abroad: companies outside Israel that hire people living in Israel (${R.companies.length})</summary><p class="src">Updated ${esc(R.updated||"")}. ${esc(R.source||"")}</p><p class="note">${esc(R.rules||"")} Roles you can apply to sit in the <button class="lk" data-tab="remote">Remote abroad</button> tab.</p>`+remTiles(R)+((R.exclude||[]).length?`<p class="note"><b>Excludes Israel:</b> `+R.exclude.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.company)}</a> - ${esc(x.why)}`).join("; ")+`</p>`:"")+((R.search||[]).length?`<details class="more"><summary>Search queries that find Israel-eligible remote roles</summary><ul class="adj">${R.search.map(x=>`<li><code>${esc(x)}</code></li>`).join("")}</ul></details>`:"")+`</details>`;
+  if(tab==="remote")renderList()}
+function renderRes(r){if(!r||!r.sections)return;const cls=t=>/use now|drills|in use/i.test(t)?"ok":/maybe|later/i.test(t)?"warn":"mute";
+  $("res").innerHTML=`<details class="box" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Job-search resources (${r.sections.length} groups)</summary><p class="src">${esc(r.source||"")}</p>`+r.sections.map(s=>`<details class="more" style="margin-top:8px"><summary>${esc(s.section)} <span class="pill ${cls(s.use)} flat">${esc(s.use)}</span></summary><p class="note">${esc(s.why)}</p><ul class="adj">${s.items.map(i=>`<li>${/^https?:\/\//.test(i.url||"")?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:esc(i.name)} <span class="pill ${cls(i.tag)} flat">${esc(i.tag)}</span>${i.note?` ${esc(i.note)}`:""}</li>`).join("")}</ul></details>`).join("")+`</details>`}
+
+/* ---------- data, clicks, undo ---------- */
+const RANK={ready:0,parked:0,applied:1,interviewing:2,closed:3};
+function merge(){const m=new Map(snap.map(j=>[j.id,Object.assign({},j)]));
+  dbDocs.forEach(d=>{if(!d.user_action){if(!m.has(d.id))m.set(d.id,d);return}
+    const s=m.get(d.id);if(!s){m.set(d.id,d);return}
+    const at=String(d.user_action.at||"").slice(0,10);
+    const snapWins=(RANK[s.status]??0)>(RANK[d.status]??0)&&(s.status!=="applied"||String(s.applied||"")>=at)||(String(s.updated||"")>at&&s.status===d.status);
+    if(snapWins)return;
+    for(const k of ["status","applied","route","closed_reason","closed","closed_note","close_stage","user_action"])if(d[k]!==undefined)s[k]=d[k];
+    if(d.user_action.cv)s.cv=d.user_action.cv});
+  jobs=[...m.values()];render()}
+const gsort={};
+function genSort(th){const tr=th.parentElement,tb=th.closest("table"),i=[...tr.children].indexOf(th),key=tb.dataset.gk,cur=gsort[key]||{i:-1,d:1},d=cur.i===i?-cur.d:1;gsort[key]={i,d};applyGen(tb)}
+function applyGen(tb){const st=gsort[tb.dataset.gk];const hr=tb.querySelector("tr");[...hr.children].forEach((h,k)=>{h.classList.add("srt");h.classList.remove("asc","desc");if(st&&st.i===k)h.classList.add(st.d>0?"asc":"desc")});if(!st)return;
+  const rows=[...tb.querySelectorAll("tr")].slice(1),par=rows.length?rows[0].parentElement:null;if(!par)return;
+  const val=r=>{const c=r.children[st.i];const t=(c?c.textContent:"").trim();if(/^\d{4}-\d\d(-\d\d)?/.test(t))return t;const n=parseFloat(t.replace(/[^0-9.\-]/g,""));return /^[-\d.,% ()a-z]*$/i.test(t)&&!isNaN(n)&&/\d/.test(t)&&t.length<14?n:t.toLowerCase()};
+  rows.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*st.d}).forEach(r=>par.appendChild(r))}
+function enhance(){document.querySelectorAll("section>h2.fold").forEach(h=>{if(!h.classList.contains("tg")){h.classList.add("tg");h.title="Click to fold or unfold";if(LS.get("jb2_shut:"+h.textContent.trim().slice(0,60))==="1")h.parentElement.classList.add("shut")}});
+  document.querySelectorAll(".box>h3").forEach(h=>{if(!h.classList.contains("tg")){h.classList.add("tg");h.title="Click to fold or unfold";if(LS.get("jb2_shut:"+h.textContent.trim().slice(0,60))==="1")h.parentElement.classList.add("shut")}});
+  document.querySelectorAll("table:not(.jt):not(.dgt)").forEach((tb,i)=>{const hr=tb.querySelector("tr");if(!hr||!hr.querySelector("th")||hr.querySelectorAll("td").length)return;if(!tb.classList.contains("gen")){tb.classList.add("gen")}const box=tb.closest(".box");tb.dataset.gk=(box&&box.querySelector("h3")?box.querySelector("h3").textContent.replace(/\(\d+\)/g,"").trim():"t")+"|"+i;applyGen(tb)})}
+/* PROSPECTS and CHANNELS (2026-12-14). Both are computed from the same rows as the cards, so they always agree. */
+let psort=LS.get("jb4_psort")||"seen",pfam=[];
+const DRE=/20\d\d-\d\d-\d\d/g;
+/* First seen = the earliest board-era date written on the card (live checks, updates). An estimate: rows have no "added" field. */
+const firstSeen=j=>{const d=[j.live_checked,j.updated,j.posted].concat(String(j.note||"").match(/(?:Live|live|Re-checked|Seen|seen|Chrome)[^.]{0,40}?(20\d\d-\d\d-\d\d)/g)||[]).join(" ").match(DRE)||[];const ok=d.filter(x=>x>="2026-11-20").sort();return ok[0]||(String(j.updated||"").slice(0,10))||""};
+const fitN=j=>{const m=String(j.fit||"").match(/^\s*(\d+)/);return m?+m[1]:-1};
+const cvN=j=>j.align&&typeof j.align.score==="number"?j.align.score:-1;
+const CHN=[
+ {k:"linkedin",n:"LinkedIn",kind:"Browser - your Chrome",feed:"3 lists (preferences, more likely to hear back, saved) + 1 search + posts",when:"4x daily: 08:41, 13:41, 16:41, 20:41",re:/^linkedin|premium|job tracker|varonis linkedin|recruiter inmail/i},
+ {k:"drushim",n:"Drushim",kind:"Browser - guest",feed:"1 Hebrew or English search per run, last 3 days",when:"4x daily, every browser run",re:/drushim/i},
+ {k:"rotate",n:"Glassdoor / AllJobs / JobMaster / Indeed",kind:"Browser - guest",feed:"all 4 boards every run; AllJobs 2 searches",when:"4x daily, every browser run (from 14 Dec)",re:/glassdoor|alljobs|jobmaster|indeed/i},
+ {k:"scouter",n:"Job Scouter",kind:"Browser - guest",feed:"20 newest analyst listings, confirmed on the employer site",when:"4x daily, every browser run",re:/job ?scouter|job-scouter/i},
+ {k:"stlv",n:"Secret Tel Aviv Jobs",kind:"Browser - guest",feed:"page 1, last 7 days",when:"4x daily, every browser run (from 14 Dec)",re:/secret ?tel ?aviv|secrettelaviv/i},
+ {k:"devjobs",n:"DevJobs (Data & Analytics)",kind:"Browser - guest",feed:"grid; job ID = LinkedIn ID",when:"4x daily, every browser run (from 14 Dec)",re:/devjobs/i},
+ {k:"polak",n:"Shahar Polak - Who's hiring",kind:"Browser - guest",feed:"his list of 260 Israeli companies hiring now, with sample roles and careers links (updated 9 Dec: 5,443 roles); companies with analyst roles are checked on their own careers page",when:"4x daily date check; careers pages when his list has a new update date",re:/polak|who.?is.?hiring/i},
+ {k:"ats",n:"Company job pages (ATS sweep)",kind:"Cloud - code",feed:"about 230 Greenhouse, Lever, Ashby and Comeet boards (search company ATS pages, not only LinkedIn)",when:"Prospect hunt 4x: 07:47, 11:47, 15:47, 19:47",re:/ats sweep|ats board|greenhouse|comeet|lever|ashby/i},
+ {k:"techmap",n:"Israel tech map (techmap)",kind:"Cloud - code",feed:"GitHub CSV of Israeli tech jobs, last 3 days",when:"Prospect hunt 4x",re:/techmap/i},
+ {k:"remote",n:"Remote abroad sweep",kind:"Cloud - code + web search",feed:"remote roles that name Israel",when:"4x daily: 08:23, 12:23, 16:23, 20:23 (from 14 Dec)",re:/remote/i},
+ {k:"a1",n:"Lead agent 1",kind:"Agent",feed:"job boards, CSV and email digests",when:"own schedule",re:/lead agent 1|vc boards/i},
+ {k:"a2",n:"Lead agent 2",kind:"Agent",feed:"job groups, to the lead inbox",when:"all day",re:/lead agent 2|whatsapp/i},
+ {k:"gmail",n:"Gmail",kind:"Connector",feed:"job alerts, receipts, rejections, digests, backfill to 1 June",when:"every browser and cloud run",re:/gmail|ledger|receipt|email/i},
+ {k:"leads",n:"Notion Job Leads (hub, origin not named)",kind:"Hub",feed:"rows filed by agents and the curator",when:"12 rows per browser run",re:/job leads/i}];
+const chOf=j=>{const s=String(j.source||"");if(/polak|who.?is.?hiring/i.test(s+" "+String(j.note||"")))return "polak";for(const c of CHN)if(c.re.test(s))return c.k;return "other"};
+const dAgo=s=>{if(!s)return 1e9;const t=Date.parse(String(s).slice(0,10));return isNaN(t)?1e9:Math.floor((Date.now()-t)/864e5)};
+
+function renderProspects(){const el=$("pros");if(!el||!loaded)return;
+  const all=jobs.filter(j=>j.status==="ready"),rows=all.filter(j=>!pfam.length||pfam.includes(rtag(j)));
+  const cnt=k=>all.filter(j=>rtag(j)===k).length,mx=Math.max(1,...TCH.map(([k])=>cnt(k)));
+  const S={seen:(a,b)=>firstSeen(b).localeCompare(firstSeen(a)),old:(a,b)=>firstSeen(a).localeCompare(firstSeen(b)),fit:(a,b)=>fitN(b)-fitN(a)||cvN(b)-cvN(a),cv:(a,b)=>cvN(b)-cvN(a)||fitN(b)-fitN(a),co:(a,b)=>String(a.company).localeCompare(String(b.company))};
+  rows.sort(S[psort]||S.seen);
+  const bars=TCH.map(([k,l,c])=>[k,l,c,cnt(k)]).sort((a,b)=>b[3]-a[3]).map(([k,l,c,n])=>`<button class="pbar" data-pfam="${k}" aria-pressed="${pfam.includes(k)}"><span class="pl">${esc(l)}</span><span class="pt"><i style="width:${n/mx*100}%;background:${c}"></i></span><b>${n}</b></button>`).join("");
+  const sel=`<select id="psort" aria-label="Sort prospects">${[["seen","Newest first seen"],["old","Oldest first seen"],["fit","Fit, high to low"],["cv","CV match, high to low"],["co","Company A-Z"]].map(([v,l])=>`<option value="${v}"${psort===v?" selected":""}>Sort: ${l}</option>`).join("")}</select>`;
+  const chName=k=>(CHN.find(c=>c.k===k)||{n:"Other"}).n;
+  const tr=rows.map((j,i)=>{const t=rtag(j),tc=TCH.find(x=>x[0]===t)||TCH[4],cv=cvN(j),mxv=j.align&&j.align.ceiling;
+    return `<tr><td class="n">${i+1}</td><td>${esc(firstSeen(j))}</td><td><b>${esc(j.company)}</b></td><td>${esc(j.title)}</td><td><span class="pill flat" style="border-color:${tc[2]};color:${tc[2]}">${esc(tc[1])}</span></td><td>${esc(j.fit||"not scored")}</td><td>${cv<0?"not scored":cv+(mxv?` <span class="mut">(max ${mxv})</span>`:"")}</td><td>${esc(chName(chOf(j)))}</td><td class="acts">${j.link?`<a href="${esc(j.link)}" target="_blank" rel="noopener">Job</a>`:""}${j.jd&&j.jd.url?` <a href="${esc(j.jd.url)}" target="_blank" rel="noopener">JD</a>`:""}${j.onepager&&j.onepager.url&&j.onepager.url!=="PENDING"?` <a href="${esc(j.onepager.url)}" target="_blank" rel="noopener">CV</a>`:""}</td></tr>`}).join("");
+  el.innerHTML=`<p class="big"><b>${all.length}</b> prospects not sent yet${pfam.length?` <span class="mut">(showing ${rows.length})</span>`:""}</p>
+  <p class="note">Number of roles with status "To send", by role type. Click a bar to show only that type; click again to undo.</p>
+  <div class="pbars">${bars}</div>
+  <div class="tools">${sel}${pfam.length?`<button class="btn ghost" data-pfam="">Show all types</button>`:""}</div>
+  <div class="tw"><table class="ptab"><tr><th>#</th><th>First seen</th><th>Company</th><th>Role</th><th>Type</th><th>Fit</th><th>CV match</th><th>Channel</th><th>Open</th></tr>${tr||`<tr><td colspan="9">No prospects of this type.</td></tr>`}</table></div>
+  <p class="src">First seen = the earliest date written on the card from 20 Nov on (an estimate: rows have no "added" date). Type comes from the job title, the same rule as the Jobs filters. CV match is the 7-second score against CV v70's first 3 lines.</p>`;
+  $("psort").onchange=e=>{psort=e.target.value;LS.set("jb4_psort",psort);renderProspects()};
+}
+
+function renderChannels(){const el=$("chan");if(!el||!loaded)return;
+  const st=k=>{const r=jobs.filter(j=>chOf(j)===k),last=r.map(firstSeen).sort().pop()||"";
+    const ap=r.filter(j=>j.status==="applied"||j.status==="interviewing"||j.applied).length;
+    return {r,n:r.length,ready:r.filter(j=>j.status==="ready").length,ap,iv:r.filter(j=>j.status==="interviewing").length,last,age:dAgo(last)}};
+  const S=Object.fromEntries(CHN.map(c=>[c.k,st(c.k)]));S.other=st("other");
+  const light=s=>s.n&&s.age<=3?["ok","Flowing","New rows in the last 3 days"]:s.n&&s.age<=14?["warn","Slow","No new row for "+s.age+" days"]:s.n?["mute","Quiet","No new row for 14+ days"]:["mute","Connected, nothing yet","Scanned, but no row on the board came from it yet"];
+  const flowing=CHN.filter(c=>light(S[c.k])[0]==="ok").length;
+  const tot=jobs.length,ready=jobs.filter(j=>j.status==="ready").length,ap=jobs.filter(j=>j.status==="applied").length,iv=jobs.filter(j=>j.status==="interviewing").length;
+  const cards=CHN.map(c=>{const s=S[c.k],[cls,lab,why]=light(s);const y=s.n>=5?`${s.ap} of ${s.n} rows applied (${Math.round(s.ap/s.n*100)}%)`:`${s.ap} of ${s.n} rows applied (base under 5, no %)`;
+    return `<div class="chc ${cls}"><div class="chh"><span class="dot ${cls}" aria-hidden="true"></span><b>${esc(c.n)}</b></div>
+    <div class="chk">${esc(c.kind)} - ${esc(c.when)}</div><div class="note">${esc(c.feed)}</div>
+    <div class="chm"><span title="${esc(why)}" class="pill flat ${cls}">${lab}</span><span><b>${s.n}</b> on board</span><span><b>${s.ready}</b> to send</span><span><b>${s.iv}</b> interviewing</span></div>
+    <div class="src">${y}. Last row: ${s.last||"none"}.</div></div>`}).join("");
+  const mx=Math.max(1,...CHN.map(c=>S[c.k].n));
+  const bars=CHN.map(c=>[c.n,S[c.k].n]).concat([["Other or not named",S.other.n]]).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`<div class="pbar static"><span class="pl">${esc(l)}</span><span class="pt"><i style="width:${n/mx*100}%;background:var(--gold)"></i></span><b>${n}</b></div>`).join("");
+  el.innerHTML=`<p class="big"><b>${CHN.length}</b> channels feed the board. <b>${flowing}</b> are flowing right now.</p>
+  <div class="flow" aria-label="Pipeline from channels to the board">
+    <div class="fcol"><div class="fh">Sources</div>${CHN.filter(c=>c.k!=="leads").map(c=>`<div class="fnode ${light(S[c.k])[0]}"><span class="dot ${light(S[c.k])[0]}"></span>${esc(c.n)}</div>`).join("")}</div>
+    <div class="fpipe"><span></span><span></span><span></span></div>
+    <div class="fcol mid"><div class="fh">Intake</div><div class="fnode big2">Notion Job Leads<br><span class="mut">lead agents, curator</span></div><div class="fnode big2">Live check in Chrome<br><span class="mut">fit, history, CV match</span></div></div>
+    <div class="fpipe"><span></span><span></span><span></span></div>
+    <div class="fcol mid"><div class="fh">Board</div><div class="fnode big2"><b>${ready}</b> to send</div><div class="fnode big2"><b>${ap}</b> applied</div><div class="fnode big2"><b>${iv}</b> interviewing</div><div class="mut" style="font-size:14px">${tot} rows in total</div></div>
+  </div>
+  <div class="chg">${cards}</div>
+  <h3 style="margin-top:18px">Rows on the board by channel, all time</h3>
+  <p class="note">Count of board rows whose source names the channel. One row counts once, for the first channel its source names.</p>
+  <div class="pbars">${bars}</div>
+  <p class="src">Light: Flowing = a new row in the last 3 days; Slow = 4-14 days; Quiet = over 14 days; Connected, nothing yet = scanned but no row came from it. Board updated ${esc(meta.updated||"")}. The Notion Job Leads backlog is not readable from this page.</p>`;
+}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pfam]");if(!b)return;const v=b.dataset.pfam;if(!v)pfam=[];else{const i=pfam.indexOf(v);if(i<0)pfam.push(v);else pfam.splice(i,1)}renderProspects()});
+/* COMPANY LOOKUP (curator 14 Dec): one company, every row, every status. */
+let coQ=LS.get("jb2_coq")||"";
+const CO_ST=[[0,"Not sent","mute"],[1,"Sent - waiting","warn"],[2,"Stopped at CV screen","bad"],[3,"Reached HR / recruiter","ok"],[4,"Reached interview","ok"],[5,"Reached home test","ok"]];
+function coTxt(j){const t=j.timing||{};return [t.stage,j.close_stage,j.closed_reason,j.cause_note,j.closed_note].filter(Boolean).join(" ").toLowerCase()}
+function coLevel(j){const s=coTxt(j);
+  if(/home assign|home test|home-test/.test(s))return 5;
+  if(/interview/.test(s)||j.status==="interviewing")return 4;
+  if(/passed to a human|hr call|phone call|call invite|recruiter/.test(s))return 3;
+  if(/rejected at cv|rejected_cv|automated assessment|\bcv\b/.test(s))return 2;
+  if(coSent(j))return (j.status==="closed"&&/reject/.test(s))?2:1;
+  return 0}
+function coAdd(d,n){const t=Date.parse(d+"T12:00:00");return isNaN(t)?null:new Date(t+n*864e5).toISOString().slice(0,10)}
+function coApplied(j){if(j.applied)return String(j.applied).slice(0,10);const t=j.timing||{};if(t.answer&&t.days!=null)return coAdd(String(t.answer).slice(0,10),-Math.round(t.days));return null}
+function coAnswer(j){const t=j.timing||{};if(t.answer)return String(t.answer).slice(0,10);if(j.status==="closed"&&/reject/.test(coTxt(j))&&j.closed)return String(j.closed).slice(0,10);return null}
+function coSent(j){return !!(j.applied||["applied","interviewing"].includes(j.status)||(j.timing&&j.timing.stage&&!/^closed by you/i.test(j.timing.stage))||/rejected_cv/.test(j.closed_reason||""))}
+function coDays(a,b){if(!a||!b)return null;return Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/864e5)}
+function coAns(j){const t=j.timing||{};if(t.days!=null&&coAnswer(j))return Math.round(t.days*10)/10;return coDays(coApplied(j),coAnswer(j))}
+function coMatch(j,q){const n=s=>String(s||"").toLowerCase().replace(/[^a-z0-9֐-׿]/g,"");const k=n(q);return k.length>1&&(n(j.company).includes(k)||n(j.title).includes(k)||n(j.id).includes(k))}
+function coInsight(rows,sent){const out=[];const lv=Math.max(0,...sent.map(coLevel));const rej=sent.filter(j=>coAnswer(j)&&/reject|cv/.test(coTxt(j)));
+  const fast=rej.filter(j=>{const d=coAns(j);return d!=null&&d<=1});
+  const open=rows.filter(j=>j.status==="ready");
+  if(!sent.length){out.push(["ok","Never sent here. Clean start: the first CV they see is the one you send now."]);return out}
+  if(lv<=2&&rej.length)out.push(["bad",`Stopped at the CV screen ${rej.length} of ${sent.length} time(s). The CV did not pass, not you. Before sending again: send a tailored one-pager built on this ad's words, and look for a warm route (a referral skips the screen).`]);
+  if(fast.length)out.push(["warn",`${fast.length} answer(s) came in 1 day or less. That is likely an automatic filter (form questions or missing must words), not a person reading. Check the knock-out questions and put the ad's exact must words in your top 3 lines.`]);
+  if(lv===3)out.push(["warn","Your CV passed here before. The drop came at the HR call. Prepare the 60-second pitch, salary range and why this company before the next try."]);
+  if(lv>=4)out.push(["ok","You reached interviews here, so they know you. Write to the person you met before you apply again."]);
+  const last=sent.map(coApplied).filter(Boolean).sort().pop();const ago=last?coDays(last,new Date().toISOString().slice(0,10)):null;
+  if(open.length&&ago!=null&&ago<45)out.push(["warn",`Last sent ${ago} days ago. Their system shows your earlier tries. Send to one open role only, through a person if you can.`]);
+  if(open.length>1)out.push(["warn",`${open.length} open roles here on the board. Pick the one that fits best and send once. Several at the same time reads as spray.`]);
+  return out}
+function renderCo(){const el=$("cobox");if(!el||!loaded)return;
+  const names=[...new Set(jobs.map(j=>j.company).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const rows=coQ?jobs.filter(j=>coMatch(j,coQ)):[];
+  let h=`<div class="cosearch"><label for="coin">Company</label> <input id="coin" list="colist" value="${esc(coQ)}" placeholder="Type a company, e.g. Company A" autocomplete="off"><datalist id="colist">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist> <button class="pill" id="coclr" type="button">Clear</button></div>`;
+  if(!coQ){el.innerHTML=h+`<p class="count">Type a company name. You get every row about it: sent, rejected, open, parked. Search looks in the company and the job title.</p>`;coWire();return}
+  if(!rows.length){el.innerHTML=h+`<p class="count">No rows match "${esc(coQ)}".</p>`;coWire();return}
+  const sent=rows.filter(coSent).sort((a,b)=>String(coApplied(a)||"9").localeCompare(String(coApplied(b)||"9")));
+  const dts=sent.map(coApplied).filter(Boolean).sort();
+  const gaps=dts.slice(1).map((d,i)=>coDays(dts[i],d));
+  const ans=sent.map(coAns).filter(d=>d!=null);
+  const lv=Math.max(0,...sent.map(coLevel));const st=CO_ST.find(x=>x[0]===lv);
+  const rej=sent.filter(j=>coAnswer(j)&&/reject|cv/.test(coTxt(j))).length;
+  const tile=(n,l,s)=>`<div class="cot"><b>${n}</b><span>${l}</span>${s?`<i>${s}</i>`:""}</div>`;
+  h+=`<div class="cotiles">${tile(sent.length,"Times sent",`${rows.length} rows in all`)}${tile(dts[0]||"-","First sent","")}${tile(dts[dts.length-1]||"-","Last sent",dts.length?coDays(dts[dts.length-1],new Date().toISOString().slice(0,10))+" days ago":"")}${tile(gaps.length?gaps.join(", "):"-","Days between sends",gaps.length?"cadence":"one send only")}${tile(ans.length?ans.join(", "):"-","Days to their answer",ans.some(d=>d<=1)?"1 day or less = likely automatic":"")}${tile(rej,"Rejections",`of ${sent.length} sent`)}<div class="cot ${st[2]}"><b>${esc(st[1])}</b><span>Furthest stage reached</span></div></div>`;
+  h+=`<div class="coins">${coInsight(rows,sent).map(([c,t])=>`<p class="${c}"><b>${c==="bad"?"Action":c==="warn"?"Watch":"Good"}:</b> ${esc(t)}</p>`).join("")}</div>`;
+  const ord=j=>coSent(j)?0:j.status==="ready"?1:2;
+  const all=[...rows].sort((a,b)=>ord(a)-ord(b)||String(coApplied(a)||a.updated||"").localeCompare(String(coApplied(b)||b.updated||"")));
+  h+=`<div class="scroll"><table class="cotab"><thead><tr><th>Role</th><th>Status</th><th>Sent</th><th>Answer</th><th>Days</th><th>Stage reached</th><th>Label</th></tr></thead><tbody>${all.map(j=>{const a=coApplied(j),b=coAnswer(j),d=coAns(j),L=CO_ST.find(x=>x[0]===coLevel(j)),hg=HIST[(j.hist||{}).tag]||HIST.none;
+    return `<tr><td><button class="lk" data-find="${esc(j.id)}" title="Open this card in Jobs">${esc(j.title)}</button>${j.link?` <a href="${esc(j.link)}" target="_blank" rel="noopener" title="Open the ad">ad</a>`:""}<br><small>${esc(j.company)}</small></td><td>${esc(STL[j.status]||j.status)}</td><td>${a||(coSent(j)?"date unknown":"-")}</td><td>${b||"-"}</td><td>${d==null?"-":d+(d<=1?" (auto?)":"")}</td><td><span class="cop ${L[2]}">${esc(L[1])}</span>${(j.timing||{}).stage?`<br><small>${esc(j.timing.stage)}</small>`:""}</td><td><span class="cop ${hg[1]}">${esc(hg[0])}</span></td></tr>`}).join("")}</tbody></table></div>`;
+  h+=`<p class="count">Built from the board rows only. "Sent" dates come from the row or from the answer date minus the days it took. "date unknown" = the row says sent but has no date. Stage words come from the Screening vs Outcomes task and Gmail notes.</p>`;
+  el.innerHTML=h;coWire();setTimeout(enhance,0)}
+function coWire(){const i=$("coin");if(!i)return;const go=()=>{coQ=i.value.trim();LS.set("jb2_coq",coQ);const p=i.selectionStart;renderCo();const n=$("coin");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}};
+  i.oninput=()=>{clearTimeout(coWire.t);coWire.t=setTimeout(go,250)};$("coclr").onclick=()=>{coQ="";LS.set("jb2_coq","");renderCo()}}
+
+function renderCanon(){const c=meta.canon;if(!c)return;const E=x=>esc(String(x));
+$("canonUpd").textContent="Updated "+c.updated+" - "+c.owner;
+$("canonWho").innerHTML=c.who.map(r=>`<tr><td><b>${E(r[0])}</b></td><td>${E(r[1])}</td></tr>`).join("");
+const v=c.cv;$("canonCv").innerHTML=`<p style="font-size:22px;margin:4px 0"><b>${E(v.version)}</b> is canon</p><p><small>Since ${E(v.since)} &middot; file ${E(v.file)} &middot; sha256 ${E(v.sha)}...</small></p><p>${E(v.change)}</p><p><button class="btn main" disabled title="Demo: no file">Download CV ${E(v.version)} &#8595; (demo)</button></p><p><small>${E(v.rule)}</small></p>`;
+$("canonTgt").innerHTML=`<p><b>Targeting now</b></p><ul>${c.targets.map(t=>`<li>${E(t)}</li>`).join("")}</ul><p><b>Exploring</b> <small>(${E(c.exploring_note)})</small></p><ul>${c.exploring.map(t=>`<li>${E(t)}</li>`).join("")}</ul>`;
+$("canonRules").innerHTML=c.rules.map(r=>`<li>${E(r)}</li>`).join("");
+$("canonDefs").innerHTML=c.definitions.map(r=>`<tr><td><b>${E(r[0])}</b></td><td>${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"")}</td></tr>`).join("")}
+/* PAGE TABS + DASHBOARD (curator 14 Dec) */
+const PAGES=[["map","Map"],["canon","Profile"],["dash","Dashboard"],["now","Now"],["jobs","Jobs"],["prospects","Not sent yet"],["ghosts","Ghosts"],["company","Company"],["recruiters","Recruiters"],["channels","Channels"],["screen","Screening"],["rules","Rules"]];
+let page=LS.get("jb3_page")||"map";
+function showPage(k,keep){if(!PAGES.some(p=>p[0]===k))k="dash";page=k;LS.set("jb3_page",k);document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("act",s.id===k));
+  document.querySelectorAll("nav.sec [data-page]").forEach(b=>{const on=b.dataset.page===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});if(!keep)window.scrollTo(0,0);setTimeout(enhance,0)}
+function showFor(el){const s=el&&el.closest?el.closest("main>section"):null;if(s&&s.id!==page)showPage(s.id,true)}
+function navCounts(){if(!loaded)return;const n={dash:jobs.filter(coSent).length,now:(()=>{try{return alertsData().length}catch(e){return ""}})(),jobs:jobs.length,prospects:jobs.filter(j=>j.status==="ready").length,ghosts:jobs.filter(j=>isGhost(j)&&j.status!=="closed").length};
+  document.querySelectorAll("nav.sec [data-page]").forEach(b=>{const c=b.querySelector("i");if(c)c.textContent=n[b.dataset.page]??""})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){showPage(b.dataset.page);return}const gc=e.target.closest("[data-gclose]");if(gc){const id=gc.dataset.gclose,r=document.getElementById("gr-"+id),n=document.getElementById("gn-"+id);gc.disabled=true;act(id,"closed",r?r.value:"no_answer",n?n.value.trim():"");return}const ds=e.target.closest("[data-dsort]");if(ds){e.stopPropagation();const i=+ds.dataset.dsort,c=dSort[dGrp]||(dGrp==="month"?{i:0,d:-1}:{i:1,d:-1});dSort[dGrp]=c.i===i?{i,d:-c.d}:{i,d:i===0&&dGrp!=="month"?1:-1};renderDash();return}const g=e.target.closest("[data-dg]");if(g){dGrp=g.dataset.dg;LS.set("jb2_dgrp",dGrp);renderDash()}},true);
+let dGrp=LS.get("jb2_dgrp")||"month",dSort={};
+function dOut(j){if(j.status==="closed"&&(j.closed_reason==="no_answer"||j.closed_reason==="company_closed"))return "ghost";const r=dOut0(j);if(r==="wait"){const a=coApplied(j);if(a&&coDays(a,new Date().toISOString().slice(0,10))>14)return "ghost"}return r}
+function gScore(j){const g=j.ghost_check;return g&&typeof g.score==="number"?{s:g.score,w:g.why||"",c:g.checked||""}:null}
+function gReason(j){const g=j.ghost_check;return g&&g.reason?g.reason:"no_answer"}
+function gCell(j){const g=gScore(j);if(!g)return `<small>Not checked yet</small>`;const cl=g.s>=80?"gs-hi":g.s>=50?"gs-mid":"gs-lo",lab=g.s>=80?"Safe to close":g.s>=50?"Probably dead":"Still alive";return `<span class="gscore ${cl}" title="${esc(g.w)}">${g.s}</span><br><small>${lab}</small><br><small class="gwhy">${esc(g.w)}</small>`}
+function ghostLinks(j){const o=[],li="https://www.linkedin.com/jobs/search/?keywords="+encodeURIComponent((j.company+" "+j.title).replace(/\(.*?\)/g," ").replace(/\s+/g," ").trim())+"&geoId=101620260";
+if(j.link)o.push(`<a class="btn main" href="${esc(j.link)}" target="_blank" rel="noopener" title="The job ad. If it says closed or no longer accepting, close this loop.">Open the job &#8599;</a>`);
+if(j.mail_url)o.push(`<a class="btn${j.link?"":" main"}" href="${esc(j.mail_url)}" target="_blank" rel="noopener" title="Your sent mail with the CV (opens in your Gmail).">Open your sent mail &#8599;</a>`);
+if(j.jd&&j.jd.url)o.push(jdBtn(j));
+if(!j.link)o.push(`<span class="gnone" title="Searched LinkedIn, the company careers page and job sites.">No live posting found</span>`);
+if(j.live_checked)o.push(`<small class="gchk">Checked ${esc(String(j.live_checked).slice(0,16))}</small>`);
+return o.join("")}
+function isGhost(j){return coSent(j)&&dOut(j)==="ghost"}
+function dOut0(j){const c=j.timing&&j.timing.stage?stageClass(j):null;
+  if(c==="human")return "human";if(c==="cv")return "cv";if(c==="roleclosed")return "closed";if(c==="wait")return "wait";if(c==="unk"||c==="own")return "unk";
+  if(j.status==="interviewing")return "human";const l=coLevel(j);if(l>=3)return "human";if(l===2)return "cv";if(j.status==="applied")return "wait";return "unk"}
+function dLvl(j){return dOut(j)==="human"?Math.max(3,coLevel(j)):0}
+const dPct=(a,b)=>b>=20?`${Math.round(a/b*100)}% (${a} of ${b})`:`${a} of ${b}`;
+const dMed=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function dLine(pts){const W=680,H=250,L=56,R=120,T=26,B=34,n=pts.length,mx=Math.max(1,...pts.map(p=>p[1])),top=Math.ceil(mx/5)*5||5;
+  const x=i=>L+(n<2?0:(W-L-R)*i/(n-1)),y=v=>T+(H-T-B)*(1-v/top),vals=pts.map(p=>p[1]),mean=vals.reduce((a,b)=>a+b,0)/n,med=dMed(vals);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Applications sent per month" style="width:100%;max-width:${W}px;height:auto">`;
+  for(let t=0;t<=top;t+=top/5){s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${t}</text>`}
+  s+=`<text x="14" y="${(T+H-B)/2}" text-anchor="middle" font-size="12" fill="var(--soft)" transform="rotate(-90 14 ${(T+H-B)/2})">Applications sent</text>`;
+  const ref=(v,c,l,dy)=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-R+6}" y="${y(v)+dy}" font-size="12" fill="${c}">${l} ${Math.round(v*10)/10}</text>`;
+  const close=Math.abs(y(mean)-y(med))<13;s+=ref(mean,"var(--warn)","Average",close?-3:4)+ref(med,"var(--ok)","Median",close?11:4);
+  s+=`<polyline fill="none" stroke="var(--gold)" stroke-width="2.5" points="${pts.map((p,i)=>x(i)+","+y(p[1])).join(" ")}"/>`;
+  pts.forEach((p,i)=>{s+=`<circle cx="${x(i)}" cy="${y(p[1])}" r="4" fill="var(--gold)"/><text x="${x(i)}" y="${y(p[1])-8}" text-anchor="middle" font-size="12" fill="var(--ink)">${p[1]}</text><text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--soft)">${p[0]}</text>`});
+  return s+`<text x="${(L+W-R)/2}" y="${H-1}" text-anchor="middle" font-size="11" fill="var(--mute)">Month sent</text></svg>`}
+const PM={"recruiters": {"x": 1118, "y": 132, "c": "#8fd3ff", "place": "Lifeguard Hut", "tab": "Recruiters", "q": "Which recruiters do I know?", "d": "LinkedIn recruiters, one row each, with outreach status."}, "channels": {"x": 110, "y": 125, "c": "#38c6d9", "place": "The Springs", "tab": "Channels", "q": "Where do my jobs come from?", "d": "Every feeder that pours roles into the board, and if it flows."}, "now": {"x": 300, "y": 150, "c": "#ffb347", "place": "Start here", "tab": "Now", "q": "What needs me today?", "d": "Alerts, follow-ups due, and how fresh the data is."}, "prospects": {"x": 500, "y": 110, "c": "#7be495", "place": "Launch Pool", "tab": "Not sent yet", "q": "Which roles are waiting for me to send?", "d": "One list of every open role, sortable by fit and date."}, "jobs": {"x": 700, "y": 172, "c": "#ff6f91", "place": "The Big Slide", "tab": "Jobs", "q": "What is on each job card?", "d": "Every role with fit, CV match, gaps, CV download and next step."}, "ghosts": {"x": 930, "y": 120, "c": "#b48cff", "place": "Ghost Lagoon", "tab": "Ghosts", "q": "Who never answered?", "d": "Sent, then silence over 14 days. Close each loop with a reason."}, "screen": {"x": 1012, "y": 332, "c": "#ffd166", "place": "Filter Falls", "tab": "Screening", "q": "Why did the first screen say yes or no?", "d": "Outcomes, likely causes of a no, and speed of answers."}, "dash": {"x": 800, "y": 470, "c": "#4dd0a8", "place": "Lookout Tower", "tab": "Dashboard", "q": "Am I getting anywhere?", "d": "The whole funnel from above: sent, rejected, calls, ghosts."}, "company": {"x": 540, "y": 402, "c": "#ff9f6e", "place": "History Island", "tab": "Company", "q": "What is my history with this company?", "d": "Type a name: every send, every answer, how far you got."}, "canon": {"x": 300, "y": 470, "c": "#9ad0f5", "place": "Home Harbor", "tab": "Profile", "q": "Who is this board for?", "d": "The candidate profile, the CV every agent uses, and the word list."}};
+function pmShow(k){const p=$("pmpop"),s=PM[k];document.querySelectorAll(".pmap .st").forEach(g=>g.classList.toggle("on",g.dataset.st===k));if(!s||!p){if(p)p.hidden=true;return}
+  p.style.setProperty("--pc",s.c);p.innerHTML=`<b>${esc(s.place)}</b><em>${esc(s.q)}</em><span>${esc(s.d)}</span><div class="row"><button class="go" data-page="${k}">Open ${esc(s.tab)}</button><button class="x" data-pmx="1">Close</button></div>`;p.hidden=false;
+  const W=1200,H=640,bx=p.parentElement.getBoundingClientRect(),sc=bx.width/W,pw=300,ph=p.offsetHeight||170;let x=s.x*sc+56*sc,y=s.y*sc-ph/2;if(x+pw>bx.width-8)x=s.x*sc-56*sc-pw;x=Math.max(8,x);y=Math.max(8,Math.min(bx.height-ph-8,y));p.style.left=x+"px";p.style.top=y+"px"}
+document.addEventListener("click",e=>{const s=e.target.closest(".pmap .st");if(s){pmShow(s.dataset.st);return}if(e.target.closest("[data-pmx]")||(!e.target.closest("#pmpop")&&$("pmpop")&&!$("pmpop").hidden&&e.target.closest("#map")))pmShow("")});
+document.addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".pmap .st");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pmShow(s.dataset.st)}if(e.key==="Escape")pmShow("")});
+const GRS=["no_answer","company_closed","role_filled","rejected_cv","withdrew","not_for_me","other"];
+function renderGhosts(){const el=$("ghostbox");if(!el||!loaded)return;setTimeout(enhance,0);
+  const today=new Date().toISOString().slice(0,10),G=jobs.filter(j=>isGhost(j)&&j.status!=="closed"),done=jobs.filter(j=>isGhost(j)&&j.status==="closed");
+  const nodate=jobs.filter(j=>coSent(j)&&dOut(j)==="wait"&&!coApplied(j));
+  const d=j=>coDays(coApplied(j),today);G.sort((a,b)=>(gScore(b)?gScore(b).s:-1)-(gScore(a)?gScore(a).s:-1)||d(b)-d(a));
+  const ds=G.map(d),med=dMed(ds),o30=ds.filter(x=>x>30).length;
+  const tile=(n,l,s)=>`<div class="cot"><b>${n}</b><span>${l}</span>${s?`<i>${s}</i>`:""}</div>`;
+  const row=j=>{const a=coApplied(j),n=a?d(j):null;return `<tr><td><b>${esc(j.company)}</b></td><td><button class="lk" data-find="${esc(j.id)}" title="Open this card in Jobs">${esc(j.title)}</button></td><td class="n">${a||"date unknown"}</td><td class="n">${n==null?"-":n}</td><td>${gCell(j)}</td><td>${a?`${a}: you sent it`:"not recorded"}<br><small>No reply mail found since.</small></td><td>${esc(j.route||"not recorded")}</td><td>${esc(String(j.cv||"not recorded").slice(0,22))}</td><td><div class="acts">${ghostLinks(j)}</div><div class="gcl"><select id="gr-${esc(j.id)}" aria-label="Reason for closing" ${readOnly?"disabled":""}>${GRS.map(k=>`<option value="${k}"${k===gReason(j)?" selected":""}>${esc(RSN[k])}</option>`).join("")}</select><input id="gn-${esc(j.id)}" type="text" maxlength="200" placeholder="Note (optional)" aria-label="Note" ${readOnly?"disabled":""}><button class="btn main" data-gclose="${esc(j.id)}" ${readOnly?"disabled":""}>Close</button></div></td></tr>`};
+  const head=`<tr><th>Company</th><th>Role</th><th>Sent</th><th>Days silent</th><th title="0 to 100. 80 or more = safe to close: no live posting was found and the silence is long.">Close score</th><th>Last point of contact</th><th>Route</th><th>CV sent</th><th>Close the loop</th></tr>`;
+  let h=`<div class="cotiles">${tile(G.length,"Open ghosts","sent over 14 days ago, no answer")}${tile(med==null?"-":Math.round(med),"Median days silent","")}${tile(o30,"Silent over 30 days",`of ${G.length}`)}${tile(done.length,"Loops you closed","as ghosted or company shut down")}${tile(nodate.length,"No answer, sent date unknown","listed in the second table")}</div>`;
+  h+=`<div class="coins"><p class="warn"><b>How to close a loop:</b> open the job. If the ad is gone, pick a reason and press Close. If it is still open, send one short follow-up, or find a person there. If nothing comes back in 7 more days, close it. You can undo a close right after you press it.</p></div>`;
+  h+=G.length?`<div class="box"><h3>Open ghosts (${G.length})</h3><div class="scroll"><table class="ght">${head}${G.map(row).join("")}</table></div><p class="note">Longest silence first. Click a column name to sort. "Last point of contact" is the day you sent it, because no reply mail was found. ${readOnly?"Sign in to Claude to use the Close button.":""}</p></div>`:`<div class="empty">No ghosts. Every sent application is either answered or still inside 14 days.</div>`;
+  if(nodate.length)h+=`<div class="box" style="margin-top:14px"><h3>No answer, sent date unknown (${nodate.length})</h3><div class="scroll"><table class="ght">${head}${nodate.map(row).join("")}</table></div><p class="note">These rows say "sent" but hold no date, so the silence cannot be counted.</p></div>`;
+  el.innerHTML=h}
+function renderDash(){const el=$("dashbox");if(!el||!loaded)return;setTimeout(enhance,0);
+  const S=jobs.filter(coSent),N=S.length;if(!N){el.innerHTML=`<div class="empty">No sent applications on the board yet.</div>`;return}
+  const by=k=>S.filter(j=>dOut(j)===k),H=by("human"),CV=by("cv"),RC=by("closed"),W=by("wait"),G=by("ghost"),U=by("unk"),ans=H.length+CV.length+RC.length;
+  const I4=H.filter(j=>dLvl(j)>=4),I5=H.filter(j=>dLvl(j)>=5),HR=H.filter(j=>/reject|declin/i.test(coTxt(j))),rejAll=CV.length+HR.length;
+  const dts=S.map(coApplied).filter(Boolean).sort(),today=new Date().toISOString().slice(0,10),ago=d=>coDays(d,today);
+  const d7=dts.filter(d=>ago(d)<=7).length,d30=dts.filter(d=>ago(d)<=30).length;
+  const spd=CV.map(coAns).filter(d=>d!=null),fast=spd.filter(d=>d<=1).length,medS=dMed(spd);
+  const oldW=G;
+  const cvBig=CV.length>=H.length,oth=RC.length+U.length,share=n=>dPct(n,N)+" of sent";
+  const tile=(n,l,s,a)=>`<button class="cot dtile" ${a||""}><b>${n}</b><span>${l}</span>${s?`<i>${s}</i>`:""}</button>`;
+  const B4=[["cv","CV rejected","Rejected before any person spoke to you.",CV.length,'data-scr="c" data-v="cv"'],["hu","Got to a first call or further","A recruiter, HR or manager answered.",H.length,'data-scr="c" data-v="human"'],["wa","Waiting, 14 days or less","Sent recently. No rejection and no call yet.",W.length,'data-scr="c" data-v="wait"'],["gh","Ghosted, over 14 days","No answer at all. See the Ghosts tab to close each loop.",G.length,'data-page="ghosts"'],["ot","Neither","Role closed before a decision ("+RC.length+") or no outcome mail found ("+U.length+").",oth,'data-page="screen"']];
+  const frow=(k,l,d,n,base,a,w)=>`<button class="fz ${k}" ${a} title="Click to see these rows"><span class="fl"><b>${esc(l)}</b><small>${esc(d)}</small></span><span class="fg"><i style="width:${base?Math.max(n?2:0,Math.round(n/base*100)):0}%"></i></span><span class="fv"><b>${n}</b><small>${dPct(n,base)} ${w}</small></span></button>`;
+  const still=Math.max(0,H.length-HR.length);
+  let h=`<p class="dbl"><b>Bottom line:</b> you sent <b>${N}</b> applications${dts.length?` since <b>${dts[0]}</b>`:""}. <b>${CV.length}</b> were rejected at the CV, <b>${H.length}</b> got to a first call or further, <b>${W.length}</b> are waiting 14 days or less, <b>${G.length}</b> are ghosted (silent over 14 days), and <b>${oth}</b> are neither. ${cvBig?"Your biggest loss is the CV screen, before any person talks to you. That is a CV and ATS problem, not an interview problem.":"Most answers reach a human. Your bigger loss is after the first call."}</p>`;
+  h+=`<div class="cotiles">${tile(N,"Sent",dts.length?`${dts[0]} to ${dts[dts.length-1]}`:"dates not recorded",'data-al="tab" data-v="applied"')}${tile(d7,"Sent in the last 7 days",`${d30} in the last 30 days`,'data-al="tab" data-v="applied"')}${tile(ans,"Got any answer",share(ans),'data-page="screen"')}${tile(G.length,"Ghosted",`silent over 14 days; ${W.length} more are waiting`,'data-page="ghosts"')}${tile(medS==null?"-":Math.round(medS*10)/10,"Median days to a CV rejection",spd.length?`${fast} of ${spd.length} in 1 day or less`:"no timed rejections",'data-scr="c" data-v="cv"')}</div>`;
+  h+=`<div class="grid2"><div class="box"><h3>What happened to the ${N} you sent</h3><p class="note">Every sent application is in exactly one of these 5 groups. ${CV.length} + ${H.length} + ${W.length} + ${G.length} + ${oth} = ${CV.length+H.length+W.length+G.length+oth}.</p>
+    <div class="seg" role="img" aria-label="Split of sent applications">${B4.map(([k,l,d,n])=>n?`<i class="${k}" style="flex:${n} 0 0" title="${esc(l)}: ${n}"></i>`:"").join("")}</div>
+    <div class="fzs">${B4.map(([k,l,d,n,a])=>frow(k,l,d,n,N,a,"of sent")).join("")}</div>
+    <h4 class="fh">After a first call (${H.length})</h4>
+    <div class="fzs">${frow("hu","Reached an interview","A real interview round, beyond the first call.",I4.length,H.length,'data-scr="c" data-v="human"',"of first calls")}${frow("hu","Reached a home test","",I5.length,H.length,'data-scr="c" data-v="human"',"of first calls")}${frow("cv","Rejected after contact","A no after a person spoke to you.",HR.length,H.length,'data-scr="c" data-v="human"',"of first calls")}${frow("wa","Not rejected so far","Still open, or ended another way.",still,H.length,'data-scr="c" data-v="human"',"of first calls")}</div>
+    <p class="note">Biggest loss: <b>${cvBig?"the CV screen":"after the first call"}</b>. Interview and home test show how far a first call went. Rejected plus not rejected add up to ${H.length}.</p></div>`;
+  const mon={};S.forEach(j=>{const a=coApplied(j);if(a){const k=a.slice(0,7);(mon[k]=mon[k]||[]).push(j)}});const mk=Object.keys(mon).sort();
+  const pts=[];if(mk.length){let [y,m]=mk[0].split("-").map(Number);const end=mk[mk.length-1];for(let g=0;g<36;g++){const k=y+"-"+String(m).padStart(2,"0");pts.push([k.slice(2),(mon[k]||[]).length]);if(k===end)break;m++;if(m>12){m=1;y++}}}
+  const peak=[...pts].sort((a,b)=>b[1]-a[1])[0];
+  h+=`<div class="box"><h3>Sent per month${peak?`: the peak was ${peak[0]} with ${peak[1]}`:""}</h3>${pts.length>1?dLine(pts):`<p class="note">Not enough dated rows for a line.</p>`}<p class="note">Counts applications by the month you sent them. ${N-dts.length} sent row(s) have no date and are left out of this chart.</p></div></div>`;
+  const cvk=j=>{const c=String(j.cv||"").trim();if(!c||/not verified/i.test(c))return "Not recorded";if(/tailored|one-pager|1-pager/i.test(c))return "Tailored one-pager";const v=c.match(/v\d+/i);return v?"Two-pager "+v[0]:c.slice(0,24)};
+  const DG=[["month","Month sent",j=>(coApplied(j)||"No date").slice(0,7),true],["level","Role level",roleType],["cv","CV sent",cvk],["route","Route",j=>j.route||"not recorded"]];
+  const dg=DG.find(x=>x[0]===dGrp)||DG[0],gm=new Map();S.forEach(j=>{const key=dg[2](j);if(!gm.has(key))gm.set(key,[]);gm.get(key).push(j)});
+  const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],lab=k=>dg[0]==="month"&&/^\d{4}-\d{2}$/.test(k)?MN[+k.slice(5)-1]+" "+k.slice(0,4):k;
+  const isNone=k=>/^(no date|not recorded|role not named)$/i.test(k);
+  const R=[...gm.keys()].map(key=>{const r=gm.get(key),c=x=>r.filter(j=>dOut(j)===x).length;return [key,r.length,c("cv"),c("human"),c("wait"),c("ghost"),c("closed")+c("unk")]});
+  const so=dSort[dg[0]]||(dg[0]==="month"?{i:0,d:-1}:{i:1,d:-1}),val=(r,i)=>i===7?(r[1]?r[3]/r[1]:0):r[i];
+  R.sort((x,y)=>{const nx=isNone(x[0]),ny=isNone(y[0]);if(nx!==ny)return nx?1:-1;const a=val(x,so.i),b=val(y,so.i);return (typeof a==="number"?a-b:String(a).localeCompare(String(b)))*so.d||String(x[0]).localeCompare(String(y[0]))});
+  const HD=[dg[1],"Sent","CV rejected","First call or further","Waiting","Ghosted","Neither","First-call share of sent"];
+  h+=`<div class="box" style="margin-top:14px"><h3>Break it down</h3><div class="dgp" role="group" aria-label="Break down by">${DG.map(x=>`<button class="pill" data-dg="${x[0]}" aria-pressed="${x[0]===dg[0]}">${x[1]}</button>`).join("")}</div>
+    <div class="scroll"><table class="dgt"><tr>${HD.map((t,i)=>`<th class="srt${so.i===i?(so.d>0?" asc":" desc"):""}" data-dsort="${i}" title="Click to sort">${t}</th>`).join("")}</tr>${R.map(r=>`<tr${isNone(r[0])?' class="none"':""}><td>${esc(lab(r[0]))}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${dPct(r[3],r[1])}</td></tr>`).join("")}</table></div>
+    <p class="note">Click a column name to sort; click again to flip. Rows with no value ("No date", "not recorded") always stay at the bottom. The 5 middle columns add up to Sent.</p></div>`;
+  const ins=[];
+  if(cvBig)ins.push(["bad","Focus 1 - the CV screen.",`${CV.length} of ${ans} answers were a stop at the CV screen. A person never spoke to you there. Assumption: the CV sent did not show the ad's must words fast enough. Do: send only the tailored one-pager for that ad, put its exact must words in the top 3 lines, and use a warm route when you have one.`]);
+  if(spd.length)ins.push([fast/spd.length>=.3?"warn":"ok","Speed of the no.",`${fast} of ${spd.length} timed CV rejections came in 1 day or less${medS!=null?`; the median is ${Math.round(medS*10)/10} days`:""}. ${fast/spd.length>=.3?"Many fast answers point to automatic filters: check knock-out questions (years, location, salary field) before you send.":"Most rejections take more than a day, so a person or a slow filter reads the CV. The top third of page 1 decides."}`]);
+  if(G.length)ins.push(["warn","Ghosts.",`${G.length} applications got no answer for more than 14 days. Treat each as a no unless you follow up once. Open the Ghosts tab and close each loop.`]);
+  if(H.length)ins.push([HR.length>I4.length?"warn":"ok","After a human answers.",`${H.length} reached a human; ${I4.length} went on to an interview and ${HR.length} ended in a rejection after contact. ${HR.length>I4.length?"The first call is the second place to work on: the 60-second pitch and the why-this-company answer.":"When a human sees you, you usually move on. The problem is getting seen."}`]);
+  if(U.length+(N-dts.length)>0)ins.push(["mute","Data gaps.",`${U.length} sent row(s) have no verified outcome and ${N-dts.length} have no sent date. Numbers here are a floor, not the full picture.`]);
+  h+=`<div class="box" style="margin-top:14px"><h3>Insights and what to do</h3><div class="coins">${ins.map(([c,t,d])=>`<p class="${c}"><b>${esc(t)}</b> ${esc(d)}</p>`).join("")}</div><p class="note">Built from the board rows. Outcome words come from the Screening task and Gmail notes. Same rows as the Screening tab, plus sent rows the task has not read yet.</p></div>`;
+  el.innerHTML=h}
+
+function renderRecruiters(){const el=$("recbox");if(!el)return;
+  const key=u=>String(u||"").toLowerCase().split("?")[0].replace(/\/+$/,"");
+  const seen=new Set(),rows=[];for(const r of RECS){const k=key(r.profile)||("n:"+String(r.name||"").toLowerCase());if(seen.has(k))continue;seen.add(k);rows.push(r)}
+  const ST=[["contacted","Contacted","ok"],["not_contacted","Not contacted","warn"],["unverified","Not yet verified","mute"]];
+  const stOf=r=>ST.some(s=>s[0]===r.status)?r.status:"unverified";
+  const cnt=k=>rows.filter(r=>stOf(r)===k).length;
+  const jobsFor=r=>{const c=String(r.company||"").toLowerCase().trim();return c?jobs.filter(j=>String(j.company||"").toLowerCase().includes(c)).length:0};
+  let h=`<div class="cotiles"><div class="cot"><b>${rows.length}</b><span>Recruiters</span></div>`+ST.map(([k,l,c])=>`<div class="cot ${c==="ok"?"ok":c==="warn"?"warn":""}"><b>${cnt(k)}</b><span>${l}</span></div>`).join("")+`</div>`;
+  h+=`<div class="cosearch"><input id="recq" type="search" placeholder="Search name, company or role" aria-label="Search recruiters" value="${esc(recQ)}">`+[["","All"]].concat(ST.map(s=>[s[0],s[1]])).map(([k,l])=>`<button class="tabsm${recF===k?" on":""}" data-recf="${k}" aria-pressed="${recF===k}">${esc(l)}</button>`).join("")+`</div>`;
+  const q=recQ.toLowerCase(),list=rows.filter(r=>(!recF||stOf(r)===recF)&&(!q||[r.name,r.company,r.role].join(" ").toLowerCase().includes(q)));
+  if(!rows.length)h+=`<div class="box"><p><b>No recruiters on the list yet.</b> The section is ready: name, profile link, who they recruit for, outreach status, last contact, jobs on the board from that company, and the next step.</p></div>`;
+  else if(!list.length)h+=`<p class="note">No recruiter matches this filter.</p>`;
+  else h+=`<div class="tblw"><table class="rtbl"><thead><tr><th>Name</th><th>Recruits for</th><th>Status</th><th>Last contact</th><th>Jobs on board</th><th>Next</th></tr></thead><tbody>`+list.map(r=>{const s=ST.find(x=>x[0]===stOf(r));const n=jobsFor(r);return `<tr><td>${r.profile?`<a href="${esc(r.profile)}" target="_blank" rel="noopener">${esc(r.name||"(no name)")}</a>`:esc(r.name||"(no name)")}</td><td>${esc([r.role,r.company].filter(Boolean).join(" - ")||"not shown")}</td><td><span class="pill ${s[2]} flat">${s[1]}</span></td><td>${esc(r.last||"-")}</td><td>${n?`<a href="#find=${encodeURIComponent(r.company)}">${n}</a>`:"0"}</td><td>${esc(r.next||"-")}</td></tr>`}).join("")+`</tbody></table></div>`;
+  el.innerHTML=h;
+  const qi=$("recq");if(qi)qi.oninput=e=>{recQ=e.target.value;const p=e.target.selectionStart;renderRecruiters();const n=$("recq");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}};
+  el.querySelectorAll("[data-recf]").forEach(b=>b.onclick=()=>{recF=b.dataset.recf;renderRecruiters()})}
+const AGENCIES=[
+["Staffing Agency K (demo)","agency","^company k$"],
+["Staffing Agency N (demo)","agency","^company n$"],
+["System House U (demo)","system house","^company u$"]
+];
+function renderAgencies(){const el=$("agbox");if(!el)return;
+  const rows=AGENCIES.map(([n,k,r])=>{const re=new RegExp(r,"i");const js=snap.filter(j=>re.test(j.company||""));const c={};js.forEach(j=>c[j.status]=(c[j.status]||0)+1);return {n,k,js,c}}).filter(x=>x.js.length).sort((a,b)=>b.js.length-a.js.length);
+  if(!rows.length){el.innerHTML='<p class="muted">No agency roles on the board yet.</p>';return}
+  el.innerHTML='<div class="tblw"><table class="rtbl"><thead><tr><th>Agency</th><th>Type</th><th>Roles on board</th><th>To send</th><th>Applied</th><th>Closed or parked</th></tr></thead><tbody>'+rows.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.k)}</td><td>${x.js.length}</td><td>${x.c.ready||0}</td><td>${(x.c.applied||0)+(x.c.interviewing||0)}</td><td>${(x.c.closed||0)+(x.c.parked||0)}</td></tr>`).join("")+'</tbody></table></div>'}
+function render(){renderRecruiters();renderAgencies();renderNow();renderCo();renderDash();renderGhosts();navCounts();renderList();renderProspects();renderChannels();renderScr();enhance();
+  $("foot").textContent=loaded?`Board ${meta.version||""} - ${meta.updated||""} Israel time. Your clicks save at once and beat every agent. Agents fold them into the data on their next run.`:""}
+let toastT=null,undoFn=null;
+function toast(msg,fn){$("tmsg").textContent=msg;undoFn=fn;$("tundo").hidden=!fn;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").hidden=true;undoFn=null},9000)}
+async function save(id,patch){const cur=jobs.find(x=>x.id===id)||{};
+  try{await db.doc("jobs/"+id).update(patch)}catch(e){const doc=Object.assign({},cur,patch);delete doc.id;await db.doc("jobs/"+id).set(doc)}}
+async function act(id,status,reason,note){if(!db)return;const cur=jobs.find(x=>x.id===id);if(!cur)return;
+  const prev={status:cur.status,applied:cur.applied||"",route:cur.route||"",closed_reason:cur.closed_reason||"",closed:cur.closed||"",closed_note:cur.closed_note||"",close_stage:cur.close_stage||""};
+  const today=new Date().toISOString().slice(0,10),iso=new Date().toISOString();
+  const patch={status,updated:today,user_action:{action:status,at:iso,reason:reason||"",note:note||""}};
+  if(status==="applied"){patch.applied=today;patch.route=reason||"";patch.user_action.cv=(meta.cv_top&&meta.cv_top.version)||""}
+  if(status==="closed"){patch.closed=cur.status==="closed"&&cur.closed?cur.closed:today;patch.closed_reason=reason||"";patch.closed_note=note||"";patch.close_stage=cur.status==="closed"?(cur.close_stage||""):cur.status}
+  if(status==="parked"){patch.closed_reason=reason||"";patch.closed_note=note||"";patch.close_stage=cur.status==="parked"?(cur.close_stage||""):cur.status}
+  if(status==="ready"){patch.closed_reason="";patch.closed="";patch.closed_note="";patch.close_stage=""}
+  pick=null;rpick=null;
+  try{await save(id,patch);Object.assign(cur,patch);render();
+    toast(`${cur.company}: ${status==="applied"?"marked applied ("+(ROUTES.find(r=>r[0]===reason)||["",reason])[1]+")":status==="closed"?"closed - "+(RSN[reason]||reason||""):status==="parked"?"parked - "+(RSN[reason]||reason||""):status==="ready"?"back in To send":"moved to "+STL[status]}.`,async()=>{const back=Object.assign({},prev,{updated:today,user_action:{action:prev.status,at:new Date().toISOString(),reason:"undo"}});try{await save(id,back);Object.assign(cur,back);render();toast("Undone.",null)}catch(e){toast("Undo did not save. Try again.",null)}})}
+  catch(e){toast("That click did not save. Try again in a moment.",null)}}
+function find(id){const j=jobs.find(x=>x.id===id);if(!j)return;clearF();tab="all";q="";render();
+  requestAnimationFrame(()=>{const el=document.getElementById("c-"+id);if(el){showFor(el);el.scrollIntoView({block:"center"});el.classList.add("flash");const d=el.querySelector("details");if(d)d.open=true;setTimeout(()=>el.classList.remove("flash"),2500)}})}
+function go(k){tab=k;if(k!=="due")try{history.replaceState(null,"","#"+k)}catch(e){}renderList()}
+document.addEventListener("click",e=>{const T=e.target;let b;
+  if((b=T.closest("[data-tab]"))){go(b.dataset.tab);return}
+  if((b=T.closest("[data-clear]"))){clearF();renderList();return}
+  if((b=T.closest("[data-preset]"))){F.t=F.t.join()==="analyst,lead,ds"?[]:["analyst","lead","ds"];saveF();renderList();return}
+  if((b=T.closest("[data-g]"))){const a=F[b.dataset.g],v=b.dataset.v,i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);saveF();renderList();return}
+  if((b=T.closest("[data-view]"))){if(tab==="ready"){viewR=b.dataset.view;LS.set("jb2_view_ready",viewR)}else{viewO=b.dataset.view;LS.set("jb3_view",viewO)}renderList();return}
+  if((b=T.closest("[data-tsort]"))){const k=b.dataset.tsort;tsort=tsort.k===k?(tsort.d>0?{k,d:-1}:{k:"",d:1}):{k,d:1};renderList();return}
+  if((b=T.closest("[data-xall]"))){const o=b.dataset.xall==="open";if(grpBy){allGroupsOpen=o;openGroups.clear()}else{if(o){const b2=inTab(base(),tab);b2.forEach(j=>openRows.add(j.id))}else openRows.clear()}renderList();return}
+  if((b=T.closest("[data-tgrp]"))){const k=b.dataset.tgrp;if(openGroups.has(k))openGroups.delete(k);else openGroups.add(k);renderList();return}
+  if((b=T.closest("tr[data-trow]"))&&!T.closest("button,a,input")){const id=b.dataset.trow;if(openRows.has(id))openRows.delete(id);else openRows.add(id);renderList();return}
+  if((b=T.closest(".box>h3.tg,section>h2.tg"))){const p=b.parentElement;p.classList.toggle("shut");LS.set("jb2_shut:"+b.textContent.trim().slice(0,60),p.classList.contains("shut")?"1":"");return}
+  if((b=T.closest("table.gen th"))&&!T.closest("input")){genSort(b);return}
+  if((b=T.closest("[data-rpick]"))){const v=b.dataset.rpick;if(!v){rpick=null}else{const [id,st]=v.split("|");rpick={id,st};pick=null}renderList();return}
+  if((b=T.closest("[data-rsave]"))){const [id,st,r]=b.dataset.rsave.split("|");const n=document.getElementById("rnote-"+id);b.disabled=true;act(id,st,r,n?n.value.trim():"");return}
+  if((b=T.closest("[data-cv]"))){dlCV(b.dataset.cv,b);return}
+  if((b=T.closest("[data-jd]"))){dlJD(b.dataset.jd,b);return}
+  if((b=T.closest("[data-pick]"))){pick=b.dataset.pick||null;renderList();return}
+  if((b=T.closest("[data-act]"))){const [id,st,r]=b.dataset.act.split("|");b.disabled=true;act(id,st,r);return}
+  if((b=T.closest("[data-find]"))){find(b.dataset.find);return}
+  if((b=T.closest("[data-snz]"))){snooze[b.dataset.snz]=Date.now()+864e5;LS.set("jb2_snooze",JSON.stringify(snooze));renderNow();toast("Snoozed for 1 day.",()=>{delete snooze[b.dataset.snz];LS.set("jb2_snooze",JSON.stringify(snooze));renderNow();$("toast").hidden=true});return}
+  if((b=T.closest("[data-scr]"))){const k=b.dataset.scr,v=b.dataset.v;scrF=(scrF.k===k&&scrF.v===v)||!k?{k:"",v:""}:{k,v};renderScr();showPage("screen",true);const t=$("scrtable");if(t&&k)t.scrollIntoView({block:"start"});return}
+  if((b=T.closest("[data-al]"))){const k=b.dataset.al,v=b.dataset.v;
+    if(k==="more"){showAllAlerts=true;renderNow();return}
+    if(k==="find"){find(v);return}
+    if(k==="act"){const [id,st,r]=v.split("|");act(id,st,r);return}
+    if(k==="jump"){showFor($(v));$(v).scrollIntoView();return}
+    clearF();if(k==="tab")tab=v;if(b.dataset.rnone)F.r=["none"];if(k==="gate"){tab="ready";F.g=v.split(",")}if(k==="tag"){tab="ready";F.h=[v]}saveF();renderList();showPage("jobs",true);$("jobs").scrollIntoView();return}});
+$("tundo").addEventListener("click",()=>{if(undoFn){const f=undoFn;undoFn=null;f()}});
+$("q").addEventListener("input",e=>{q=e.target.value;renderList()});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.tfil!==undefined){tfil[t.dataset.tfil]=t.value;const k=t.dataset.tfil,pos=t.selectionStart;renderList();const n=document.querySelector(`[data-tfil="${k}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}});
+$("grp").value=grpBy;$("grp").addEventListener("change",e=>{grpBy=e.target.value;LS.set("jb2_grp",grpBy);openGroups.clear();allGroupsOpen=true;renderList()});
+$("cvf").addEventListener("change",e=>{F.cv=e.target.value;saveF();renderList()});
+$("srcf").addEventListener("change",e=>{F.src=e.target.value;saveF();renderList()});
+$("clr").addEventListener("click",()=>{clearF();renderList()});
+{const lg=$("legend");if(LS.get("jb2_legend")!=="open")lg.open=false;lg.addEventListener("toggle",()=>LS.set("jb2_legend",lg.open?"open":"closed"))}
+$("sort").value=sortBy;if($("sort").value!==sortBy){sortBy="smart";$("sort").value="smart"}
+$("sort").addEventListener("change",e=>{sortBy=e.target.value;LS.set("jb2_sort",sortBy);renderList()});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||"")){e.preventDefault();$("q").focus()}});
+{const h=(location.hash||"").slice(1);if(TABKEYS.some(t=>t[0]===h)||/^find=/.test(h))page="jobs";if(TABKEYS.some(t=>t[0]===h))tab=h;else if(/^find=/.test(h)){try{q=decodeURIComponent(h.slice(5))}catch(e){}tab="all";$("q").value=q}}
+showPage(page,true);
+(async()=>{
+  try{const r=await fetch("data/snapshot.json",{cache:"no-store"});const js=await r.json();snap=js.jobs||[];meta=js.meta||{};RECS=Array.isArray(js.recruiters)?js.recruiters:[];loaded=true;try{renderCanon()}catch(e){console.error(e)}renderRes(js.resources);try{renderRemote(js.remote)}catch(e){};merge()}
+  catch(e){$("stamp").textContent="The board data did not load. Reload the page."}
+  db=null; /* DEMO: no database, buttons are read-only */
+  if(!db){readOnly=true;render();return}
+  readOnly=false;render();
+  db.collection("jobs").onSnapshot(s=>{dbDocs=s.docs.map(d=>Object.assign({id:d.id},d.data()));merge()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
+
+</body></html>
+</body></html>
