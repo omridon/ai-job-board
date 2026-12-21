@@ -51,7 +51,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{text-decoration:underline}
 .cohead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.cohead .btn{min-height:36px;padding:0 12px;font-size:14px}
 .tblw{overflow-x:auto}.rtbl{width:100%;border-collapse:collapse;font-size:15px}.rtbl th,.rtbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.rtbl th{color:var(--soft);font-weight:600}.rtbl a{color:var(--gold)}
 .demotag{background:#ffd166;color:#0b1b3f;border-radius:8px;padding:1px 8px;font-size:.6em;vertical-align:middle;margin-left:6px}.demobar{background:#ffd166;color:#0b1b3f;padding:10px 16px;font-size:15px;line-height:1.4;text-align:center}
-</style>
+.ex{border-left:3px solid var(--gold);background:rgba(212,175,55,.10);padding:8px 12px;margin:6px 0 12px;font-size:14px;line-height:1.5;border-radius:0}.ex b{font-weight:600}</style>
 <title>AI Job Board - Demo</title>
 <meta name="claude:search" content="A job-search tracking board. It lists job openings by status: to send, applied, interviewing, parked and closed. Each role shows a fit label, a CV match score, the gaps against the job, and a CV file to download. It has filter chips, a card view, a table view and notes per role. Also called a job tracker or an application pipeline board.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
@@ -203,12 +203,14 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 <main class="wrap">
 <section id="dash">
   <h2>Dashboard</h2>
+  <div class="ex"><b>What this tab is for:</b> The funnel reads left to right: roles found, CVs sent, answers, interviews. The real board fills it from application receipts and replies. Here it counts 71 made-up jobs.</div>
   <p class="lede">Your job search as a funnel: how many you sent, how many answered, and where it stops.</p>
   <div id="dashbox"></div>
 </section>
 
 <section id="now">
   <h2>Now</h2>
+  <div class="ex"><b>What this tab is for:</b> The health check. Each source shows when it last ran, so you can trust what you see. In the real board, scheduled agents feed it 4 times a day.</div>
   <p class="lede" id="stamp">Loading the board...</p>
   <div class="alerts" id="alerts"></div>
   <div class="fresh" id="fresh" aria-label="How fresh each source is"></div>
@@ -216,18 +218,21 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 
 <section id="recruiters">
   <h2>LinkedIn Recruiters</h2>
+  <div class="ex"><b>What this tab is for:</b> Recruiters are a channel of their own, so they get their own list. A status changes only on proof. All 6 rows here are invented.</div>
   <p class="lede">Recruiters in my LinkedIn network, one row per profile. A contact list, not a job list.</p>
   <div id="recbox"></div>
   <p class="note">Status words: Contacted = proof of a message or call. Not contacted = checked, no contact. Not yet verified = no proof either way (no proof of contact is not proof of no contact). One row per profile link. Demo rows are made up: fake names, fake agencies, no real profiles.</p>
 </section>
 <section id="ghosts">
   <h2>Ghosts: Sent, then Silence</h2>
+  <div class="ex"><b>What this tab is for:</b> Most applications never get an answer. This list turns silence into one action: follow up once, then close the loop.</div>
   <p class="lede">Applications with no answer for more than 14 days. Close each loop: follow up once, or close it as ghosted.</p>
   <div id="ghostbox"></div>
 </section>
 
 <section id="company">
   <h2>Company Lookup</h2>
+  <div class="ex"><b>What this tab is for:</b> Use it before you apply. Type a company and see every past application there, so you never send the same role twice.</div>
   <p class="lede">One company, all its history: how many times you sent, when, how far you got, how fast they answered, and what to do next.</p>
   <div id="cobox"></div>
   <h2 style="margin-top:28px">Recruiting Agencies</h2>
@@ -237,6 +242,7 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 
 <section id="jobs">
   <h2>Jobs</h2>
+  <div class="ex"><b>What this tab is for:</b> The core list. Each card is one job with two scores: Fit (can I do the job?) and CV match (will a recruiter see it in 7 seconds?). Search, filters and groups help you pick what to send first.</div>
   <p class="lede">Send only at a CV match of 90 or more. Target 95. Below 90, the card says what to change.</p>
   <details class="box" id="legend" open style="margin:8px 0 12px">
     <summary style="cursor:pointer;font-weight:600;min-height:32px">What the colors mean (click to hide)</summary>
@@ -278,24 +284,28 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 
 <section id="prospects">
   <h2>Not Sent Yet</h2>
+  <div class="ex"><b>What this tab is for:</b> Every role found but not sent yet, in one place, so a good lead never sits forgotten in an inbox.</div>
   <p class="lede">Every prospect you have not sent to yet, in one list. Sort by when it was first seen or by score.</p>
   <div id="pros"></div>
 </section>
 
 <section id="channels">
   <h2>Channels</h2>
+  <div class="ex"><b>What this tab is for:</b> Each lead source is treated like a connector in a data pipeline: is it flowing, and what did it bring?</div>
   <p class="lede">Where your prospects come from, like connectors in a data pipeline. Each channel shows if it is flowing and what it brought.</p>
   <div id="chan"></div>
 </section>
 
 <section id="screen">
   <h2>Screening vs Outcomes</h2>
+  <div class="ex"><b>What this tab is for:</b> Compares each first-screen answer with what the CV showed, to learn which words get replies and which get rejections.</div>
   <p class="lede">Why the first screen says yes or no. Built from the same rows as the cards above, so the two always agree.</p>
   <div id="scr"></div>
 </section>
 
 <section id="canon">
   <h2>Profile: The One Source of Truth</h2>
+  <div class="ex"><b>What this tab is for:</b> One profile that every agent reads before it writes anything: who the candidate is, the current CV, the targets, the rules and one meaning per word. The candidate here is fictional.</div>
   <p class="count" id="canonUpd"></p>
   <div class="grid2">
     <div class="box"><h3>Who I Am</h3><table class="gen"><tbody id="canonWho"></tbody></table></div>
@@ -309,6 +319,7 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 </section>
 <section id="rules">
   <h2>Rules</h2>
+  <div class="ex"><b>What this tab is for:</b> The rules the agents follow, written out in full, so anyone can check a score by hand.</div>
   <div class="grid2">
     <div class="box"><h3>The Send Gate (Your Rule, 1 Dec)</h3>
       <ol class="lev">
@@ -350,6 +361,7 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 </section>
 <section id="map">
   <h2>Map of the Board</h2>
+  <div class="ex"><b>What this tab is for:</b> A playful map of every tab. Tap a place to see what is there, then jump straight to it.</div>
   <p class="lede">Jobs flow like water. Tap a place to see what is there, then jump in.</p>
   <div class="pmwrap"><div class="pmbox"><svg class="pmap" viewBox="0 0 1200 640" role="group" aria-label="Map of the board">
 <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8ec9a"/><stop offset="1" stop-color="#6fd08a"/></linearGradient></defs>
