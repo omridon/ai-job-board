@@ -51,7 +51,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{text-decoration:underline}
 .cohead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.cohead .btn{min-height:36px;padding:0 12px;font-size:14px}
 .tblw{overflow-x:auto}.rtbl{width:100%;border-collapse:collapse;font-size:15px}.rtbl th,.rtbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.rtbl th{color:var(--soft);font-weight:600}.rtbl a{color:var(--gold)}
 .demotag{background:#ffd166;color:#0b1b3f;border-radius:8px;padding:1px 8px;font-size:.6em;vertical-align:middle;margin-left:6px}.demobar{background:#ffd166;color:#0b1b3f;padding:10px 16px;font-size:15px;line-height:1.4;text-align:center}
-.ex{border-left:3px solid var(--gold);background:rgba(212,175,55,.10);padding:8px 12px;margin:6px 0 12px;font-size:14px;line-height:1.5;border-radius:0}.ex b{font-weight:600}</style>
+.ex{border-left:3px solid var(--gold);background:rgba(212,175,55,.10);padding:8px 12px;margin:6px 0 12px;font-size:14px;line-height:1.5;border-radius:0}.ex b{font-weight:600}.hsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 10px}.hsteps>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.hsteps b{display:block;margin-bottom:3px}.hsteps span{font-size:13px;color:var(--soft)}.hsteps .hnext{border-style:dashed}</style>
 <title>AI Job Board - Demo</title>
 <meta name="claude:search" content="A job-search tracking board. It lists job openings by status: to send, applied, interviewing, parked and closed. Each role shows a fit label, a CV match score, the gaps against the job, and a CV file to download. It has filter chips, a card view, a table view and notes per role. Also called a job tracker or an application pipeline board.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
@@ -320,6 +320,20 @@ th.srt::after{content:"\00a0\2195";opacity:.35}th.srt.asc::after{content:"\00a0\
 <section id="rules">
   <h2>Rules</h2>
   <div class="ex"><b>What this tab is for:</b> The rules the agents follow, written out in full, so anyone can check a score by hand.</div>
+  <div class="box" id="howscore" style="margin:10px 0 16px">
+    <h3>How the Matchmaking Works</h3>
+    <p class="lede"><b>Bottom line:</b> a transparent points scorecard that matches each job ad to the CV. It is not a crowd-based recommender.</p>
+    <div class="hsteps">
+      <div><b>1. Read the ad</b><span>An AI agent opens the live job page and pulls out what it asks for.</span></div>
+      <div><b>2. Top 5 needs</b><span>The requirements the ad repeats most.</span></div>
+      <div><b>3. Check the CV</b><span>Which needs a CV bullet truly proves. A gap stays a gap.</span></div>
+      <div><b>4. Two scores</b><span>Fit: can I do it? (80+). CV match: will a recruiter see it in 7 seconds? (90+).</span></div>
+      <div><b>5. Decide</b><span>Send, fix the CV first, or skip. Every card shows the math.</span></div>
+      <div class="hnext"><b>Next: learn</b><span>Replies and rejections will tune the weights.</span></div>
+    </div>
+    <p class="note"><b>In data-science terms:</b> content-based matching (job features vs CV features) plus an explainable weighted linear scorecard, the same family as a credit scorecard. A Netflix-style recommender uses collaborative filtering, which learns from many users. With one candidate there is no crowd, so a white-box scorecard fits better.</p>
+    <p class="note"><b>Weights today:</b> expert priors from recruiter and mentor guidance (point table below). On this demo the numbers are made up, so the score is not validated here. <b>Planned:</b> fit the same 5 features with logistic regression on reply outcomes, and measure it with AUC and precision@k.</p>
+  </div>
   <div class="grid2">
     <div class="box"><h3>The Send Gate (Your Rule, 1 Dec)</h3>
       <ol class="lev">
