@@ -41,6 +41,10 @@ Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 r
 - The CV match counts only true facts from the CV. A gap stays a gap.
 - Real data stays private. The public demo uses sample data only.
 
+## License
+
+MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse.
+
 ## Status
 
 Demo version 2026-12-21. Built with Claude.
