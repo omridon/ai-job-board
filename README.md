@@ -34,6 +34,13 @@ duckdb db/demo_job_board.duckdb < db/queries.sql
 
 Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
 
+## Build your own in 4 steps
+
+1. Fill `templates/about_me.md` with `prompts/01_fill_about_me.md` (your AI assistant interviews you from your CV).
+2. Start your board from `templates/empty_board.json`.
+3. Schedule the collectors with `prompts/02_collect_leads.md` and one board writer with `prompts/03_board_writer.md`.
+4. Once a week, run `prompts/04_close_ghosts.md`.
+
 ## The skill
 
 `skill/SKILL.md` is the agent skill behind the board: rules, row fields, the steps of one run, ghost scoring and health checks. Fill in your own values at the top and give it to your AI assistant.
