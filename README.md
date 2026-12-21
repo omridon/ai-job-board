@@ -34,6 +34,10 @@ duckdb db/demo_job_board.duckdb < db/queries.sql
 
 Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
 
+## Quick start
+
+Open [STARTER_KIT.md](STARTER_KIT.md), copy the starter prompt into your AI assistant, attach your CV, and follow the steps.
+
 ## Build your own in 4 steps
 
 1. Fill `templates/about_me.md` with `prompts/01_fill_about_me.md` (your AI assistant interviews you from your CV).
