@@ -34,6 +34,10 @@ duckdb db/demo_job_board.duckdb < db/queries.sql
 
 Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
 
+## The skill
+
+`skill/SKILL.md` is the agent skill behind the board: rules, row fields, the steps of one run, ghost scoring and health checks. Fill in your own values at the top and give it to your AI assistant.
+
 ## Rules the agents follow
 
 - Read only on job sites. Agents never apply, message or connect. The person sends every CV.
