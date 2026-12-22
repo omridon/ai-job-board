@@ -24,6 +24,18 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 | Agents and schedules | Claude scheduled tasks | Cloud tasks for APIs and email; one browser task on the owner's PC. |
 | Analytics DB | `db/` (DuckDB) | Built from the JSON with `db/build_duckdb.py`. |
 
+## What the board shows
+
+15 tabs: Map, Profile, LinkedIn, Dashboard, Now, Jobs, Not Sent Yet, Ghosts, Company, Recruiters, Channels, Screening, Gap, Assets, Rules.
+
+- **Now** lists every running process by date (Coming Up).
+- **LinkedIn** compares the job ads, the CV and the profile.
+- **Gap** counts what the ads repeat and where the CV does not say it.
+- **Assets** keeps saved posts, websites and files, sorted by topic.
+- **Dashboard** checks if the score works, sends per week and time to answer.
+
+The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
+
 ## Run the DuckDB part
 
 ```
@@ -62,4 +74,4 @@ MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse.
 
 ## Status
 
-Demo version 2026-12-21. Built with Claude.
+Demo version 2026-12-23. Built with Claude.
