@@ -27,10 +27,11 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-16 tabs: Map, Profile, LinkedIn, Dashboard, Now, Conveyor Belt, Jobs, Not Sent Yet, Ghosts, Company, Recruiters, Channels, Screening, Gap, Assets, Rules.
+17 tabs: Map, Profile, LinkedIn, Dashboard, Now, Conveyor Belt, Jobs, Not Sent Yet, Ghosts, Company, Do I Know Someone?, Recruiters, Channels, Screening, Gap, Assets, Rules.
 
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. A small calendar holds job events only.
+- **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
 - **Assets** keeps saved posts, websites and files, sorted by topic.
