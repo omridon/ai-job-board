@@ -23,16 +23,20 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 | Lead inbox (staging) | Notion database | Not in this repo. |
 | Agents and schedules | Claude scheduled tasks | Cloud tasks for APIs and email; one browser task on the owner's PC. |
 | Analytics DB | `db/` (DuckDB) | Built from the JSON with `db/build_duckdb.py`. |
+| Job Search AI Kit | `kits/job-search-ai-kit/` | A full copy of Noa Gutman's kit: CV tailoring, interview prep, call debrief, outreach templates. |
 
 ## What the board shows
 
-15 tabs: Map, Profile, LinkedIn, Dashboard, Now, Jobs, Not Sent Yet, Ghosts, Company, Recruiters, Channels, Screening, Gap, Assets, Rules.
+16 tabs: Map, Profile, LinkedIn, Dashboard, Now, Conveyor Belt, Jobs, Not Sent Yet, Ghosts, Company, Recruiters, Channels, Screening, Gap, Assets, Rules.
 
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
+- **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. A small calendar holds job events only.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
 - **Assets** keeps saved posts, websites and files, sorted by topic.
 - **Your choices teach the board:** it reads which roles you send and which you mark "Not for me", and shows a hint on new cards. It never changes the Fit score and never hides a job.
+- **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
+- **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
 - **Practice** on every job card: 5 questions built from the job's own needs, with a simple word check.
 - **Dashboard** checks if the score works, sends per week and time to answer.
 
@@ -63,6 +67,13 @@ Open [STARTER_KIT.md](STARTER_KIT.md), copy the starter prompt into your AI assi
 
 `skill/SKILL.md` is the agent skill behind the board: rules, row fields, the steps of one run, ghost scoring and health checks. Fill in your own values at the top and give it to your AI assistant.
 
+## Also in this repo: Job Search AI Kit, by Noa Gutman
+
+The board finds and tracks the roles. Noa's kit helps with the part after that: the CV, the first message, the interview and the debrief. It is copied here unchanged, with her MIT license.
+
+- Read it here: [kits/job-search-ai-kit](kits/job-search-ai-kit/README.md)
+- The original, always the newest: https://github.com/NoaHoffer/job-search-ai-kit
+
 ## Rules the agents follow
 
 - Read only on job sites. Agents never apply, message or connect. The person sends every CV.
@@ -70,9 +81,14 @@ Open [STARTER_KIT.md](STARTER_KIT.md), copy the starter prompt into your AI assi
 - The CV match counts only true facts from the CV. A gap stays a gap.
 - Real data stays private. The public demo uses sample data only.
 
+## Credits
+
+- [Noa Gutman](https://github.com/NoaHoffer/job-search-ai-kit): Job Search AI Kit (MIT), copied in `kits/`.
+- [Agent4Job](https://agentforjob.com) by Elia Ben Knaan: ideas for the job cards. No code was copied.
+
 ## License
 
-MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse.
+MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse. The kit in `kits/job-search-ai-kit` keeps its own MIT license and copyright (Noa Gutman).
 
 ## Status
 

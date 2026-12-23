@@ -30,6 +30,8 @@ The demo board in this repo (`board/`) shows what the result looks like. Its dat
 
 ## Row fields
 - Company, title, link, status, fit score, CV match score, history tag, sent date, close reason, last live check.
+- Steps (for a role in process): a list of steps, each with a name, a date and a result (done, now, next, stopped).
+- Soft skills: the soft skills the full ad asks for. Leave it empty when you saved only a short version of the ad.
 - Status is one of: ready, applied, interviewing, parked, closed.
 - Close reason is one of: rejected after CV, rejected after interview, no answer, role filled, no longer accepting, company closed, not for me, duplicate, too old.
 
@@ -54,7 +56,7 @@ The demo board in this repo (`board/`) shows what the result looks like. Its dat
 12. Read your email for application receipts, rejections and invites from the last 24 hours.
     - a. A receipt marks the role "applied" with the date.
     - b. A rejection closes the role with the reason.
-    - c. An invite is reported to you. Change nothing.
+    - c. An invite is reported to you. Add its date to the steps of that role. Change nothing else.
 13. Re-read `<BOARD_FILE>` just before you save. If it changed, merge your rows into the new copy.
 14. Save `<BOARD_FILE>`. Check that the row count is the old count plus the rows you added.
 15. Report: new ready roles, rows closed, errors, and what is not verified.
@@ -67,6 +69,12 @@ The demo board in this repo (`board/`) shows what the result looks like. Its dat
    - 70 or more: the posting is gone from every place you checked. Add points for longer silence.
    - 15: the posting is still live.
 4. A score of 80 or more means "safe to close". You press Close. The agent does not.
+
+## Match and the learner (optional)
+1. Match = 80% fit score + 20% soft skills that your CV shows. The 80 and 20 are a choice. Say so on the board.
+2. Count which kinds of jobs reached a person: title words, fit score 80 or more.
+3. Test the pattern on old answers before you use it. Keep it out of every score until it scores 65 of 100 or more, with at least 30 replies in the test.
+4. Never hide a job because of the learner.
 
 ## Health checks (each run)
 - Leads waiting in `<LEAD_INBOX>`, and the age of the oldest one.

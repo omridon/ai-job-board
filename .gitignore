@@ -3,3 +3,4 @@
 !db/demo_job_board.duckdb
 private/
 real_*.json
+__pycache__/
