@@ -6,6 +6,8 @@ This repo holds the **demo**: the page code and **made-up sample data**. No real
 
 Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
+**Want your own? Start here: [START_HERE_prompt.md](START_HERE_prompt.md).** One prompt, one step at a time, no code.
+
 ## How it works (one line per step)
 
 1. **Collect** - scheduled AI tasks read job sites, company career pages (ATS feeds), email job alerts and WhatsApp groups 4 times a day.
@@ -30,6 +32,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 17 tabs: Map, Profile, LinkedIn, Dashboard, Now, Conveyor Belt, Jobs, Not Sent Yet, Ghosts, Company, Do I Know Someone?, Recruiters, Channels, Screening, Gap, Assets, Rules.
 
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
+- **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. A small calendar holds job events only.
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself.
 - **LinkedIn** compares the job ads, the CV and the profile.
@@ -53,16 +56,13 @@ duckdb db/demo_job_board.duckdb < db/queries.sql
 
 Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
 
-## Quick start
+## Build your own (no code needed)
 
-Open [STARTER_KIT.md](STARTER_KIT.md), copy the starter prompt into your AI assistant, attach your CV, and follow the steps.
+1. Open [START_HERE_prompt.md](START_HERE_prompt.md).
+2. Copy the prompt into a new chat with your AI assistant and attach your CV.
+3. Follow it one step at a time. After step 2 you already have your first job scored. You can stop after any step and keep what works.
 
-## Build your own in 4 steps
-
-1. Fill `templates/about_me.md` with `prompts/01_fill_about_me.md` (your AI assistant interviews you from your CV).
-2. Start your board from `templates/empty_board.json`.
-3. Schedule the collectors with `prompts/02_collect_leads.md` and one board writer with `prompts/03_board_writer.md`.
-4. Once a week, run `prompts/04_close_ghosts.md`.
+Prefer files? Start from `templates/about_me.md` and `templates/empty_board.json`, and use the four prompts in `prompts/`.
 
 ## The skill
 
