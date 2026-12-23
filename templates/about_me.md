@@ -56,3 +56,15 @@ Owner: <your name>. Changes only on your word.
 | Date confirmed | Company | Fact in my words | Number | How measured | Use (outward or internal) |
 |---|---|---|---|---|---|
 | | | | | | |
+
+## My board plan (from the interview)
+| Question | My answer |
+|---|---|
+| What hurts most today (build this first) | |
+| Deal breakers (always NO-GO) | |
+| Sources to check | |
+| Columns I need | |
+| Where the board lives (page, spreadsheet, chat) | |
+| Time I have each day | |
+| How often to update | |
+| Left out for now | |

@@ -1,6 +1,6 @@
 # Prompt 1 - Fill your About me file
 
-Use this once, at the start. Attach your CV and the empty `templates/about_me.md`. Paste the prompt below into your AI assistant.
+Did the interview in `00_context_interview.md`? Then you can skip this. Use this once, at the start. Attach your CV and the empty `templates/about_me.md`. Paste the prompt below into your AI assistant.
 
 ```
 You will help me fill my "About me" file. It is the one source of truth that every job-search agent reads.

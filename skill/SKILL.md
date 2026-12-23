@@ -10,6 +10,7 @@ One board holds every role you consider. Agents fill it. You decide and you appl
 The demo board in this repo (`board/`) shows what the result looks like. Its data is made up.
 
 ## Fill in your own values first
+No "About me" file or board plan yet? Run the interview first: `prompts/00_context_interview.md`. Do not build a board before it. The answers fill these values:
 - `<BOARD_FILE>`: the file or page that holds your board (one row per role). In this repo: `board/data/snapshot.json`.
 - `<LEAD_INBOX>`: the table where new leads wait before a check (a database or a sheet).
 - `<CV_FILE>`: your current CV as text.

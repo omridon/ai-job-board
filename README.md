@@ -60,9 +60,10 @@ Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 r
 
 1. Open [START_HERE_prompt.md](START_HERE_prompt.md).
 2. Copy the prompt into a new chat with your AI assistant and attach your CV.
-3. Follow it one step at a time. After step 2 you already have your first job scored. You can stop after any step and keep what works.
+3. It interviews you first: about 10 short questions, one at a time. Your answers decide how your board is built.
+4. Follow it one step at a time. After step 2 you already have your first job scored. You can stop after any step and keep what works.
 
-Prefer files? Start from `templates/about_me.md` and `templates/empty_board.json`, and use the four prompts in `prompts/`.
+Prefer files? Start from `templates/about_me.md` and `templates/empty_board.json`, and use the prompts in `prompts/` (`00_context_interview.md` runs only the interview).
 
 ## The skill
 
