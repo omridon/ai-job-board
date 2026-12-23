@@ -28,10 +28,12 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 15 tabs: Map, Profile, LinkedIn, Dashboard, Now, Jobs, Not Sent Yet, Ghosts, Company, Recruiters, Channels, Screening, Gap, Assets, Rules.
 
-- **Now** lists every running process by date (Coming Up).
+- **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
 - **Assets** keeps saved posts, websites and files, sorted by topic.
+- **Your choices teach the board:** it reads which roles you send and which you mark "Not for me", and shows a hint on new cards. It never changes the Fit score and never hides a job.
+- **Practice** on every job card: 5 questions built from the job's own needs, with a simple word check.
 - **Dashboard** checks if the score works, sends per week and time to answer.
 
 The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
