@@ -557,7 +557,8 @@ function renderChips(){const grp=(name,g,defs,fn)=>{const rows=inTab(base(g),tab
 const evT=s=>Date.parse(s+":00+02:00");
 function evWhen(j){const e=j.event;if(!e||!e.start)return null;const s=evT(e.start),n=Date.now(),z=evT(e.end||e.start),D=t=>new Date(t+72e5).toISOString().slice(0,10),
   dd=Math.round((Date.parse(D(s))-Date.parse(D(n)))/864e5),lab=new Date(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Jerusalem"})+", "+e.start.slice(11,16);
-  return {s,past:z<n,on:s<=n&&z>=n,lab,rel:z<n?"Passed":s<=n?"Now":dd===0?"Today":dd===1?"Tomorrow":"In "+dd+" days"}}
+  const multi=s<=n&&z>=n&&D(z)!==D(s),labx=multi?"due "+new Date(z).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Jerusalem"})+", "+e.end.slice(11,16):lab;
+  return {s,past:z<n,on:s<=n&&z>=n,lab:labx,rel:z<n?"Passed":s<=n?"Now":dd===0?"Today":dd===1?"Tomorrow":"In "+dd+" days"}}
 /* ---------- LEARN FROM YOUR CLICKS (idea: every "not for me" teaches the board). It never changes Fit and never hides a job. ---------- */
 const TF=[["Marketing or sales roles",/marketing|sales|שיווק|מכירות/i],["Systems analyst roles",/systems? analyst|מנתח.{0,3} מערכות/i],["Temporary or maternity cover",/tempor|maternity|מחליפ/i],["Far from the center",/jerusalem|haifa|yokneam|rehovot|north|eilat|ofakim|umm al|bar-lev|yizre|be.?er sheva|yakum|ירושלים|חיפה/i],["Engineer or developer roles",j=>rtag(j)==="eng"],["Data scientist roles",j=>rtag(j)==="ds"],["Lead or manager roles",j=>rtag(j)==="lead"],["Product analyst roles",/product.{0,12}analy/i],["Business analyst roles",/business.{0,12}analy/i],["Data analyst roles",/data analy|אנליסט.{0,4}(דאטה|נתונים)/i],["BI roles",/\bbi\b|business intelligence/i]];
 const tfHas=(f,j)=>typeof f==="function"?f(j):f.test(j.title||"");
@@ -602,7 +603,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-practice]"
 /* One tap says WHY it is not for me, so the pattern is clearer later. */
 const NFM=["level","place","field","pay","temporary","type of role"];
 function comingUp(){const R=jobs.filter(j=>j.status==="interviewing").map(j=>({j,w:evWhen(j)})),A=R.filter(x=>x.w&&!x.w.past).sort((a,b)=>a.w.s-b.w.s),B=R.filter(x=>!x.w||x.w.past);
-  const row=(x,c)=>`<button class="cu ${c}" data-al="find" data-v="${esc(x.j.id)}"><b class="cud">${esc(x.w&&!x.w.past?x.w.rel:x.w?"Passed":"No date")}</b><span><b>${esc((x.j.event||{}).name||x.j.company)}</b> ${x.w?esc(x.w.lab):""}<br><small>${esc(x.w&&!x.w.past?x.j.event.what+". "+(x.j.event.where||""):x.w?"How did it go? Tell your AI curator.":x.j.next||"Next step not set")}</small></span></button>`;
+  const row=(x,c)=>`<button class="cu ${c}" data-al="find" data-v="${esc(x.j.id)}"><b class="cud">${esc(x.w&&!x.w.past?x.w.rel:x.w?"Passed":"No date")}</b><span><b>${esc((x.j.event||{}).name||x.j.company)}</b> ${x.w?esc(x.w.lab):""}<br><small>${esc(x.w&&!x.w.past?x.j.event.what+". "+(x.j.event.where||""):x.w?(/is done|wait for/i.test(x.j.next||"")?x.j.next:"How did it go? Tell your AI curator."):x.j.next||"Next step not set")}</small></span></button>`;
   return R.length?`<h3 class="cuh">Coming Up (${R.length} in process)</h3><div class="cus">${A.map(x=>row(x,/Today|Now|Tomorrow/.test(x.w.rel)?"soon":"")).join("")}${B.map(x=>row(x,"wait")).join("")}</div>`:""}
 setInterval(()=>{if(loaded&&!document.hidden&&page==="now")renderNow()},60000);
 
@@ -1163,7 +1164,7 @@ const bLv=j=>{const n=(j.steps||[]).find(s=>s.r==="now");return n?SLV[n.k]:dLvl(
 function renderBelt(){const el=$("beltbox");if(!el||!loaded)return;const T=ilD(Date.now()),S=jobs.filter(coSent),L=S.filter(j=>j.status==="interviewing"),H=S.filter(j=>dOut(j)==="human"),stop=H.filter(j=>j.status==="closed");
   const reach=l=>l===1?S.length:H.filter(j=>bLv(j)>=l).length,cv=S.filter(j=>dOut(j)==="cv").length,wt=S.filter(j=>dOut(j)==="wait").length,gh=S.filter(isGhost).length;
   const tk=H.filter(j=>bLv(j)===5),tkS=tk.filter(j=>j.status==="closed").length;
-  const dt=j=>{const w=evWhen(j);return w?(w.past?"Held "+w.lab.split(",")[1].trim()+". Waiting for news":w.rel+", "+w.lab.replace(/^\w+,?\s/,"")):"No date yet"};
+  const dt=j=>{const w=evWhen(j);return w?(w.past?"Held "+bD(j.event.start.slice(0,10))+". Waiting for news":w.rel+", "+w.lab.replace(/^(?!due)\w+,?\s/,"")):"No date yet"};
   const sta=SKX.map(([n,l],i)=>{const here=L.filter(j=>bLv(j)===l).sort((a,b)=>((evWhen(a)||{}).s||9e15)-((evWhen(b)||{}).s||9e15)),dn=stop.filter(j=>bLv(j)===l);
     const bin=l===1?`<div class="bin"><b>${cv}</b> said no from the CV. <b>${gh}</b> silent for over 14 days. <b>${wt}</b> still fresh. <b>${S.length-H.length-cv-gh-wt}</b> ended another way.</div>`:`<div class="bin ${dn.length?"":"none"}"><b>${dn.length} stopped here.</b> ${dn.slice().sort((a,b)=>String(b.closed||"").localeCompare(String(a.closed||""))).slice(0,6).map(j=>esc(bN(j))).join(", ")}${dn.length>6?" and "+(dn.length-6)+" more":""}</div>`;
     return `<div class="bst"><div class="hd"><b>${n}</b><em>${reach(l)}</em><small>${l===1?"on the belt":"got this far or further"}</small></div><div class="bx">${here.map(j=>`<button class="crate ${/Today|Now|Tomorrow/.test((evWhen(j)||{}).rel||"")?"hot":""}" data-al="find" data-v="${esc(j.id)}">${esc(bN(j))}<small>${esc(dt(j))}</small></button>`).join("")}</div><div class="rol" aria-hidden="true"></div>${bin}</div>`}).join("");
