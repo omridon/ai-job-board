@@ -1459,7 +1459,7 @@ const avgT=n=>{const c=cmOf({n});return c?Math.round((c[0][0]+c[0][1]+c[2][0]+c[
 const daysOf=j=>{const d=(FCT.days||{})[j.id];if(d)return d;const m=String(j.title||"").match(/hybrid[ ,]+(\d)\s*days/i);if(m)return "Hybrid, "+m[1]+" days in the ad";const w=modeOf(j);return w==="Hybrid"?"Hybrid, number of days not checked yet":w==="On-site"?"On-site":w==="Remote"?"Remote":"Not checked yet"};
 const daysS=j=>daysOf(j).replace("number of days not in the ad","days not said").replace(", number of days not checked yet","");
 const coF=j=>FCT.co[kNm(j.company)]||null;
-const modeOf=j=>{const t=String(j.title||""),n=[j.mode,t,j.note].join(" "),f=s=>/hybrid|היברידי/i.test(s)?"Hybrid":/fully remote|\bremote\b|מרחוק/i.test(s)&&!/not remote/i.test(s)?"Remote":/on-?site|from the office/i.test(s)?"On-site":"";return j.mode?f(j.mode):f(t)||f(n.slice(t.length))};
+const modeOf=j=>{const t=String(j.title||""),n=[j.mode,t,j.note].join(" "),f=s=>/hybrid|היברידי/i.test(s)?"Hybrid":/fully remote|\bremote\b|מרחוק/i.test(s)&&!/not remote/i.test(s)?"Remote":/on-?site|from the office/i.test(s)?"On-site":"";const dy=(FCT.days||{})[j.id]||"";return f(dy)||(j.mode?f(j.mode):f(t)||f(n.slice(t.length)))};
 const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(1).replace(".0","")+"B":"$"+Math.round(n/1e6)+"M";
 const kindOf=f=>{if(!f)return "";if(f.t==="Public company")return "Public company";const e=parseInt(String(f.e||"").replace(/,/g,""))||0;return f.v?(e>=500?"Large startup":"Startup"):f.t||""};
 const fundOf=f=>f&&f.r?(f.r>=1e8?"Well funded, "+usd(f.r):usd(f.r)+" raised"):"";

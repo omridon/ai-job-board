@@ -40,7 +40,7 @@ The Map draws the same tree as an org chart. Every place has one name and one co
 - **Now** opens with the next interview, a line of dates, and three short lists: Send, Write, Close.
 - **Dashboard** fits the main story on one screen: five numbers, a funnel drawn to scale, and what happened to each CV. "Look deeper" opens the rest.
 - **Office Map** is a real map with roads. Use the wheel to zoom and drag to move. Point at a city to see the dotted drive and the time: leave 08:00, leave 09:00, and home at 20:00. The numbers live in `data/facts.json` (`commute`: low and high minutes per city). Read them once from your map app. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
-- **Company facts** on each card: people, startup or public, money raised, and office days. They live in `data/facts.json` (`co`), each with its source. `mode` on a job (Hybrid, Remote, On-site) comes only from the ad. If it is not known, the card says so.
+- **Company facts** on each card: people, startup or public, money raised, and office days. They live in `data/facts.json` (`co`), each with its source. Office days read from the full ad go in `days`, by job id. `mode` on a job (Hybrid, Remote, On-site) comes only from the ad. If it is not known, the card says so.
 - Search with `mode:hybrid` or `startup:yes`.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
