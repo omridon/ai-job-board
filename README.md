@@ -33,12 +33,15 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 The Map draws the same tree as an org chart. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
 
-- **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. Every sent CV is a small colored box in the pile. A small calendar holds job events only.
 - **I worked there** is a gold label for jobs at an old employer. The board parks them by itself. List yours in `meta.past_employers`.
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself. **Write to 3 People Today** picks three companies where a good job is open and you know someone. You copy a short message, add the name and send it yourself.
-- **Office Map** shows where the open jobs are and how far each one is, in a straight line. Set `meta.home` to the middle of your city, never to your home address. The city comes from `city` on the job, or from its title. The built-in list has Israeli cities: change `CTY` for your country.
+- **Now** opens with the next interview, a line of dates, and three short lists: Send, Write, Close.
+- **Dashboard** fits the main story on one screen: five numbers, a funnel drawn to scale, and what happened to each CV. "Look deeper" opens the rest.
+- **Office Map** is a real map with roads. Use the wheel to zoom and drag to move. Point at a city to see the dotted drive and the time: leave 08:00, leave 09:00, and home at 20:00. The numbers live in `data/facts.json` (`commute`: low and high minutes per city). Read them once from your map app. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
+- **Company facts** on each card: people, startup or public, money raised, and office days. They live in `data/facts.json` (`co`), each with its source. `mode` on a job (Hybrid, Remote, On-site) comes only from the ad. If it is not known, the card says so.
+- Search with `mode:hybrid` or `startup:yes`.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
 - **My Files** (in the Assets group) keeps saved posts, websites and files, sorted by topic.
