@@ -97,10 +97,12 @@ def feed(board, roles, companies, headlines, today):
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); [a.add_argument(x, required=True) for x in ("--board", "--out", "--leads")]; a = a.parse_args()
     board = json.load(open(a.board, encoding="utf8")); count = len(board["jobs"]); before = [(j["id"], j["status"]) for j in board["jobs"]]
+    state = lambda: json.dumps([[j.get("dir") for j in board["jobs"]], (board["meta"].get("dir") or {}).get("co")], sort_keys=True); old = state()
     roles = all_roles(); companies = list(csv.DictReader(io.StringIO(get(API + "/companies.csv")))); heads = json.loads(get(API + "/headlines?type=layoffs&limit=200"))["data"]
     R = feed(board, roles, companies, heads, str(datetime.now(ZoneInfo("Asia/Jerusalem")).date()))
     assert len(board["jobs"]) == count and before == [(j["id"], j["status"]) for j in board["jobs"]], "a row or a status changed"
     json.dump(board, open(a.out, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); json.dump(R["leads"], open(a.leads, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(f"Read {R['roles']} jobs. Matched {R['matched']} board rows. New leads {len(R['leads'])} ({sum(x['main'] for x in R['leads'])} analyst titles).")
+    print("BOARD CHANGED:", "yes" if state() != old else "no")
     for c, o, t in R["changed"]: print("CHANGED |", c, "|", o, "->", t)
     for c, t in R["gone"]: print("GONE |", c, "|", t)
