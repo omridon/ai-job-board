@@ -29,7 +29,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-18 tabs in a tree: Map, Today (Now), Job Sources (Channels, Recruiters), Jobs (All Jobs, Not Sent Yet, Do I Know Someone?, Office Map, Company), After I Apply (Conveyor Belt, Ghosts), Results (Dashboard, Screening, Gap), My Files (Profile, LinkedIn, Assets, Rules). The 6 groups sit in one bar at the top. Click a group and the whole tree drops down. On a phone it opens from the Menu button.
+18 tabs in a tree: Map, Dashboard, Today (Now), Job Sources (Channels, Recruiters), Jobs (All Jobs, Not Sent Yet, Do I Know Someone?, Office Map, Company), After I Apply (Conveyor Belt, Ghosts), Results and Analysis (Screening, Gap), Assets (Profile, LinkedIn, My Files, Rules). The 6 groups sit in one bar at the top. Click a group and only that group drops down. The Dashboard has its own button, next to the Map. On a phone it opens from the Menu button.
 
 The Map draws the same tree as an org chart. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
 
@@ -41,7 +41,7 @@ The Map draws the same tree as an org chart. Every place has one name and one co
 - **Office Map** shows where the open jobs are and how far each one is, in a straight line. Set `meta.home` to the middle of your city, never to your home address. The city comes from `city` on the job, or from its title. The built-in list has Israeli cities: change `CTY` for your country.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
-- **Assets** keeps saved posts, websites and files, sorted by topic.
+- **My Files** (in the Assets group) keeps saved posts, websites and files, sorted by topic.
 - **Your choices teach the board:** it reads which roles you send and which you mark "Not for me", and shows a hint on new cards. It never changes the Fit score and never hides a job.
 - **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
 - **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
