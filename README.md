@@ -35,7 +35,7 @@ The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place ha
 
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
-- **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. A small calendar holds job events only.
+- **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. Every sent CV is a small colored box in the pile. A small calendar holds job events only.
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
@@ -44,7 +44,7 @@ The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place ha
 - **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
 - **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
 - **Practice** on every job card: 5 questions built from the job's own needs, with a simple word check.
-- **Dashboard** opens with a simple funnel: sent, got an answer, first call, interview, home test, final HR, each with a number and a percentage. It also checks if the score works, sends per week and time to answer.
+- **Dashboard** opens with a simple funnel: sent, got an answer, first call, interview, home test, final HR, offer, each with a number and a percentage. It also checks if the score works, sends per week and time to answer.
 
 The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
 
