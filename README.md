@@ -29,9 +29,9 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-18 tabs in one order, the order of the Map: Today (Now), Find (Channels, Recruiters), Choose (Jobs, Company, Do I Know Someone?, Office Map), Send (Not Sent Yet), Follow (Conveyor Belt, Ghosts), Learn (Dashboard, Screening, Gap), My Files (Profile, LinkedIn, Assets, Rules). Pick a step on top, then a tab.
+18 tabs in a tree: Map, Today (Now), Job Sources (Channels, Recruiters), Jobs (All Jobs, Not Sent Yet, Do I Know Someone?, Office Map, Company), After I Apply (Conveyor Belt, Ghosts), Results (Dashboard, Screening, Gap), My Files (Profile, LinkedIn, Assets, Rules). The tree is always open on the left. On a phone it opens from the Menu button.
 
-The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
+The Map draws the same tree as an org chart. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
 
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
