@@ -29,11 +29,13 @@ role = lambda i, c, t, u, o=5, k="low": {"id": i, "company": {"name": c}, "title
 RO = [role("comeet:11.AAA", "Company A", "DevOps Engineer", "https://www.comeet.com/jobs/companya/F2.004/devops/11.AAA"),
      role("comeet:37.573", "Company A", "BI Team Leader", "https://www.comeet.com/jobs/companya/F2.004/bi/37.573", 120, "high"),
      role("greenhouse:8990028002", "Company B", "Senior Product Analyst", "https://job-boards.greenhouse.io/b/jobs/8990028002"),
-     role("ashby:x", "Company C", "Data Analyst", "https://x.example/1"), role("ashby:y", "Company C", "Junior Data Analyst", "https://x.example/2")]
+     role("ashby:x", "Company C", "Data Analyst", "https://x.example/1"), role("ashby:y", "Company C", "Junior Data Analyst", "https://x.example/2"),
+     role("ashby:z", "Company E", "Product Economics Analyst", "https://x.example/3")]
 row = lambda i, c, t, s, **k: {"id": i, "company": c, "title": t, "status": s, **k}
 B = {"meta": {}, "jobs": [row("1", "Company A", "BI Team Leader (Comeet 37.573)", "ready", link="https://www.comeet.com/jobs/companya/F2.004/bi/37.573"),
      row("2", "Company B", "Product Analytics Manager", "ready", link="https://job-boards.greenhouse.io/b/jobs/8990028002", dir={"id": "greenhouse:8990028002", "t": "Product Analytics Manager"}),
-     row("3", "Company D", "Data Lead", "ready", dir={"id": "z", "t": "Data Lead"}), row("4", "Company A", "Data Analyst", "closed")]}
+     row("3", "Company D", "Data Lead", "ready", dir={"id": "z", "t": "Data Lead"}), row("4", "Company A", "Data Analyst", "closed"),
+     row("5", "Company E Gaming", "Product Economics (Tel Aviv)", "parked")]}
 r = F.feed(B, RO, [], [{"type": "layoffs", "company": {"name": "Company B"}, "publishedDate": "2026-10-01", "title": "x", "url": "u"},
      {"type": "layoffs", "company": {"name": "Company A"}, "publishedDate": "2024-10-01", "title": "old", "url": "u"}], "2026-12-24")
 J = B["jobs"]

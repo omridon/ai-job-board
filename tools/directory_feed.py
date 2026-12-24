@@ -84,10 +84,12 @@ def feed(board, roles, companies, headlines, today):
         elif old.get("id"):  # it was on the employer's page before, and now it is not
             if not old.get("gone"): gone.append((j["company"], j["title"])); old["gone"] = today
             j["dir"] = old
-    known = {(co(j["company"]), ti(j["title"])) for j in jobs}
+    near = lambda a, b, m: a == b or (min(len(a), len(b)) >= m and (a.startswith(b) or b.startswith(a)))  # "Papaya" = "Papaya Gaming"
+    known = [(co(j["company"]), ti(j["title"])) for j in jobs]
+    on_board = lambda r: any(near(co(r["company"]["name"]), c, 5) and near(ti(r["title"]), t, 12) for c, t in known)
     leads = [{"company": r["company"]["name"], "title": r["title"], "url": r["url"], "city": r["location"], "open": r["openDays"], "risk": r["ghostRisk"], "main": bool(FAMILY.search(r["title"]))}
-             for r in roles if r["id"] not in used and (FAMILY.search(r["title"]) or LOWER.search(r["title"])) and not AVOID.search(r["title"]) and (co(r["company"]["name"]), ti(r["title"])) not in known]
-    leads.sort(key=lambda x: (not x["main"], x["open"] or 0))
+             for r in roles if r["id"] not in used and (FAMILY.search(r["title"]) or LOWER.search(r["title"])) and not AVOID.search(r["title"]) and not on_board(r)]
+    leads.sort(key=lambda x: (not x["main"], bool(re.search("engineer", x["title"], re.I)), x["open"] or 0))
     board["meta"]["dir"] = {"at": today, "roles": len(roles), "matched": seen, "co": facts}
     return {"roles": len(roles), "matched": seen, "changed": changed, "gone": gone, "leads": leads}
 
