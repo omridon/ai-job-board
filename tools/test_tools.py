@@ -20,4 +20,8 @@ for k, f in W.items():
     if k[0] == "_": continue
     for w in f["same"]: assert w.lower() not in same, (w, k, same[w.lower()]); same[w.lower()] = k
 assert open(os.path.join(D, "word_families.json"), "rb").read() == open(os.path.join(D, "..", "board", "data", "word_families.json"), "rb").read(), "the two copies of the word list differ"
+sys.path.insert(0, D); import match_words as M  # short "must" lines are needs, not headings, in English and in Hebrew
+M.load(os.path.join(D, "word_families.json"))
+for ad in ("ניתוח מסדי נתונים גדולים ומורכבים\nניסיון ב- SQL – חובה\nניסיון ב-Tableau ו-Python - יתרון", "Work with product teams on data\nSQL - must\nTableau - advantage"):
+    assert len(M.ask_lines(ad)) == 3, M.ask_lines(ad)
 print("All checks passed. Score:", R["score"])

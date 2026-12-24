@@ -83,9 +83,11 @@ def ask_lines(ad):
     for l in lines_of(ad):
         if SECTION_OFF.match(l) and (len(l) < 60 or re.match(r"About [A-Z]", l)): on = False; continue
         if l.endswith(":") and len(l) < 90 and not hits_any(l): on = on or bool(SECTION_ON.search(l)); continue
-        if len(l) < 60 and SECTION_ON.search(l) and not re.search(r"[.]$", l): on = True; continue
+        if len(l) < 60 and SECTION_ON.search(l) and not re.search(r"[.]$", l):
+            # a short line such as "SQL - must" is a need, not a heading
+            if not (hits_any(l) or re.search(r"[-–]\s*(חובה|יתרון|must|advantage|a plus|required|preferred)", l, re.I)): on = True; continue
         if on and len(l.split()) >= 2: out.append(l)
-    return out or [l for l in lines_of(ad) if len(l.split()) >= 4]
+    return out or [l for l in lines_of(ad) if len(l.split()) >= 3]
 
 
 def hits_any(l):
