@@ -24,4 +24,22 @@ sys.path.insert(0, D); import match_words as M  # short "must" lines are needs, 
 M.load(os.path.join(D, "word_families.json"))
 for ad in ("ניתוח מסדי נתונים גדולים ומורכבים\nניסיון ב- SQL – חובה\nניסיון ב-Tableau ו-Python - יתרון", "Work with product teams on data\nSQL - must\nTableau - advantage"):
     assert len(M.ask_lines(ad)) == 3, M.ask_lines(ad)
+import directory_feed as F  # The Directory feed, no network: right match, no company-code match, changed ad, gone ad, layoffs, new lead
+role = lambda i, c, t, u, o=5, k="low": {"id": i, "company": {"name": c}, "title": t, "url": u, "openDays": o, "ghostRisk": k, "location": "Tel Aviv"}
+RO = [role("comeet:11.AAA", "Company A", "DevOps Engineer", "https://www.comeet.com/jobs/companya/F2.004/devops/11.AAA"),
+     role("comeet:37.573", "Company A", "BI Team Leader", "https://www.comeet.com/jobs/companya/F2.004/bi/37.573", 120, "high"),
+     role("greenhouse:8990028002", "Company B", "Senior Product Analyst", "https://job-boards.greenhouse.io/b/jobs/8990028002"),
+     role("ashby:x", "Company C", "Data Analyst", "https://x.example/1"), role("ashby:y", "Company C", "Junior Data Analyst", "https://x.example/2")]
+row = lambda i, c, t, s, **k: {"id": i, "company": c, "title": t, "status": s, **k}
+B = {"meta": {}, "jobs": [row("1", "Company A", "BI Team Leader (Comeet 37.573)", "ready", link="https://www.comeet.com/jobs/companya/F2.004/bi/37.573"),
+     row("2", "Company B", "Product Analytics Manager", "ready", link="https://job-boards.greenhouse.io/b/jobs/8990028002", dir={"id": "greenhouse:8990028002", "t": "Product Analytics Manager"}),
+     row("3", "Company D", "Data Lead", "ready", dir={"id": "z", "t": "Data Lead"}), row("4", "Company A", "Data Analyst", "closed")]}
+r = F.feed(B, RO, [], [{"type": "layoffs", "company": {"name": "Company B"}, "publishedDate": "2026-10-01", "title": "x", "url": "u"},
+     {"type": "layoffs", "company": {"name": "Company A"}, "publishedDate": "2024-10-01", "title": "old", "url": "u"}], "2026-12-24")
+J = B["jobs"]
+assert (J[0]["dir"]["t"], J[0]["dir"]["open"]) == ("BI Team Leader", 120), "the company code in a Comeet link is not a job number"
+assert J[1]["dir"]["was"] == "Product Analytics Manager" and len(r["changed"]) == 1
+assert J[2]["dir"]["gone"] == "2026-12-24" and J[2]["status"] == "ready", "gone is a sign, never a status change"
+assert "dir" not in J[3] and list(B["meta"]["dir"]["co"]) == ["Company B"], B["meta"]
+assert [x["title"] for x in r["leads"]] == ["Data Analyst"], r["leads"]
 print("All checks passed. Score:", R["score"])

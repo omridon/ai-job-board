@@ -80,6 +80,7 @@ python3 tools/cv_check.py --page onepager.txt --sources base_cv.txt facts.txt --
 python3 tools/test_tools.py
 ```
 
+- `directory_feed.py` reads open jobs of Israeli startups from [The Directory](https://thedirectoryil.dev) (open API, no key, by Adam Morad and Yaar Or). It adds job age, ghost risk and layoff news to your board file and lists new jobs. It never changes a status. Run: `python3 tools/directory_feed.py --board snapshot.json --out new.json --leads leads.json`
 - `match_words.py` compares an ad with a CV. With a must-have list it also adds up the CV match score.
 - `cv_check.py` checks a tailored CV: every line has a source line, every number and tool is in the sources, no stock phrases, nothing copied from the ad.
 - An AI may still read the ad and list the must-haves. Ask it for a quote from the ad next to each one.
