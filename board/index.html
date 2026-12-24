@@ -493,7 +493,7 @@ If you can schedule tasks, suggest a simple schedule and help me set it up. If y
         <tr><td>Must-haves proven by a CV bullet</td><td>50 x (proven / all)</td></tr>
         <tr><td>Top 5 repeated requirements in the first 3 lines</td><td>4 each, max 20</td></tr>
         <tr><td>The job's exact word used (same meaning only)</td><td>2 each, max 10</td></tr>
-        <tr><td>Each top-5 requirement has a number</td><td>2 each, max 10</td></tr>
+        <tr><td>Each top-5 requirement has a number. A degree, a language or a place is a fact: it needs no number and gets the 2 points when the CV states it</td><td>2 each, max 10</td></tr>
         <tr><td>Top line = the job title (a true equivalent)</td><td>10</td></tr>
       </table></div>
       <p class="src">Method: a recruiter's 5-3-1:1-# rule, turned into points. A keyword-tool percent is never the score.</p></div>
@@ -738,7 +738,7 @@ setInterval(()=>{if(loaded&&!document.hidden&&page==="now")renderNow()},60000);
 function alignBlock(j){const a=j.align;if(!a)return `<p class="note"><b>7-second CV match:</b> not scored yet, because the job text was not read yet. Fit (above) says if you should apply; the CV match says if your CV shows it in 7 seconds. Ask the AI curator: "score ${esc(j.company)}".</p>`;
   const yn=v=>v?`<span class="y">yes</span>`:`<span class="n0">no</span>`;
   return `<p class="note"><b>7-second CV match: ${a.score} of 100.</b> Must-haves proven: ${a.musts_proven} of ${a.musts_total}. Job title on top: ${a.headline?"yes":"no"}.${a.ceiling?` Honest ceiling after tailoring: about ${a.ceiling}.`:""}</p>
-  <div class="tw"><table><tr><th>Top 5 the Job Repeats</th><th class="c">In First 3 Lines</th><th class="c">Job's Exact Word</th><th class="c">Has a Number</th></tr>${a.top5.map(r=>`<tr><td>${esc(r.req)}</td><td class="c">${yn(r.top)}</td><td class="c">${yn(r.exact)}</td><td class="c">${yn(r.num)}</td></tr>`).join("")}</table></div>
+  <div class="tw"><table><tr><th>Top 5 the Job Repeats</th><th class="c">In First 3 Lines</th><th class="c">Job's Exact Word</th><th class="c">Has a Number</th></tr>${a.top5.map(r=>`<tr><td>${esc(r.req)}</td><td class="c">${yn(r.top)}</td><td class="c">${yn(r.exact)}</td><td class="c">${r.num==="na"?`<span class="y" title="A degree, a language or a place is a fact. It needs no number.">not needed</span>`:yn(r.num)}</td></tr>`).join("")}</table></div>
   ${a.adjust&&a.adjust.length?`<p class="note" style="margin-bottom:0"><b>Adjust to reach 95:</b></p><ul class="adj">${a.adjust.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<p class="src">${esc(a.by||"")}</p>`}
 function cvBlock(j){const o=j.onepager;
   if(!o||!o.url)return `<div class="cvp todo"><b>CV for this job:</b> no one-pager on file yet. Ask the AI curator: "one-pager for ${esc(j.company)}".</div>`;
@@ -746,7 +746,7 @@ function cvBlock(j){const o=j.onepager;
   return `<div class="cvp ${tl?"ok":"near"}"><b>CV for this job:</b> ${tl?"tailored one-pager, built for this ad":"closest one-pager on file. It is NOT tailored to this ad and has no score for it"}${o.from?` (${esc(o.from)})`:""}${o.built?`, built ${esc(o.built)}`:""}.
   <div class="row"><button class="btn main" data-cv="${esc(j.id)}">Download CV (PDF)</button><a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">Open PDF</a></div>${o.confirm?`<span class="cvc"><b>Check before you send:</b> ${esc(o.confirm)}</span>`:""}</div>`}
 function gapsBlock(j){const a=j.align;if(!a||!a.top5)return "";
-  const miss=a.top5.filter(r=>!r.top&&!r.exact&&!r.num),nonum=a.top5.filter(r=>r.exact&&!r.num),
+  const miss=a.top5.filter(r=>!r.top&&!r.exact&&(!r.num||r.num==="na")),nonum=a.top5.filter(r=>r.exact&&!r.num),
     said=(a.adjust||[]).filter(x=>/^(real gaps?|gaps?|flag|warning|advantage you lack)\b/i.test(x)),
     mg=Math.round(((a.musts_total||0)-(a.musts_proven||0))*100)/100,n=miss.length+said.length+(mg>0?1:0);
   if(!n&&!nonum.length)return `<div class="gaps none"><b>Gaps:</b> none found in the job's top 5. Only wording and order are left, and the one-pager does that.</div>`;

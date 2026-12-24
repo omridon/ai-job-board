@@ -29,6 +29,8 @@ required requirements qualifications responsibilities description about translat
 monday sunday hybrid full time e.g i.e eg computer science engineering mathematics economics master hebrew""".split())
 
 
+NO_NUMBER = ("degree", "english", "hebrew")
+
 def rx(phrase):
     """One phrase -> a tolerant pattern: spaces, hyphens and simple endings may differ."""
     heb = bool(HEB.search(phrase))
@@ -138,7 +140,8 @@ def compare(ad, cv, F):
         if F[k].get("person"): d["bucket"] = "HAND CHECK"
         d["top"] = bool(hits(F, top3).get(k, {}).get("same"))
         best = next((l for l in same_ev if re.search(r"\d", l) and len(l) > 60), None) or next((l for l in same_ev if len(l) > 60), None) or (ev[0][0] if ev else "")
-        d["cv_line"] = best; d["num"] = bool(re.search(r"\d", best)); d["name"] = F[k]["name"]
+        d["cv_line"] = best; d["name"] = F[k]["name"]
+        d["num"] = bool(re.search(r"\d", best)) or (k in NO_NUMBER and bool(same_ev))  # a degree or a language is a fact, it needs no number
     order = sorted(fam.items(), key=lambda x: (-x[1]["n"], x[0]))
     return {"ask_lines": len(A), "read": len(A) - len(blind), "blind": blind, "new_words": dict(sorted(new.items())), "families": dict(order)}
 
