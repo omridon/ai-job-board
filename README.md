@@ -31,6 +31,8 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 17 tabs: Map, Profile, LinkedIn, Dashboard, Now, Conveyor Belt, Jobs, Not Sent Yet, Ghosts, Company, Do I Know Someone?, Recruiters, Channels, Screening, Gap, Assets, Rules.
 
+The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
+
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. A small calendar holds job events only.
