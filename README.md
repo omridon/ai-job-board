@@ -44,7 +44,7 @@ The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place ha
 - **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
 - **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
 - **Practice** on every job card: 5 questions built from the job's own needs, with a simple word check.
-- **Dashboard** checks if the score works, sends per week and time to answer.
+- **Dashboard** opens with a simple funnel: sent, got an answer, first call, interview, home test, final HR, each with a number and a percentage. It also checks if the score works, sends per week and time to answer.
 
 The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
 
@@ -96,4 +96,4 @@ MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse. The k
 
 ## Status
 
-Demo version 2026-12-23. Built with Claude.
+Demo version 2026-12-24. Built with Claude.
