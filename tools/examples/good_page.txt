@@ -1,0 +1,6 @@
+Demo Candidate
+SUMMARY
+Product analyst with 6 years of experience in B2C apps, working with SQL, Python and Looker on complex data from multiple sources.
+Built the first split testing framework for the onboarding funnel, which raised sign-ups by 12%.
+EXPERIENCE
+▸ Built a cohort dashboard in Looker that showed why new users left, and lifted 30-day retention by 9%.

@@ -38,6 +38,10 @@ JOB LABELS (label on screen = status in the data)
   Parked = parked
   Closed = closed
 
+BACKGROUND TAGS (what I know about the company)
+  I worked there = an old employer. Label it and park it.
+  New company / Applied there before / Same role before / Not checked
+
 HOW WE TALK
   Code, company, role, what to do.
   Example: 2A Jobs, Company B, Senior Data Analyst, mark it Applied.

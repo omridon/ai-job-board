@@ -1,0 +1,9 @@
+Demo Candidate
+Summary
+● Product analyst with 6 years of experience in B2C apps, working with SQL, Python and Looker on complex data from multiple sources.
+● Built the first A/B testing framework for the onboarding funnel, which raised sign-ups by 12%.
+● Turned product questions into dashboards and recommendations for the product team and the CEO.
+Experience
+2021 - 2026 | Product Analyst | COMPANY D
+● Built a cohort dashboard in Looker that showed why new users left, and lifted 30-day retention by 9%.
+● Checked every tracking event with the developers and cut missing events from 14% to 2%.

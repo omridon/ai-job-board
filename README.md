@@ -36,6 +36,7 @@ The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place ha
 - **Now** lists every running process by date (Coming Up) and the best new roles since yesterday.
 - **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. Every sent CV is a small colored box in the pile. A small calendar holds job events only.
+- **I worked there** is a gold label for jobs at an old employer. The board parks them by itself. List yours in `meta.past_employers`.
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
@@ -44,7 +45,7 @@ The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place ha
 - **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
 - **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
 - **Practice** on every job card: 5 questions built from the job's own needs, with a simple word check.
-- **Dashboard** opens with a simple funnel: sent, got an answer, first call, interview, home test, final HR, offer, each with a number and a percentage. It also checks if the score works, sends per week and time to answer.
+- **Dashboard** opens with a simple funnel: sent, got an answer, first step, interview, home test, final HR, offer, each with a number and a percentage. It works in any order: some companies start with a home test, so each step is counted on its own. It also checks if the score works, sends per week and time to answer.
 
 The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
 
@@ -58,6 +59,32 @@ duckdb db/demo_job_board.duckdb < db/queries.sql
 
 Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
 
+## How the matchmaking works, and why it does not miss a word
+
+Ads use many words for one skill. `tools/word_families.json` holds the word families, in English and Hebrew.
+
+| The ad's word is | What happens |
+|---|---|
+| Same word on the CV | Keep the line |
+| Same meaning, other words (A/B test = split test) | Use the ad's word, because the CV proves it |
+| Another tool of the same kind | Never swapped. Looker is not Tableau |
+| Related, not equal | Ask the person first |
+| Missing | A real gap. It stays a gap |
+| A line with no known word | Shown to the person. Nothing is skipped in silence |
+
+Two small programs do the checking. No AI and no internet inside, so the same input gives the same answer.
+
+```
+python3 tools/match_words.py --ad ad.txt --cv base_cv.txt
+python3 tools/cv_check.py --page onepager.txt --sources base_cv.txt facts.txt --ad ad.txt --trace
+python3 tools/test_tools.py
+```
+
+- `match_words.py` compares an ad with a CV. With a must-have list it also adds up the CV match score.
+- `cv_check.py` checks a tailored CV: every line has a source line, every number and tool is in the sources, no stock phrases, nothing copied from the ad.
+- An AI may still read the ad and list the must-haves. Ask it for a quote from the ad next to each one.
+- Limits: the word list is a start, not a full dictionary. It was built on 13 real ads for data jobs. On 5 ads it had not seen, it read 30 of 34 lines and listed the other 4 for a person. Add the words of your field.
+
 ## Build your own (no code needed)
 
 1. Open [START_HERE_prompt.md](START_HERE_prompt.md).
@@ -65,7 +92,7 @@ Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 r
 3. It interviews you first: about 10 short questions, one at a time. Your answers decide how your board is built.
 4. Follow it one step at a time. After step 2 you already have your first job scored. You can stop after any step and keep what works.
 
-Prefer files? Start from `templates/about_me.md` and `templates/empty_board.json`, and use the prompts in `prompts/` (`00_context_interview.md` runs only the interview).
+Prefer files? Start from `templates/about_me.md` and `templates/empty_board.json`, and use the prompts in `prompts/` (`00_context_interview.md` runs only the interview, `05_tailor_cv.md` makes a one-page CV from your own lines).
 
 ## The skill
 
@@ -83,6 +110,7 @@ The board finds and tracks the roles. Noa's kit helps with the part after that: 
 - Read only on job sites. Agents never apply, message or connect. The person sends every CV.
 - A role is "ready" only after a live check in a browser in the same run.
 - The CV match counts only true facts from the CV. A gap stays a gap.
+- A tailored CV is made of the person's own lines. Notes from webinars, courses and prep are never CV facts.
 - Real data stays private. The public demo uses sample data only.
 
 ## Credits
