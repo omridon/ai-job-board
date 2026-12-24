@@ -44,4 +44,8 @@ assert J[1]["dir"]["was"] == "Product Analytics Manager" and len(r["changed"]) =
 assert J[2]["dir"]["gone"] == "2026-12-24" and J[2]["status"] == "ready", "gone is a sign, never a status change"
 assert "dir" not in J[3] and list(B["meta"]["dir"]["co"]) == ["Company B"], B["meta"]
 assert [x["title"] for x in r["leads"]] == ["Data Analyst"], r["leads"]
+asked = []
+def fake(slug): asked.append(slug); return {"a": {"kind": "office", "city": "Tel Aviv", "geo": {"lat": 32.0641234, "lng": 34.78}}, "b": {"kind": "registered", "geo": {"lat": 1, "lng": 1}}}.get(slug)
+F.offices(B, {"Company A": "a", "Company B": "b"}, "2026-12-24", fake); F.offices(B, {"Company A": "a"}, "2026-12-25", fake); CO = B["meta"]["dir"]["co"]
+assert CO["Company A"]["geo"]["lat"] == 32.0641 and "geo" not in CO["Company B"] and asked == ["a", "b"], "a real office only, and ask once in 30 days"
 print("All checks passed. Score:", R["score"])

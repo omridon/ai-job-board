@@ -15,6 +15,7 @@ One path, one name and one code for every place. Use these words only.
   2A Jobs - Should I apply?
   2B Company - What is my history with them?
   2C Do I Know Someone? - Who can open a door?
+  2D Office Map - How far is it?
 3 SEND - You press send, not the AI | the job is called: To send, then Applied
   3A Not Sent Yet - What is waiting for me to send?
 4 FOLLOW - What happened after? | the job is called: Applied, then Interviewing

@@ -84,7 +84,7 @@ e) CV helper: makes a one-page CV for one job. It picks my lines that prove what
 Run a and b once with me and show me the board.
 
 STEP 6 - My day
-Add a daily log with date and time: what I sent, who I followed up with, what I closed, who called. Set a follow-up date 14 days after each application. When I say "I followed up", move it 7 days. Before I apply anywhere, ask me: "Do you know someone there?"
+Add a daily log with date and time: what I sent, who I followed up with, what I closed, who called. Set a follow-up date 14 days after each application. When I say "I followed up", move it 7 days. Before I apply anywhere, ask me: "Do you know someone there?" Once a day, pick 3 companies where I have a good open job and know someone, and draft one short message for each. I send them myself. Add the city of each job and how far it is from the middle of my city. Never ask for or save my home address.
 
 STEP 7 - Tune it with me
 If you can schedule tasks, suggest a simple schedule and help me set it up. If you cannot, give me a 10-minute daily checklist. Then, once a week, ask me 3 questions: Which job on the board was a bad match, and why? What did I not use? What is missing? Change my board plan from my answers, show me the change, and wait for my yes.

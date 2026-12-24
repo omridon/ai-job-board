@@ -29,7 +29,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-17 tabs: Map, Profile, LinkedIn, Dashboard, Now, Conveyor Belt, Jobs, Not Sent Yet, Ghosts, Company, Do I Know Someone?, Recruiters, Channels, Screening, Gap, Assets, Rules.
+18 tabs in one order, the order of the Map: Today (Now), Find (Channels, Recruiters), Choose (Jobs, Company, Do I Know Someone?, Office Map), Send (Not Sent Yet), Follow (Conveyor Belt, Ghosts), Learn (Dashboard, Screening, Gap), My Files (Profile, LinkedIn, Assets, Rules). Pick a step on top, then a tab.
 
 The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
 
@@ -37,7 +37,8 @@ The Map puts them on one path: Find, Choose, Send, Follow, Learn. Every place ha
 - **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. Every sent CV is a small colored box in the pile. A small calendar holds job events only.
 - **I worked there** is a gold label for jobs at an old employer. The board parks them by itself. List yours in `meta.past_employers`.
-- **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself.
+- **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself. **Write to 3 People Today** picks three companies where a good job is open and you know someone. You copy a short message, add the name and send it yourself.
+- **Office Map** shows where the open jobs are and how far each one is, in a straight line. Set `meta.home` to the middle of your city, never to your home address. The city comes from `city` on the job, or from its title. The built-in list has Israeli cities: change `CTY` for your country.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
 - **Assets** keeps saved posts, websites and files, sorted by topic.

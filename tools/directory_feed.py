@@ -5,6 +5,7 @@ What it does
 2. Writes j["dir"] on ready and applied rows it can match: days open, ghost risk, last day seen.
 3. Writes meta["dir"]: layoffs in the last 12 months and the last funding round of companies on the board.
 4. Lists new data jobs that are not on the board, for the lead inbox.
+5. Keeps the map position of the office for companies on the board, when The Directory has it (asked once in 30 days).
 It never adds, closes or deletes a row, and it never changes a status.
 
 Use:  python3 tools/directory_feed.py --board snapshot.json --out new.json --leads leads.json
@@ -57,8 +58,9 @@ def feed(board, roles, companies, headlines, today):
     for r in roles:
         for x in set(ids(r["id"] + " " + r["url"])): by_id.setdefault(x, []).append(r)
         by_co.setdefault(co(r["company"]["name"]), []).append(r)
-    year, facts, seen, changed, gone, used = str(date.fromisoformat(today) - timedelta(days=365)), {}, 0, [], [], set()
+    year, facts, seen, changed, gone, used, slugs = str(date.fromisoformat(today) - timedelta(days=365)), {}, 0, [], [], set(), {}
     csvc = {co(c["name"]): c for c in companies}
+    was_co = (board["meta"].get("dir") or {}).get("co") or {}
     lay = {}
     for h in headlines:
         if h["type"] == "layoffs" and (h["publishedDate"] or "") >= year:
@@ -75,7 +77,11 @@ def feed(board, roles, companies, headlines, today):
             c, f = csvc.get(k, {}), {}
             if c.get("last_round_date"): f["fund"], f["fd"] = c.get("last_round_type") or "Round", c["last_round_date"]
             if k in lay: f["lay"] = lay[k]
-            if f: facts[re.sub(r"\s*\(.*$", "", j["company"]).strip()] = f
+            nm = re.sub(r"\s*\(.*$", "", j["company"]).strip()
+            for x in ("geo", "geo_at"):
+                if x in was_co.get(nm, {}): f[x] = was_co[nm][x]
+            if f: facts[nm] = f
+            if c.get("slug"): slugs[nm] = c["slug"]
         old = j.get("dir") or {}
         if r:
             seen += 1; j["dir"] = {"id": r["id"], "open": r["openDays"], "risk": r["ghostRisk"], "seen": today, "t": r["title"], "u": r["url"]}
@@ -91,7 +97,16 @@ def feed(board, roles, companies, headlines, today):
              for r in roles if r["id"] not in used and (FAMILY.search(r["title"]) or LOWER.search(r["title"])) and not AVOID.search(r["title"]) and not on_board(r)]
     leads.sort(key=lambda x: (not x["main"], bool(re.search("engineer", x["title"], re.I)), x["open"] or 0))
     board["meta"]["dir"] = {"at": today, "roles": len(roles), "matched": seen, "co": facts}
-    return {"roles": len(roles), "matched": seen, "changed": changed, "gone": gone, "leads": leads}
+    return {"roles": len(roles), "matched": seen, "changed": changed, "gone": gone, "leads": leads, "slugs": slugs}
+
+
+def offices(board, slugs, today, read):
+    """Office position per company. Only a real office counts, not a registered address."""
+    facts, limit = board["meta"]["dir"]["co"], str(date.fromisoformat(today) - timedelta(days=30))
+    for nm, slug in slugs.items():
+        if facts.get(nm, {}).get("geo_at", "") > limit: continue
+        a = read(slug) or {}; f = facts.setdefault(nm, {}); f["geo_at"] = today; f.pop("geo", None)
+        if a.get("kind") == "office" and a.get("geo"): f["geo"] = {"lat": round(a["geo"]["lat"], 4), "lng": round(a["geo"]["lng"], 4), "city": a.get("city")}
 
 
 if __name__ == "__main__":
@@ -99,7 +114,8 @@ if __name__ == "__main__":
     board = json.load(open(a.board, encoding="utf8")); count = len(board["jobs"]); before = [(j["id"], j["status"]) for j in board["jobs"]]
     state = lambda: json.dumps([[j.get("dir") for j in board["jobs"]], (board["meta"].get("dir") or {}).get("co")], sort_keys=True); old = state()
     roles = all_roles(); companies = list(csv.DictReader(io.StringIO(get(API + "/companies.csv")))); heads = json.loads(get(API + "/headlines?type=layoffs&limit=200"))["data"]
-    R = feed(board, roles, companies, heads, str(datetime.now(ZoneInfo("Asia/Jerusalem")).date()))
+    today = str(datetime.now(ZoneInfo("Asia/Jerusalem")).date()); R = feed(board, roles, companies, heads, today)
+    offices(board, R["slugs"], today, lambda slug: json.loads(get(API + "/companies/" + slug))["data"].get("address"))
     assert len(board["jobs"]) == count and before == [(j["id"], j["status"]) for j in board["jobs"]], "a row or a status changed"
     json.dump(board, open(a.out, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); json.dump(R["leads"], open(a.leads, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(f"Read {R['roles']} jobs. Matched {R['matched']} board rows. New leads {len(R['leads'])} ({sum(x['main'] for x in R['leads'])} analyst titles).")
