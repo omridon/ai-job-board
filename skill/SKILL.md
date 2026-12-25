@@ -33,9 +33,14 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 9. A fact about you comes only from `<CV_FILE>` or `<FACTS_FILE>`. Notes from webinars, courses and prep are never facts about you.
 
 ## Row fields
-- Company, title, link, status, fit score, CV match score, history tag, sent date, close reason, last live check.
+- Company, title, link, status, fit score, CV match score, history label, CV label, age, applicants, source, sent date, close reason, last live check.
 - Steps (for a role in process): a list of steps, each with a name, a date and a result (done, now, next, stopped). Keep the real order. Some companies start with a home test.
-- History tag: I worked there, new company, applied there before, same role before.
+- History label: new company and new role, same company and new role, same company and same role, I worked there.
+- CV label: the normal CV is enough, one-pager ready, one-pager to build.
+- Age: days since the ad went live. No date on the page? Count from the first day you saw it and write "or more".
+- Applicants: the number the job page shows, with the date you read it. Leave it empty if the page shows none.
+- Source: the channel that brought the job.
+- Fit group, by the best CV match you can reach: Strong Fit (90 and up), Good Fit (80 to 89), Weak Fit (below 80). A job at 80 and up that is live 7 days or less is also a Fresh Fit. Send those first.
 - Soft skills: the soft skills the full ad asks for. Leave it empty when you saved only a short version of the ad.
 - Status is one of: ready, applied, interviewing, parked, closed.
 - Close reason is one of: rejected after CV, rejected after interview, no answer, role filled, no longer accepting, company closed, not for me, duplicate, too old, I worked there before.
@@ -48,11 +53,11 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 5. Write the remaining leads to `<LEAD_INBOX>` with status "new".
 6. Take the newest leads from `<LEAD_INBOX>`. Process at most 12 per run.
 7. Open each lead's job page. If the page says it is closed, mark the lead closed.
-8. Is the company in `<OLD_EMPLOYERS>`? Set the tag "I worked there" and park the role. Stop here for this role.
-   If not, search your email for the company name. Set the history tag:
-   - green: you never applied there.
-   - yellow: you applied there for another role.
-   - red: you applied or were rejected for this same role.
+8. Is the company in `<OLD_EMPLOYERS>`? Set the label "I worked there" and park the role. Stop here for this role.
+   If not, search your email for the company name. Set the history label:
+   - green, new company and new role: you never applied there.
+   - yellow, same company and new role: you applied there for another role.
+   - red, same company and same role: you applied or were rejected for this same role.
 9. Score the fit: musts you meet divided by all musts, times 100. Show the arithmetic.
    - 80 or more: GO.
    - 70 to 79: CONDITIONAL. Name the one fact to confirm.

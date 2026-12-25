@@ -149,4 +149,4 @@ MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse. The k
 
 ## Status
 
-Demo version 2026-12-24. Built with Claude.
+Demo version 2026-12-25. Built with Claude.
