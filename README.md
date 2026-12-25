@@ -42,7 +42,7 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 | **Behind the Scenes** | Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
 | **Map** | The whole board as a tree. Tap a box to open it. |
 
-- **To Send** starts with four buttons. **Hot** is a good match (80 and up) that is live 7 days or less, newest first. Then 90 and up, 80 to 89, and below 80, by the best CV match the job can reach. Press one to see only those jobs. Below them, shelves like a film app. The match is a guide, not a promise of an answer.
+- **To Send** starts with four buttons. **Fresh Fit** is 80 and up and live 7 days or less, newest first. Then **Strong Fit** (90 and up), **Good Fit** (80 to 89) and **Weak Fit** (below 80). The number is the best CV match the job can reach. Press one to see only those jobs. Below them, shelves like a film app. The match is a guide, not a promise of an answer.
 - **Every job shows** how long it is live, which channel brought it, and how many people clicked Apply when LinkedIn shows it. "Or more" means the ad has no first date, so the board counts from the day it first saw it.
 - **Two labels on every job** say it at once: did I apply there before, and which CV do I need (two-pager is enough, one-pager ready, or one-pager to build). The colours mean: green go, orange act, red stop.
 - **Click a job** and a side panel opens. It shows the CV match, the fit, the commute and who you know. Everything else is folded.

@@ -352,6 +352,7 @@ details.more{padding-top:8px}details.deep{margin-top:22px}details.deep>summary{c
 .jc .ag{position:absolute;top:10px;left:12px;font:600 14px/1.3 "Public Sans",Arial,sans-serif;background:#050c20;border-radius:7px;padding:4px 9px;color:#c0c7d1}.jc .ag.hot{background:#ff9a3d;color:#1a0d00}.jc .ag.ok{color:#8fe0ae}.jc .ag.bad{color:#ff9a96}.jc small s{display:block;text-decoration:none;color:var(--soft)}.lx.hot{--k:#ff9a3d}.l2 .lx:nth-child(3){grid-column:1/-1}
 .mbs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:899px){.mbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .jc .hd{height:116px}
+@media(max-width:899px){.mbs small{display:block;font-size:14px;line-height:1.3}}
 .org.five .ocols{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1099px){.org.five .ocols{grid-template-columns:1fr}}
 </style>
 </head>
@@ -1738,7 +1739,7 @@ function renderHome(){const el=$("homebox");if(!el||!loaded)return;const open=[.
   ${P("go","Where are we going?","",`${G.length} worth sending`,`The CV match can reach 90. You know someone at ${K} of them.`,G.slice(0,5).map(j=>lrow(j,tt0(j)+(kn(j)?`. You know ${kT(kn(j))}`:""),best(j))).join("")+`<button class="btn" data-br="good">See all ${G.length}</button>`)}</div>
   <div class="loop"><p><b>Close the loop.</b> ${FQ} to follow up. ${GH} silent for more than 14 days.</p><button class="btn" data-page="ghosts">Close them</button></div>${G.length?`<div class="sh1"><h3>Worth Sending Today</h3><button class="lk" data-page="browse">See all jobs to send</button></div><div class="g5">${G.slice(0,5).map(tile).join("")}</div>`:""}`}
 /* ---- browse: shelves, then a side panel ---- */
-const BD=[["hot","Hot: 80 and up","Live 7 days or less"],["90","90 and up","Fit the CV and send"],["80","80 to 89","Close, check the gap"],["0","Below 80","Big gap"]],band=j=>{const b=best(j);return b===null?"":b>=90?"90":b>=80?"80":"0"};
+const BD=[["hot","Fresh Fit","80 and up, live 7 days or less"],["90","Strong Fit","90 and up"],["80","Good Fit","80 to 89"],["0","Weak Fit","Below 80"]],band=j=>{const b=best(j);return b===null?"":b>=90?"90":b>=80?"80":"0"};
 let bf={mb:"",q:"",role:"",time:"",mode:"",show:"open",good:0,know:0,sort:"best"};
 const bfOn=()=>!!(bf.mb||bf.q||bf.role||bf.time||bf.mode||bf.good||bf.know||bf.show!=="open");
 /* ---- how long is it live, who brought it, how many are already there: read from the dated checks in the note ---- */
@@ -1785,7 +1786,7 @@ function renderBrowse(){const el=$("browsebox");if(!el||!loaded)return;
   if(bfOn()){const L=bList(bf.show).sort(bf.mb==="hot"?byHot:bf.time&&bf.time!=="rem"?(a,b)=>(trip(a).m??999)-(trip(b).m??999)||byBest(a,b):bf.show==="open"?byBest:(a,b)=>String(b.applied||b.updated||"").localeCompare(String(a.applied||a.updated||""))),N=bf.lim||60,o=bf.q&&bf.show!=="all"?bList("all").length-L.length:0;
     out.innerHTML=`<p class="count" style="font-size:17px;margin-top:12px">${L.length} ${L.length===1?"job":"jobs"}${o>0?`. <button class="lk" data-bshow="all">${o} more in other statuses</button>`:""}</p>${L.length?`<div class="jgrid">${L.slice(0,N).map(tile).join("")}</div>${L.length>N?`<p><button class="btn" data-bmore>Show ${Math.min(60,L.length-N)} more</button></p>`:""}`:`<div class="empty">No job fits all of these. Take one filter off.</div>`}`;return}
   const O=jobs.filter(LIVE),W=coAdd(ilD(Date.now()),-3),rd=O.filter(j=>j.status==="ready"),keep=[...out.querySelectorAll(".rail2")].map(r=>[r.dataset.k,r.scrollLeft]);
-  const SH=[["hot","Hot: Good Score and Fresh",rd.filter(HOTJ).sort(byHot)],["live","Continue: Your Live Interviews",nextUp()],["b90","Match 90 and Up",rd.filter(j=>band(j)==="90").sort(byBest)],["b80","Match 80 to 89",rd.filter(j=>band(j)==="80").sort(byBest)],["know","You Know Someone There",rd.filter(kn).sort(byBest)],["new","New in the Last 3 Days",rd.filter(j=>firstSeen(j)>=W).sort(byBest)],["b0","Match Below 80",rd.filter(j=>band(j)==="0").sort(byBest)]].filter(s=>s[2].length);
+  const SH=[["hot","Fresh Fit: 80 and Up, Live 7 Days or Less",rd.filter(HOTJ).sort(byHot)],["live","Continue: Your Live Interviews",nextUp()],["b90","Strong Fit: 90 and Up",rd.filter(j=>band(j)==="90").sort(byBest)],["b80","Good Fit: 80 to 89",rd.filter(j=>band(j)==="80").sort(byBest)],["know","You Know Someone There",rd.filter(kn).sort(byBest)],["new","New in the Last 3 Days",rd.filter(j=>firstSeen(j)>=W).sort(byBest)],["b0","Weak Fit: Below 80",rd.filter(j=>band(j)==="0").sort(byBest)]].filter(s=>s[2].length);
   out.innerHTML=SH.map(([k,t,L])=>`<div class="shelf"><div class="shh"><h3>${t}</h3><span>${L.length}</span><span class="ar"><button data-sl="${k}|-1" aria-label="Back">&#8249;</button><button data-sl="${k}|1" aria-label="Forward">&#8250;</button></span></div><div class="rail2" data-k="${k}">${L.slice(0,30).map(tile).join("")}</div></div>`).join("")+`<p style="margin-top:26px"><button class="btn" data-bshow="open1">See all ${O.length} open jobs</button></p>`;
   keep.forEach(([k,x])=>{const r=out.querySelector(`.rail2[data-k="${k}"]`);if(r)r.scrollLeft=x})}
 /* ---- the side panel: one job, short first, the rest folds ---- */
