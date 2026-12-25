@@ -4,9 +4,11 @@ Paste this in any chat before you talk about the board.
 
 ```
 BOARD MAP - AI Job Board
-One Home and 5 doors. Everything else opens inside a door. One name and one code per place. Use these words only.
+Home, Dashboard, Map and 5 doors. Everything else opens inside a door. One name and one code per place. Use these words only.
 
 H HOME - Where do we stand? Are we OK? Where are we going?
+D DASHBOARD - What do the numbers say?
+M MAP - Where is everything?
 1 JOBS - Find it, check it, send it | the job is called: To send, or Parked
   1A Browse - Which job is worth it today?
   1B Commute Map - How long is the drive?
@@ -22,16 +24,14 @@ H HOME - Where do we stand? Are we OK? Where are we going?
   3C Profile - Who am I on paper?
   3D LinkedIn - Does my LinkedIn match my CV?
 4 RESULTS - What works, and what to fix | the job is called: Closed
-  4A Dashboard - What do the numbers say?
-  4B Screening - Why did they say yes or no?
-  4C Gap - What do ads ask that my CV does not say?
+  4A Screening - Why did they say yes or no?
+  4B Gap - What do ads ask that my CV does not say?
 5 BEHIND THE SCENES - How the board works | the job is called: Lead
-  5A Map - Where is everything?
-  5B Daily Log - What changed, and what needs a look?
-  5C Channels - Which sites and groups bring jobs?
-  5D Recruiters - Which recruiters can bring me jobs?
-  5E Not Sent Yet - What is waiting for me to send?
-  5F Rules - What are the rules?
+  5A Daily Log - What changed, and what needs a look?
+  5B Channels - Which sites and groups bring jobs?
+  5C Recruiters - Which recruiters can bring me jobs?
+  5D Not Sent Yet - What is waiting for me to send?
+  5E Rules - What are the rules?
 
 JOB PANEL (opens on the right from any place): match, commute, people, prepare, everything else
 

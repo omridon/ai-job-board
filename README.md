@@ -29,18 +29,20 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-One Home and 5 doors. Everything else opens only when you ask for it.
+Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens only when you ask for it.
 
-| Door | What is inside |
+| Top bar | What is inside |
 |---|---|
 | **Home** | Three questions: Where do we stand? Are we OK? Where are we going? Plus one line to close the loop. |
+| **Dashboard** | One screen: what was sent, the funnel, and what happened to each CV. Filter by period and role. The rest is folded. |
 | **Jobs** | Browse, Commute Map, Do I Know Someone?, Company, Full List |
 | **In Progress** | Conveyor Belt, Ghosts |
 | **Playbook** | What to do at each step, My Files, Profile, LinkedIn |
-| **Results** | Dashboard, Screening, Gap |
-| **Behind the Scenes** | Map, Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
+| **Results** | Screening, Gap |
+| **Behind the Scenes** | Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
+| **Map** | The whole board as a tree. Tap a box to open it. |
 
-- **Browse** shows jobs on shelves, like a film app: worth sending today, you know someone there, new, close to home, remote. Filter by role, commute, office days and match.
+- **Browse** starts with three match buttons: 90 and up, 80 to 89, below 80. Press one to see only those jobs. Below them, shelves like a film app. The number is the best match your CV can reach once it is fitted to the job. It is a guide, not a promise of an answer.
 - **Click a job** and a side panel opens. It shows the CV match, the fit, the commute and who you know. Everything else is folded.
 - **Commute Map** puts one dot per open job on a real map. Move the slider to see only jobs up to 40 minutes away. Dots move apart, so none hides another. The numbers live in `data/facts.json`. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
 - **Playbook** has 8 steps, from the CV to the offer. Each step has one goal and 3 things to do. Tips and files open below.

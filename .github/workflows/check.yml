@@ -20,7 +20,7 @@ jobs:
               json.load(open(f, encoding="utf-8"))
           page = open("board/index.html", encoding="utf-8").read()
           board = json.load(open("board/data/board_map.json", encoding="utf-8"))
-          places = [p for s in board["stages"] for p in s["places"]] + [board["home"]]
+          places = [p for s in board["stages"] for p in s["places"]] + [board["home"]] + board["top"]
           missing = [p["id"] for p in places if f'data-page="{p["id"]}"' not in page]
           assert not missing, missing
           print(len(places), "places, all on the page")
