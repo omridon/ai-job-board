@@ -10,11 +10,11 @@ H HOME - Where do we stand? Are we OK? Where are we going?
 D DASHBOARD - What do the numbers say?
 M MAP - Where is everything?
 1 JOBS - Find it, check it, send it | the job is called: To send, or Parked
-  1A Browse - Which job is worth it today?
+  1A To Send - Which job is worth it today?
   1B Commute Map - How long is the drive?
   1C Do I Know Someone? - Who can open a door?
   1D Company - What is my history with them?
-  1E Full List - Every job, every label
+  1E All Jobs - Every job, every label
 2 IN PROGRESS - What is happening now | the job is called: Applied, then Interviewing
   2A Conveyor Belt - Which step is each company at?
   2B Ghosts - Who went silent?
@@ -46,11 +46,11 @@ JOB LABELS (label on screen = status in the data)
 
 BACKGROUND TAGS (what I know about the company)
   I worked there = an old employer. Label it and park it.
-  New company / Applied there before / Same role before / Not checked
+  New company, new role / Same company, new role / Same company, same role / Not checked
 
 HOW WE TALK
   Code, company, role, what to do.
-  Example: 1E Full List, Company B, Senior Data Analyst, mark it Applied.
+  Example: 1E All Jobs, Company B, Senior Data Analyst, mark it Applied.
   Example: 2B Ghosts, Company E, BI Developer, close it, reason: no answer.
   If a place, a company or a role is not clear, ask. Do not guess.
 ```
