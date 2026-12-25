@@ -29,27 +29,42 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-18 tabs in a tree: Map, Dashboard, Today (Now), Job Sources (Channels, Recruiters), Jobs (All Jobs, Not Sent Yet, Do I Know Someone?, Office Map, Company), After I Apply (Conveyor Belt, Ghosts), Results and Analysis (Screening, Gap), Assets (Profile, LinkedIn, My Files, Rules). The 6 groups sit in one bar at the top. Click a group and only that group drops down. The Dashboard has its own button, next to the Map. On a phone it opens from the Menu button.
+One Home and 5 doors. Everything else opens only when you ask for it.
 
-The Map draws the same tree as an org chart. Every place has one name and one code, so you and your AI use the same words. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
+| Door | What is inside |
+|---|---|
+| **Home** | Three questions: Where do we stand? Are we OK? Where are we going? Plus one line to close the loop. |
+| **Jobs** | Browse, Commute Map, Do I Know Someone?, Company, Full List |
+| **In Progress** | Conveyor Belt, Ghosts |
+| **Playbook** | What to do at each step, My Files, Profile, LinkedIn |
+| **Results** | Dashboard, Screening, Gap |
+| **Behind the Scenes** | Map, Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
 
-- **Daily log** (on Now) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
+- **Browse** shows jobs on shelves, like a film app: worth sending today, you know someone there, new, close to home, remote. Filter by role, commute, office days and match.
+- **Click a job** and a side panel opens. It shows the CV match, the fit, the commute and who you know. Everything else is folded.
+- **Commute Map** puts one dot per open job on a real map. Move the slider to see only jobs up to 40 minutes away. Dots move apart, so none hides another. The numbers live in `data/facts.json`. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
+- **Playbook** has 8 steps, from the CV to the offer. Each step has one goal and 3 things to do. Tips and files open below.
+- **Map** draws the same tree as an org chart. Every place has one name and one code. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
+
+<details>
+<summary>More about the parts</summary>
+
+- **Daily log** (Behind the Scenes) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. Every sent CV is a small colored box in the pile. A small calendar holds job events only.
 - **I worked there** is a gold label for jobs at an old employer. The board parks them by itself. List yours in `meta.past_employers`.
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself. **Write to 3 People Today** picks three companies where a good job is open and you know someone. You copy a short message, add the name and send it yourself.
-- **Now** opens with the next interview, a line of dates, and three short lists: Send, Write, Close.
-- **Dashboard** fits the main story on one screen: five numbers, a funnel drawn to scale, and what happened to each CV. "Look deeper" opens the rest.
-- **Office Map** is a real map with roads. Use the wheel to zoom and drag to move. Point at a city to see the dotted drive and the time: leave 08:00, leave 09:00, and home at 20:00. The numbers live in `data/facts.json` (`commute`: low and high minutes per city). Read them once from your map app. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
 - **Company facts** on each card: people, startup or public, money raised, and office days. They live in `data/facts.json` (`co`), each with its source. Office days read from the full ad go in `days`, by job id. `mode` on a job (Hybrid, Remote, On-site) comes only from the ad. If it is not known, the card says so.
 - Search with `mode:hybrid` or `startup:yes`.
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
-- **My Files** (in the Assets group) keeps saved posts, websites and files, sorted by topic.
+- **My Files** (in the Playbook) keeps saved posts, websites and files, sorted by topic.
 - **Your choices teach the board:** it reads which roles you send and which you mark "Not for me", and shows a hint on new cards. It never changes the Fit score and never hides a job.
 - **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
 - **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
 - **Practice** on every job card: 5 questions built from the job's own needs, with a simple word check.
 - **Dashboard** opens with a simple funnel: sent, got an answer, first step, interview, home test, final HR, offer, each with a number and a percentage. It works in any order: some companies start with a home test, so each step is counted on its own. It also checks if the score works, sends per week and time to answer.
+
+</details>
 
 The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
 
