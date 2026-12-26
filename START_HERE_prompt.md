@@ -123,6 +123,9 @@ Paste one line when you are ready:
 
 - "Add a dashboard: how many I sent each week, and how many reached a person."
 - "Add a conveyor belt: every interview process as a box, with the step it is at now."
+- "Add a words page: the words my job ads repeat, each in one plain line, with how many of my jobs use it."
+- "Add a gap page: what the ads repeat, and if my CV says it in the same words, in other words, or not at all."
+- "Add a channels page: for each source, how many jobs it brought and how many I sent."
 - "Add 5 practice questions to each job, from what the ad asks for."
 - "Learn from my choices: show which kinds of jobs answer me more often. Do not hide any job."
 - "Compare my LinkedIn headline and first lines with the titles in my jobs."

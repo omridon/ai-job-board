@@ -106,6 +106,13 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 3. Test the pattern on old answers before you use it. Keep it out of every score until it scores 65 of 100 or more, with at least 30 replies in the test.
 4. Never hide a job because of the learner.
 
+## Words page (optional)
+1. List the words that the ads repeat. Put words with the same meaning in one group.
+2. Write one plain line for each word, and one short example.
+3. Count the jobs with status "ready" that use each word. Show the count and the total.
+4. Count every ad you saved, also the ads you never sent. Why: the jobs that answered are only a part of the picture.
+5. A word on this page is not a skill on the CV. Rule 9 still applies.
+
 ## Health checks (each run)
 - Leads waiting in `<LEAD_INBOX>`, and the age of the oldest one.
 - Ready rows with no live check for 4 days or more.
