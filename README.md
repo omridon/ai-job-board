@@ -37,7 +37,7 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 | **Dashboard** | One screen: what was sent, a line of CVs sent per day, week or month with its average, the funnel, and what happened to each CV. Filter by period and role. The rest is folded. |
 | **Jobs** | To Send, Commute Map, Do I Know Someone?, Company, All Jobs |
 | **In Progress** | Conveyor Belt, Ghosts |
-| **Playbook** | What to do at each step, My Files, Profile, LinkedIn, My Websites |
+| **Playbook** | What to do at each step, My Files, Profile, LinkedIn, My Websites, Words |
 | **Results** | Screening, Gap |
 | **Behind the Scenes** | Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
 | **Map** | The whole board as a tree. Tap a box to open it. |
@@ -63,6 +63,7 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 - **Gap** counts what the ads repeat and where the CV does not say it.
 - **My Files** (in the Playbook) keeps saved posts, websites and files, sorted by topic.
 - **My Websites** (in the Playbook) lists every page about you and what each one still needs, so all of them say the same thing.
+- **Words** (in the Playbook) is a glossary of 26 words that job ads keep using. The same words pop up inside each job, and one tap explains them.
 - **Your choices teach the board:** it reads which roles you send and which you mark "Not for me", and shows a hint on new cards. It never changes the Fit score and never hides a job.
 - **Match** on every open job: 80% must-haves (Fit) and 20% soft skills from the ad. The 80 and 20 are a choice, not a proven rule. Soft skills count only when the full ad is saved.
 - **The learner** (on the Dashboard) counts which kinds of jobs got an answer. It tests itself on old answers first. It moves no score until it scores 65 of 100 or more, with at least 30 replies in the test.
