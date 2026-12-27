@@ -24,7 +24,7 @@ M MAP - Where is everything?
   3C Profile - Who am I on paper?
   3D LinkedIn - Does my LinkedIn match my CV?
   3E My Websites - Where do people find me?
-  3F Glossary - What does this word mean? (115 words in 6 groups)
+  3F Glossary - What does this word mean? (115 words in 6 groups, read or practice)
 4 RESULTS - What works, and what to fix | the job is called: Closed
   4A Screening - Why did they say yes or no?
   4B Gap - What do ads ask that my CV does not say?
