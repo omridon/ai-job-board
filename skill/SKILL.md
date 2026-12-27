@@ -112,7 +112,7 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 3. Put each word in one group. Keep the groups closed until the person opens one.
 4. Give each word a label: Ad (it is in an ad), HR (a recruiter said it), Prep (added while preparing).
 5. Count the ads that use each word. Show the count and the total. Do the same for each kind of job.
-6. Count every ad you saved, also the ads you never sent. Why: the jobs that answered are only a part of the picture.
+6. Count open ads that the person never applied to, not only the ads they sent a CV to. Show the two counts apart. Why: the jobs you picked are only a part of the picture (survivorship bias).
 7. After each recruiter call, add the new words with the label HR and the month. Never add the name of the recruiter or the company.
 8. A word on this page is not a skill on the CV. Rule 9 still applies.
 
