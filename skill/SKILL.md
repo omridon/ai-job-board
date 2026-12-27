@@ -109,9 +109,12 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 ## Words page (optional)
 1. List the words that the ads repeat. Put words with the same meaning in one group.
 2. Write one plain line for each word, and one short example.
-3. Count the jobs with status "ready" that use each word. Show the count and the total.
-4. Count every ad you saved, also the ads you never sent. Why: the jobs that answered are only a part of the picture.
-5. A word on this page is not a skill on the CV. Rule 9 still applies.
+3. Put each word in one group. Keep the groups closed until the person opens one.
+4. Give each word a label: Ad (it is in an ad), HR (a recruiter said it), Prep (added while preparing).
+5. Count the ads that use each word. Show the count and the total. Do the same for each kind of job.
+6. Count every ad you saved, also the ads you never sent. Why: the jobs that answered are only a part of the picture.
+7. After each recruiter call, add the new words with the label HR and the month. Never add the name of the recruiter or the company.
+8. A word on this page is not a skill on the CV. Rule 9 still applies.
 
 ## Health checks (each run)
 - Leads waiting in `<LEAD_INBOX>`, and the age of the oldest one.
