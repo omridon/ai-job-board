@@ -14,7 +14,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 2. **Stage** - every new lead lands in one inbox table (a Notion database). Many writers, one reader.
 3. **Check** - one task opens each lead in a real browser, checks it is still live, removes duplicates and scores the fit against the CV.
 4. **Serve** - only that one task writes to the board: a single web page plus one JSON data file.
-5. **Analyze** - the same JSON loads into DuckDB for SQL: funnel by status, CV match, which sources pay off.
+5. **Analyze** - a small pipeline loads the board and your lists into DuckDB. You get three clean tables: jobs, companies, people.
 
 ## Where things live
 
@@ -24,7 +24,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 | Board data | `board/data/snapshot.json` | The single source of truth the page reads. Demo data here. |
 | Lead inbox (staging) | Notion database | Not in this repo. |
 | Agents and schedules | Claude scheduled tasks | Cloud tasks for APIs and email; one browser task on the owner's PC. |
-| Analytics DB | `db/` (DuckDB) | Built from the JSON with `db/build_duckdb.py`. |
+| Analytics DB | `db/` (DuckDB) | Jobs, companies and people. Built with `db/pipeline/run.py`. Demo sources, made-up names only. |
 | Job Search AI Kit | `kits/job-search-ai-kit/` | A full copy of Noa Gutman's kit: CV tailoring, interview prep, call debrief, outreach templates. |
 
 ## What the board shows
@@ -76,13 +76,31 @@ The sample dates move with today, so the demo never looks old. The DuckDB file k
 
 ## Run the DuckDB part
 
+Open `db/demo_job_board.duckdb` in DBeaver or DuckDB. Start with `db/pipeline/start_here.sql` (six queries).
+
+To build your own:
+
 ```
 pip install duckdb
-python db/build_duckdb.py board/data/snapshot.json db/demo_job_board.duckdb
-duckdb db/demo_job_board.duckdb < db/queries.sql
+mkdir my_sources
+cp db/demo_sources/*.csv my_sources/
+cp board/data/snapshot.json my_sources/board_snapshot.json
+python db/pipeline/run.py my_sources my_job_search.duckdb
 ```
 
-Tables: `jobs` (one row per posting) and `job_requirements` (one row per top-5 requirement of a posting).
+Then swap the demo files for yours. Only `board_snapshot.json` is required. LinkedIn's own `Connections.csv` works as it is, and emails in it are not loaded.
+
+| Where | What |
+|---|---|
+| `jobs`, `companies`, `people` | One row per job ad, per company, per person. `companies` also counts the jobs and the people. |
+| `job_steps`, `job_requirements`, `job_status_history` | Interview steps, top needs of each ad, status by load. |
+| `companies_to_discover` | Companies from a directory file that you do not have yet. |
+| `edits.companies`, `edits.people` | Type your notes here. A refresh never overwrites them. |
+| `ops.checks`, `ops.load_log` | What needs your eye, and what was loaded. |
+
+How it works: raw (as it came) > clean (one name per company) > final tables > checks. If a check that protects the data fails, your old file stays as it was.
+
+Your real file holds names of people. Keep it on your computer, never in a public repo.
 
 ## How the matchmaking works, and why it does not miss a word
 

@@ -1,0 +1,6 @@
+slug,name,website,city,sector,founded,stage,one_liner,total_raised_usd,last_round_type,last_round_amount_usd,last_round_date,employees_min,employees_max,hiring_open,last_verified,profile_url
+company-b,Company B,https://example.com/b,Tel Aviv,Fintech,2018,Series B,Payments for small shops,40000000,Series B,25000000,2026-05-01,51,200,true,2026-11-01,https://example.com/dir/b
+company-q,Company Q,https://example.com/q,Haifa,Health,2020,Series A,Lab results in plain words,12000000,Series A,9000000,2026-02-10,11,50,true,2026-11-01,https://example.com/dir/q
+demo-rocket,Demo Rocket,https://example.com/rocket,Tel Aviv,Gaming,2019,Series C,Games for short breaks,90000000,Series C,50000000,2026-09-15,51,200,true,2026-11-01,https://example.com/dir/rocket
+demo-garden,Demo Garden,https://example.com/garden,Rehovot,Agritech,2021,Seed,Sensors for home gardens,3000000,Seed,3000000,2025-12-01,11,50,,2026-11-01,https://example.com/dir/garden
+demo-harbor,Demo Harbor,https://example.com/harbor,Herzliya,Logistics,2016,Series B,Finds a berth for every ship,55000000,Series B,30000000,2026-07-20,201,500,true,2026-11-01,https://example.com/dir/harbor

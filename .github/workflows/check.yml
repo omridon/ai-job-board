@@ -12,6 +12,8 @@ jobs:
           python-version: "3.12"
       - name: The matching tools still give the right answers
         run: python3 tools/test_tools.py
+      - name: The database builds, and a refresh keeps typed notes
+        run: pip install -q duckdb && db/test_pipeline.sh
       - name: The data files can be read, and every place on the map exists on the page
         run: |
           python3 - <<'PY'

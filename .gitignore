@@ -1,6 +1,6 @@
+!db/demo_job_board.duckdb
 # never commit real data or local databases built from it
 *.duckdb
-!db/demo_job_board.duckdb
+__pycache__/
 private/
 real_*.json
-__pycache__/

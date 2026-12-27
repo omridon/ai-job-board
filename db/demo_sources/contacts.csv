@@ -1,0 +1,8 @@
+name,company,role,person_type,note,source
+Dana Example,Company B,Recruiter,recruiter,Answered in two days,demo
+Roy Example,Company B,Head of Data,hiring manager,First talk went well,demo
+Noa Sample,Company Q,Data Analyst,works there,Studied together,demo
+Gil Sample,Company K,Product Manager,works there,,demo
+Maya Demo,,Mentor,mentor,Good for: SQL practice,demo
+Dana,Company S,,other,First name only,demo
+Lior Demo,Company AB,BI Team Lead,past colleague,,demo

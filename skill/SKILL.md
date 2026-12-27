@@ -119,7 +119,10 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 - Runs that failed, with the exact error.
 
 ## Analytics (optional)
-- Build a read-only SQL copy of `<BOARD_FILE>` with `db/build_duckdb.py`, then run `db/queries.sql`.
+- Build a SQL copy with `db/pipeline/run.py`. It makes three clean tables: jobs, companies, people.
+- Type notes only in the `edits` tables. A refresh keeps them.
+- Read `ops.checks` after each refresh.
+- Keep the real copy on the owner's computer. It holds names of people.
 - The SQL copy never writes back. `<BOARD_FILE>` stays the one source of truth.
 
 ## Pitfalls

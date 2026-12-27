@@ -4,7 +4,7 @@
              the sent roles reached an interview?
    Grain:    one row per status
    Dialect:  DuckDB
-   Input:    jobs (built by db/build_duckdb.py)
+   Input:    jobs (built by db/pipeline/run.py)
    Output:   status, roles, share_of_all_pct
    Note:     share = roles in status / all roles (total over total)
    ============================================================ */
