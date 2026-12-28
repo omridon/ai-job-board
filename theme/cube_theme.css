@@ -1,0 +1,23 @@
+/* Cube theme: navy glass, electric blue, one orange light. Streaming-style tiles. Set --sc (group color) and --ico (icon url) on each element. */
+:root{color-scheme:dark;--bg:#061530;--panel:#0b2a57;--panel2:#10386f;--line:#27598f;--ink:#e8f3ff;--soft:#b4cdea;--hi:#39adf0;--glow:#ffab4a;--ok:#8fe0ae;--warn:#ffd84d;--bad:#ff8a8a;--mute:#9db4cf;
+  /* group colors: one per door or group */
+  --g1:#ffab4a;--g2:#4db8ff;--g3:#5fe3d0;--g4:#b39bff;--g5:#a9c8ec;
+  --grid:repeating-linear-gradient(115deg,rgba(133,224,250,.07) 0 1px,transparent 1px 34px),repeating-linear-gradient(25deg,rgba(133,224,250,.05) 0 1px,transparent 1px 34px)}
+
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Public Sans",Arial,sans-serif}
+h1,h2,h3,.poster .cover b,.num b{font-family:"Libre Baskerville",Georgia,serif}
+/* page banner: name on the left, icon on the right */
+.banner{background:var(--ico) no-repeat right 26px center/76px 76px,var(--grid),radial-gradient(420px 220px at 92% 40%,color-mix(in srgb,var(--sc) 34%,transparent),transparent 72%),linear-gradient(100deg,#0b2a57,#071a3a 60%,color-mix(in srgb,var(--sc) 16%,#061530));border:1px solid color-mix(in srgb,var(--sc) 55%,var(--line));border-radius:16px;box-shadow:0 0 26px color-mix(in srgb,var(--sc) 14%,transparent),inset 0 -3px 0 var(--sc);padding:26px 124px 26px 24px}
+/* poster tile: cover with name, badge and icon, then the facts, then the buttons */
+.poster{border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--sc) 38%,var(--line));background:var(--panel);display:flex;flex-direction:column;min-width:0;transition:transform .16s,box-shadow .16s}
+.poster:hover{border-color:var(--sc);transform:translateY(-4px);box-shadow:0 0 22px color-mix(in srgb,var(--sc) 34%,transparent)}
+.poster .cover{position:relative;box-sizing:border-box;height:122px;padding:14px 16px;display:flex;align-items:flex-end;background:var(--ico) no-repeat right 12px bottom 10px/62px 62px,var(--grid),radial-gradient(200px 130px at 88% 78%,color-mix(in srgb,var(--sc) 46%,transparent),transparent),linear-gradient(135deg,color-mix(in srgb,var(--sc) 30%,#0b2a57),#061530 92%);box-shadow:inset 0 -3px 0 var(--sc)}
+.poster .cover b{font-size:21px;line-height:1.2;padding-right:64px;overflow-wrap:anywhere}
+.poster .badge{position:absolute;top:10px;left:12px;background:var(--bg);border-radius:8px;padding:3px 9px;font-weight:600;font-size:15px}.poster .badge.now{background:var(--glow);color:var(--bg)}
+.poster .facts{padding:13px 16px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+/* a row of posters that scrolls sideways */
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:270px;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px}.shelf>*{scroll-snap-align:start}
+/* number tile */
+.num{border-radius:12px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--sc) 42%,var(--line));background:var(--grid),radial-gradient(260px 150px at 100% 0,color-mix(in srgb,var(--sc) 30%,transparent),transparent),var(--panel);box-shadow:inset 0 -3px 0 var(--sc)}.num b{font-size:26px;color:var(--sc)}
+@media(max-width:899px){.banner{padding:18px 84px 18px 16px;background-size:52px 52px,auto,auto,auto,auto}.shelf{grid-auto-columns:78%}}
+@media(prefers-reduced-motion:reduce){.poster{transition:none}.poster:hover{transform:none}}
