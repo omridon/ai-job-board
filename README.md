@@ -29,19 +29,20 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-Home, Dashboard, 4 daily pages, More, and the Map on the far right. Everything else opens only when you ask for it.
+Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens only when you ask for it.
 
 | Top bar | What is inside |
 |---|---|
 | **Home** | Three questions: Where do we stand? Are we OK? Where are we going? Plus one line to close the loop. |
-| **Dashboard** | One screen: what was sent, a line of CVs sent per day, week or month with its average (weeks run Sunday to Saturday, Israel time), the share that got an answer next to the share that got none, the funnel with a "did not pass" column, where you did not pass, and 5 things to do now. Filter by period and role. Screening and Gap fold at the bottom. |
-| **To Send** | The jobs that pass the gate, best first. "I applied" sits under each job and asks how you applied. The full list folds at the bottom. |
-| **Do I Know Someone?** | Who can open a door at each company. |
-| **Conveyor Belt** | Every live process and its step. |
-| **Ghosts** | Sent, then silence for more than 14 days. "I followed up" and "Close" on every row. |
-| **More** | Company, All Jobs, Commute Map. The Playbook, My Files, Profile, LinkedIn, My Websites, Glossary. Daily Log, Channels, Recruiters, Rules. |
+| **Dashboard** | One screen: what was sent, a line of CVs sent per day, week or month with its average (weeks run Sunday to Saturday, Israel time), the share that got an answer next to the share that got none, the funnel with a "did not pass" column, where you did not pass, and 5 things to do now. Filter by period and role. The rest is folded. |
+| **Jobs** | To Send, Commute Map, Do I Know Someone?, Company, All Jobs |
+| **In Progress** | Conveyor Belt, Ghosts |
+| **Playbook** | What to do at each step, My Files, Profile, LinkedIn, My Websites, Glossary |
+| **Results** | Screening, Gap |
+| **Behind the Scenes** | Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
 | **Map** | The whole board as a tree. Tap a box to open it. |
 
+- **Tiles** look like a film app. Each door has one color and each page has one icon. On job tiles the picture tells the kind of job: a chart = analyst, a chess knight = lead or manager, a network = data scientist, a cube = data or BI engineer.
 - **To Send** starts with four buttons. **Fresh** is Fit 80 and up and live 7 days or less, newest first. **Send** is Fit 80 and up. **Referral First** is Fit 70 to 79. **Do Not Send** is Fit under 70, or a role you already sent. Fit is the share of must-haves you can prove, and 80 is the gate. CV match is a hint and does not stop a job. The gate is a rule of thumb, not a proven one: check it on your own results.
 - **Every job shows** how long it is live, which channel brought it, and how many people clicked Apply when LinkedIn shows it. "Or more" means the ad has no first date, so the board counts from the day it first saw it.
 - **Two labels on every job** say it at once: did I apply there before, and which CV do I need (two-pager is enough, one-pager ready, or one-pager to build). The colours mean: green go, orange act, red stop.

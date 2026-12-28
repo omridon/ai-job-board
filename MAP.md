@@ -4,7 +4,7 @@ Paste this in any chat before you talk about the board.
 
 ```
 BOARD MAP - AI Job Board
-Home, Dashboard, Map and 5 doors. Everything else opens inside a door. Top menu: Home, Dashboard, To Send, Do I Know Someone?, Conveyor Belt, Ghosts. The rest is under More. One name and one code per place. Use these words only.
+Home, Dashboard, Map and 5 doors. Everything else opens inside a door. One name and one code per place. Use these words only.
 
 H HOME - Where do we stand? Are we OK? Where are we going?
 D DASHBOARD - What do the numbers say?
@@ -26,13 +26,13 @@ M MAP - Where is everything?
   3E My Websites - Where do people find me?
   3F Glossary - What does this word mean? (130 words in 6 groups, read or practice)
 4 RESULTS - What works, and what to fix | the job is called: Closed
-  4A Screening - Why did they say yes or no? Inside the Dashboard at the bottom
-  4B Gap - What do ads ask that my CV does not say? Inside the Dashboard at the bottom
+  4A Screening - Why did they say yes or no?
+  4B Gap - What do ads ask that my CV does not say?
 5 BEHIND THE SCENES - How the board works | the job is called: Lead
   5A Daily Log - What changed, and what needs a look?
   5B Channels - Which sites and groups bring jobs?
   5C Recruiters - Which recruiters can bring me jobs?
-  5D Not Sent Yet - Every job not sent, inside 1A To Send at the bottom
+  5D Not Sent Yet - What is waiting for me to send?
   5E Rules - What are the rules?
 
 JOB PANEL (opens on the right from any place): match, commute, people, prepare, everything else
