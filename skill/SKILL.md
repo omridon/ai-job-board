@@ -40,7 +40,7 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 - Age: days since the ad went live. No date on the page? Count from the first day you saw it and write "or more".
 - Applicants: the number the job page shows, with the date you read it. Leave it empty if the page shows none.
 - Source: the channel that brought the job.
-- Fit group, by the best CV match you can reach: Strong Fit (90 and up), Good Fit (80 to 89), Weak Fit (below 80). A job at 80 and up that is live 7 days or less is also a Fresh Fit. Send those first.
+- Send group, by Fit: Send (80 and up), Referral First (70 to 79), Do Not Send (under 70, or the same role was sent before). A job at 80 and up that is live 7 days or less is Fresh. Send those first. CV match is a hint and does not stop a job.
 - Soft skills: the soft skills the full ad asks for. Leave it empty when you saved only a short version of the ad.
 - Status is one of: ready, applied, interviewing, parked, closed.
 - Close reason is one of: rejected after CV, rejected after interview, no answer, role filled, no longer accepting, company closed, not for me, duplicate, too old, I worked there before.
