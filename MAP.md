@@ -47,7 +47,7 @@ JOB LABELS (label on screen = status in the data)
 
 BACKGROUND TAGS (what I know about the company)
   I worked there = an old employer. Label it and park it.
-  New company, new role / Old company, new role / Same company, same role (every card has one of these three)
+  New company, new role / Same company, new role / Same company, same role (every card has one of these three)
 
 HOW WE TALK
   Code, company, role, what to do.
