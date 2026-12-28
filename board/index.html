@@ -1707,7 +1707,7 @@ document.addEventListener("keydown",e=>{const b=(e.key==="Enter"||e.key===" ")&&
 let FCT={commute:{},co:{}},MAPD=null,mv=null,mhot="";
 const hm=m=>m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60:""),rng=r=>r?(r[1]<60?`${r[0]} to ${r[1]} min`:`${hm(r[0])} to ${hm(r[1])}`):"";
 const cmOf=w=>w&&!w.rem&&FCT.home===HOME().n?FCT.commute[w.n]||null:null;
-const kmR=n=>{const r=MAPD&&MAPD.routes[n]&&MAPD.routes[n][1]||(FCT.km||{})[n];return r?(r<10?r.toFixed(1):Math.round(r))+" km":""};
+const kmR=n=>{const r=MAPD&&MAPD.routes[n]&&MAPD.routes[n][1]||(FCT.km||{})[n];return r?(r<10?+r.toFixed(1):Math.round(r))+" km":""};
 const avgT=n=>{const c=cmOf({n});return c?Math.round((c[0][0]+c[0][1]+c[2][0]+c[2][1])/4):null};
 /* office days: data/facts.json days first (read from the full ad), then the title */
 const daysOf=j=>{const d=(FCT.days||{})[j.id];if(d)return d;const m=String(j.title||"").match(/hybrid[ ,]+(\d)\s*days/i);if(m)return "Hybrid, "+m[1]+" days in the ad";const w=modeOf(j);return w==="Hybrid"?"Hybrid, number of days not checked yet":w==="On-site"?"On-site":w==="Remote"?"Remote":"Not checked yet"};
