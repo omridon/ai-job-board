@@ -785,7 +785,7 @@ let viewR=LS.get("jb2_view_ready")||"cards",viewO=LS.get("jb3_view")||"cards",gr
 let RECS=[],SAVED=[],recF="",recQ="";let jobs=[],snap=[],dbDocs=[],meta={},db=null,readOnly=true,loaded=false,pick=null,rpick=null,scrF={k:"",v:""};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const days=d=>{const m=String(d||"").match(/^\d{4}-\d{2}-\d{2}/);if(!m)return null;const t=Date.parse(m[0]+"T12:00:00");return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)};
+const days=d=>{const m=String(d||"").match(/^\d{4}-\d{2}-\d{2}/);return m?coDays(m[0],ilD(Date.now())):null};
 const score=j=>{const m=String(j.fit||"").match(/\d+/);return m?+m[0]:null};
 /* I WORKED THERE (webinar tip, 24 Dec 2026). The list is meta.past_employers. It wins over every other background tag. */
 function renderWF(W){const el=$("wfbox");if(!el)return;const K=Object.entries(W).filter(([k])=>k[0]!=="_");
@@ -868,8 +868,8 @@ function renderChips(){const grp=(name,g,defs,fn)=>{const rows=inTab(base(g),tab
   const cvm=new Map(),sm=new Map();inTab(base("cv"),tab).forEach(j=>{const k=String(j.cv||"not verified");cvm.set(k,(cvm.get(k)||0)+1)});inTab(base("src"),tab).forEach(j=>{const k=srcKey(j);sm.set(k,(sm.get(k)||0)+1)});
   opt($("cvf"),cvm,F.cv,"CV: all");opt($("srcf"),sm,F.src,"Source: all");$("clr").hidden=!filtersOn()}
 /* ---------- COMING UP ---------- */
-const evT=s=>Date.parse(s+":00+02:00");
-function evWhen(j){const e=j.event;if(!e||!e.start)return null;const s=evT(e.start),n=Date.now(),z=evT(e.end||e.start),D=t=>new Date(t+72e5).toISOString().slice(0,10),
+const evT=s=>{const u=Date.parse(s+":00Z");return isNaN(u)?NaN:u-(Date.parse(ilT(u).replace(" ","T")+":00Z")-u)};
+function evWhen(j){const e=j.event;if(!e||!e.start)return null;const s=evT(e.start),n=Date.now(),z=evT(e.end||e.start),D=t=>ilD(t),
   dd=Math.round((Date.parse(D(s))-Date.parse(D(n)))/864e5),lab=new Date(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Jerusalem"})+", "+e.start.slice(11,16);
   const multi=s<=n&&z>=n&&D(z)!==D(s),labx=multi?"due "+new Date(z).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Jerusalem"})+", "+e.end.slice(11,16):lab;
   return {s,past:z<n,on:s<=n&&z>=n,lab:labx,rel:z<n?"Passed":s<=n?"Now":dd===0?"Today":dd===1?"Tomorrow":"In "+dd+" days"}}
@@ -896,7 +896,7 @@ const dirPill=j=>{if(j.status!=="ready"&&j.status!=="applied")return "";const d=
   return o.join("")};
 const dirKv=j=>{const d=j.dir,c=dirCo(j);return (d&&d.id?`<span>Company page: <b>${d.gone?"not there on "+esc(d.gone):"open "+esc(d.open)+" days, seen "+esc(d.seen)}</b></span>`:"")+(c.fd?`<span>Last funding: <b>${esc(c.fund)}, ${esc(String(c.fd).slice(0,7))}</b></span>`:"")+(c.lay?`<span>Layoffs: <b><a href="${esc(c.lay.u)}" target="_blank" rel="noopener">${esc(c.lay.d)}</a></b></span>`:"")+((d&&d.id)||c.fd||c.lay?`<span>Data: <b><a href="https://thedirectoryil.dev" target="_blank" rel="noopener">The Directory</a></b></span>`:"")};
 const mustPill=j=>j.align&&j.align.musts_total?`<span class="pill ${j.align.musts_proven/j.align.musts_total>=.8?"ok":"warn"} flat" title="Must-have requirements the CV proves. Half points = partly proven.">Must-haves: ${j.align.musts_proven} of ${j.align.musts_total}</span>`:"";
-function newRoles(){const y=new Date(Date.now()+72e5-864e5).toISOString().slice(0,10),L=jobs.filter(j=>j.status==="ready"&&firstSeen(j)>=y).sort((a,b)=>fitN(b)-fitN(a)),X=L.slice(0,5);
+function newRoles(){const y=coAdd(ilD(Date.now()),-1),L=jobs.filter(j=>j.status==="ready"&&firstSeen(j)>=y).sort((a,b)=>fitN(b)-fitN(a)),X=L.slice(0,5);
   const miss=j=>{const r=((j.align||{}).top5||[]).find(t=>!t.exact&&!t.top);return r?`Weak spot: ${r.req}.`:""};
   return `<div class="nw"><h3>New Since Yesterday (${L.length})</h3>${L.length?`<ul>${X.map(j=>`<li><span class="nm"><b>${esc(j.company)}</b> - ${esc(String(j.title).split(" (")[0])}</span><small>Fit ${esc(j.fit||"not scored")}${j.align&&j.align.musts_total?`, must-haves ${j.align.musts_proven} of ${j.align.musts_total}`:""}. ${esc(miss(j))}</small> <button class="lk" data-al="find" data-v="${esc(j.id)}">Open card</button></li>`).join("")}</ul>${L.length>5?`<p class="note">${L.length-5} more in Not Sent Yet.</p>`:""}`:`<p class="note" style="margin:0">No new role to send since yesterday.</p>`}</div>`}
 /* ---------- PRACTICE THIS INTERVIEW: 5 questions built from the job's own top needs ---------- */
@@ -997,7 +997,7 @@ function card(j){const n=days(j.applied),L=link(j),ft=ftag(j),ht=htag(j),g=gtag(
     ${j.hist&&j.hist.note?`<p class="note"><b>Background:</b> ${esc(j.hist.note)}</p>`:""}
     ${j.note?`<p class="note"><b>Notes:</b> ${esc(j.note)}</p>`:""}
     ${lgOf(j).length?`<p class="note"><b>History:</b> ${lgOf(j).slice(0,8).map(x=>esc(x.at+" "+x.a)).join(" &middot; ")}</p>`:""}
-    <div class="kv"><span>Status: <b>${esc(STL[j.status]||j.status)}</b></span><span>CV: <b>${esc(j.cv||"not verified")}</b></span><span>Applied: <b>${esc(j.applied||"not applied")}${n!==null?` (${n} days ago)`:""}</b></span>${j.route?`<span>Route: <b>${esc(j.route)}</b></span>`:""}<span>Updated: <b>${esc(j.updated||"not recorded")}</b></span><span>Source: <b>${esc(j.source||"not recorded")}</b></span>${j.live_checked?`<span>Live check: <b>${esc(j.live_checked)}</b></span>`:""}${factKv(j)}${dirKv(j)}${j.posted_src?`<span>Age source: <b>${esc(j.posted_src)}</b></span>`:""}${rc?`<span>Close reason: <b>${esc(RSN[rc])}</b></span>`:""}${j.user_action?`<span>Your last click: <b>${esc(j.user_action.action)} ${esc(String(j.user_action.at||"").slice(0,10))}</b></span>`:""}</div>
+    <div class="kv"><span>Status: <b>${esc(STL[j.status]||j.status)}</b></span><span>CV: <b>${esc(j.cv||"not verified")}</b></span><span>Applied: <b>${esc(j.applied||"not applied")}${n!==null?` (${n} days ago)`:""}</b></span>${j.route?`<span>Route: <b>${esc(j.route)}</b></span>`:""}<span>Updated: <b>${esc(j.updated||"not recorded")}</b></span><span>Source: <b>${esc(j.source||"not recorded")}</b></span>${j.live_checked?`<span>Live check: <b>${esc(j.live_checked)}</b></span>`:""}${factKv(j)}${dirKv(j)}${j.posted_src?`<span>Age source: <b>${esc(j.posted_src)}</b></span>`:""}${rc?`<span>Close reason: <b>${esc(RSN[rc])}</b></span>`:""}${j.user_action?`<span>Your last click: <b>${esc(j.user_action.action)} ${esc((j.user_action.at?ilD(j.user_action.at):""))}</b></span>`:""}</div>
   </details></article>`}
 function renderList(){setTimeout(enhance,0);renderTabs();renderChips();{const fo=filtersOn(),fd=$("filt");if(fd){if(fo)fd.open=true;$("filtn").textContent=fo?"(on)":""}}const b=base();let rows=inTab(b,tab);
   const dt=j=>String(j.updated||j.applied||""),byNew=(a,b)=>dt(b).localeCompare(dt(a)),HO={green:0,yellow:1,amber:1,red:2,none:1,worked:3},GO={send:0,tailor95:1,tailor:2,unscored:3,gap:4},AS=j=>j.align?j.align.score:null;
@@ -1148,7 +1148,7 @@ const RANK={ready:0,parked:0,applied:1,interviewing:2,closed:3};
 function merge(){const m=new Map(snap.map(j=>[j.id,Object.assign({},j)]));
   dbDocs.forEach(d=>{const s0=m.get(d.id);if(s0)for(const k of ["followed_up","log","wrote"])if(d[k]!==undefined)s0[k]=d[k];if(!d.user_action){if(!m.has(d.id))m.set(d.id,d);return}
     const s=m.get(d.id);if(!s){m.set(d.id,d);return}
-    const at=String(d.user_action.at||"").slice(0,10);
+    const at=(d.user_action.at?ilD(d.user_action.at):"");
     for(const k of ["followed_up","log"])if(d[k]!==undefined)s[k]=d[k];
     const snapWins=(RANK[s.status]??0)>(RANK[d.status]??0)&&(s.status!=="applied"||String(s.applied||"")>=at)||(String(s.updated||"")>at&&s.status===d.status);
     if(snapWins)return;
@@ -1190,7 +1190,7 @@ const CHN=[
  {k:"jback",n:"JustBacked (Tel Aviv startups)",plan:1,kind:"Website - justbacked.com/startup-jobs/in/tel-aviv",feed:"startups that just raised money and are hiring; look there now and then",when:"never scanned, a reference only",re:/justbacked/i},
  {k:"leads",n:"Notion Job Leads (hub, origin not named)",kind:"Hub",feed:"rows filed by agents and the curator",when:"12 rows per browser run",re:/job leads/i}];
 const chOf=j=>{const s=String(j.source||"");if(/who.?is.?hiring/i.test(s+" "+String(j.note||"")))return "hlist";for(const c of CHN)if(c.re.test(s))return c.k;return "other"};
-const dAgo=s=>{if(!s)return 1e9;const t=Date.parse(String(s).slice(0,10));return isNaN(t)?1e9:Math.floor((Date.now()-t)/864e5)};
+const dAgo=s=>{if(!s)return 1e9;const n=coDays(String(s).slice(0,10),ilD(Date.now()));return n===null||isNaN(n)?1e9:n};
 
 function renderProspects(){const el=$("pros");if(!el||!loaded)return;
   const all=jobs.filter(j=>j.status==="ready"),rows=all.filter(j=>!pfam.length||pfam.includes(rtag(j)));
@@ -1277,7 +1277,7 @@ function coInsight(rows,sent){const out=[];const lv=Math.max(0,...sent.map(coLev
   if(fast.length)out.push(["warn",`${fast.length} answer(s) came in 1 day or less. That is likely an automatic filter (form questions or missing must words), not a person reading. Check the knock-out questions and put the ad's exact must words in your top 3 lines.`]);
   if(lv===3)out.push(["warn","Your CV passed here before. The drop came at the HR call. Prepare the 60-second pitch, salary range and why this company before the next try."]);
   if(lv>=4)out.push(["ok","You reached interviews here, so they know you. Write to the person you met before you apply again."]);
-  const last=sent.map(coApplied).filter(Boolean).sort().pop();const ago=last?coDays(last,new Date().toISOString().slice(0,10)):null;
+  const last=sent.map(coApplied).filter(Boolean).sort().pop();const ago=last?coDays(last,ilD(Date.now())):null;
   if(open.length&&ago!=null&&ago<45)out.push(["warn",`Last sent ${ago} days ago. Their system shows your earlier tries. Send to one open role only, through a person if you can.`]);
   if(open.length>1)out.push(["warn",`${open.length} open roles here on the board. Pick the one that fits best and send once. Several at the same time reads as spray.`]);
   return out}
@@ -1294,7 +1294,7 @@ function renderCo(){const el=$("cobox");if(!el||!loaded)return;
   const lv=Math.max(0,...sent.map(coLevel));const st=CO_ST.find(x=>x[0]===lv);
   const rej=sent.filter(j=>coAnswer(j)&&/reject|cv/.test(coTxt(j))).length;
   const tile=(n,l,s)=>`<div class="cot"><b>${n}</b><span>${l}</span>${s?`<i>${s}</i>`:""}</div>`;
-  h+=`<div class="cotiles">${tile(sent.length,"Times sent",`${rows.length} rows in all`)}${tile(dts[0]||"-","First sent","")}${tile(dts[dts.length-1]||"-","Last sent",dts.length?coDays(dts[dts.length-1],new Date().toISOString().slice(0,10))+" days ago":"")}${tile(gaps.length?gaps.join(", "):"-","Days between sends",gaps.length?"cadence":"one send only")}${tile(ans.length?ans.join(", "):"-","Days to their answer",ans.some(d=>d<=1)?"1 day or less = likely automatic":"")}${tile(rej,"Rejections",`of ${sent.length} sent`)}<div class="cot ${st[2]}"><b>${esc(st[1])}</b><span>Furthest stage reached</span></div></div>`;
+  h+=`<div class="cotiles">${tile(sent.length,"Times sent",`${rows.length} rows in all`)}${tile(dts[0]||"-","First sent","")}${tile(dts[dts.length-1]||"-","Last sent",dts.length?coDays(dts[dts.length-1],ilD(Date.now()))+" days ago":"")}${tile(gaps.length?gaps.join(", "):"-","Days between sends",gaps.length?"cadence":"one send only")}${tile(ans.length?ans.join(", "):"-","Days to their answer",ans.some(d=>d<=1)?"1 day or less = likely automatic":"")}${tile(rej,"Rejections",`of ${sent.length} sent`)}<div class="cot ${st[2]}"><b>${esc(st[1])}</b><span>Furthest stage reached</span></div></div>`;
   {const pe=rows.map(pastEmp).find(Boolean);if(pe)h+=`<div class="coins"><p class="warn"><b>I worked there:</b> ${esc([pe.role,pe.years].filter(Boolean).join(", "))}. Jobs here stay parked unless you bring them back.</p></div>`}
   h+=`<div class="coins">${coInsight(rows,sent).map(([c,t])=>`<p class="${c}"><b>${c==="bad"?"Action":c==="warn"?"Watch":"Good"}:</b> ${esc(t)}</p>`).join("")}</div>`;
   const ord=j=>coSent(j)?0:j.status==="ready"?1:2;
@@ -1330,7 +1330,7 @@ function navCounts(){if(!loaded)return;const n={dash:jobs.filter(coSent).length,
   document.querySelectorAll("#map .mpt[data-page]").forEach(b=>{let e=b.querySelector("em");if(!e){e=document.createElement("em");b.append(e)}e.textContent=MU[b.dataset.page]||""})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){showPage(b.dataset.page);return}const gc=e.target.closest("[data-gclose]");if(gc){const id=gc.dataset.gclose,r=document.getElementById("gr-"+id),n=document.getElementById("gn-"+id);gc.disabled=true;act(id,"closed",r?r.value:"no_answer",n?n.value.trim():"");return}const ds=e.target.closest("[data-dsort]");if(ds){e.stopPropagation();const i=+ds.dataset.dsort,c=dSort[dGrp]||(dGrp==="month"?{i:0,d:-1}:{i:1,d:-1});dSort[dGrp]=c.i===i?{i,d:-c.d}:{i,d:i===0&&dGrp!=="month"?1:-1};renderDash();return}const g=e.target.closest("[data-dg]");if(g){dGrp=g.dataset.dg;LS.set("jb2_dgrp",dGrp);renderDash()}},true);
 let dGrp=LS.get("jb2_dgrp")||"month",dSort={};
-function dOut(j){if(j.status==="closed"&&(j.closed_reason==="no_answer"||j.closed_reason==="company_closed"))return "ghost";const r=dOut0(j);if(r==="wait"){const a=coApplied(j);if(a&&coDays(a,new Date().toISOString().slice(0,10))>14)return "ghost"}return r}
+function dOut(j){if(j.status==="closed"&&(j.closed_reason==="no_answer"||j.closed_reason==="company_closed"))return "ghost";const r=dOut0(j);if(r==="wait"){const a=coApplied(j);if(a&&coDays(a,ilD(Date.now()))>14)return "ghost"}return r}
 function gScore(j){const g=j.ghost_check;return g&&typeof g.score==="number"?{s:g.score,w:g.why||"",c:g.checked||""}:null}
 function gReason(j){const g=j.ghost_check;return g&&g.reason?g.reason:"no_answer"}
 function gCell(j){const g=gScore(j);if(!g)return `<small>Not checked yet</small>`;const cl=g.s>=80?"gs-hi":g.s>=50?"gs-mid":"gs-lo",lab=g.s>=80?"Safe to close":g.s>=50?"Probably dead":"Still alive";return `<span class="gscore ${cl}" title="${esc(g.w)}">${g.s}</span><br><small>${lab}</small><br><small class="gwhy">${esc(g.w)}</small>`}
@@ -1369,7 +1369,7 @@ const MC={"dash": "D", "map": "M", "browse": "1A", "office": "1B", "know": "1C",
 $("mapcp").onclick=async e=>{const b=e.currentTarget,x=$("maptx");try{await navigator.clipboard.writeText(x.value);b.textContent="Copied. Paste it in your AI chat"}catch(_){x.hidden=false;x.focus();x.select();b.textContent="Selected. Press Ctrl+C"}};
 const GRS=["no_answer","company_closed","role_filled","rejected_cv","withdrew","not_for_me","other"];
 function renderGhosts(){const el=$("ghostbox");if(!el||!loaded)return;setTimeout(enhance,0);
-  const today=new Date().toISOString().slice(0,10),G=jobs.filter(j=>isGhost(j)&&j.status!=="closed"),done=jobs.filter(j=>isGhost(j)&&j.status==="closed");
+  const today=ilD(Date.now()),G=jobs.filter(j=>isGhost(j)&&j.status!=="closed"),done=jobs.filter(j=>isGhost(j)&&j.status==="closed");
   const nodate=jobs.filter(j=>coSent(j)&&dOut(j)==="wait"&&!coApplied(j));
   const d=j=>coDays(coApplied(j),today);G.sort((a,b)=>(gScore(b)?gScore(b).s:-1)-(gScore(a)?gScore(a).s:-1)||d(b)-d(a));
   const ds=G.map(d),med=dMed(ds),o30=ds.filter(x=>x>30).length;
@@ -1385,7 +1385,7 @@ function renderDash(){const el=$("dashbox");if(!el||!loaded)return;setTimeout(en
   const S=jobs.filter(coSent),N=S.length;if(!N){el.innerHTML=`<div class="empty">No sent applications on the board yet.</div>`;return}
   const by=k=>S.filter(j=>dOut(j)===k),H=by("human"),CV=by("cv"),RC=by("closed"),W=by("wait"),G=by("ghost"),U=by("unk"),ans=H.length+CV.length+RC.length;
   const I4=H.filter(j=>got(j).has(4)),I5=H.filter(j=>got(j).has(5)),HR=H.filter(j=>/reject|declin/i.test(coTxt(j))),rejAll=CV.length+HR.length;
-  const dts=S.map(coApplied).filter(Boolean).sort(),today=new Date().toISOString().slice(0,10),ago=d=>coDays(d,today);
+  const dts=S.map(coApplied).filter(Boolean).sort(),today=ilD(Date.now()),ago=d=>coDays(d,today);
   const d7=dts.filter(d=>ago(d)<=7).length,d30=dts.filter(d=>ago(d)<=30).length;
   const spd=CV.map(coAns).filter(d=>d!=null),fast=spd.filter(d=>d<=1).length,medS=dMed(spd);
   const oldW=G;
@@ -1436,11 +1436,11 @@ function renderDash(){const el=$("dashbox");if(!el||!loaded)return;setTimeout(en
   h+=`<div class="box" style="margin-top:14px"><h3>Does the Score Work? Reply Rate by Score Band</h3><p class="lede"><b>Bottom line:</b> ${(()=>{const u=rows[0][1]+rows[1][1],v=rows[0][2]+rows[1][2];return `Fit 80+: ${v} of ${u} sent reached a human. Fit under 80: ${rows[2][2]} of ${rows[2][1]}.`})()} The data is made up, so this shows the check, not a result.</p><div class="tw"><table class="gen"><thead><tr><th>Score band</th><th>Sent</th><th>Reached a human</th><th>Rate</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${pc(r[2],r[1])}</td></tr>`).join("")}<tr><td><b>All sent</b></td><td><b>${N}</b></td><td><b>${S.filter(hum).length}</b></td><td><b>${pc(S.filter(hum).length,N)}</b></td></tr></tbody></table></div>
   <p class="note"><b>Reached a human</b> = a recruiter call, an interview or a rejection after a call. Rate = reached a human / sent, inside each band. Base = applications on this board with a send. On a real board, test the difference before you trust it.</p>
   <p class="note"><b>CV match:</b> ${cvS.length} sent roles have a CV match score, and ${cv90.length} of them scored 90+. So CV match cannot be tested yet. Re-check when 20+ sends score 90+.</p></div>`}
-  {const wk=d=>{const t=new Date(d+"T00:00:00Z"),day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day);return t.toISOString().slice(0,10)};
+  {const wk=d=>{const t=new Date(d+"T00:00:00Z"),day=t.getUTCDay();t.setUTCDate(t.getUTCDate()-day);return t.toISOString().slice(0,10)};
   const sd=S.map(coApplied).filter(Boolean),now=new Date(meta.updated.slice(0,10)+"T00:00:00Z"),W=[];for(let k=11;k>=0;k--){const t=new Date(now);t.setUTCDate(t.getUTCDate()-7*k);W.push(wk(t.toISOString().slice(0,10)))}
   const cnt=W.map(w=>sd.filter(d=>wk(d)===w).length),mx=Math.max(1,...cnt),avg=cnt.reduce((a,b)=>a+b,0)/cnt.length,srt=[...cnt].sort((a,b)=>a-b),med=(srt[5]+srt[6])/2;
   const lastW=cnt[cnt.length-1],prevW=cnt[cnt.length-2],dir=lastW>prevW?"up":lastW<prevW?"down":"flat";
-  h+=`<div class="box" style="margin-top:14px"><h3>Weekly Cadence: Sends per Week</h3><p class="lede"><b>Bottom line:</b> the last week shown has ${lastW} sends, the week before ${prevW} (${dir}). Average ${avg.toFixed(1)} and median ${med} sends a week over the last 12 weeks.</p><div class="cad">${W.map((w,n)=>`<div class="cadr"><span class="cadl">${w.slice(5)}</span><span class="cadb"><i style="width:${Math.round(100*cnt[n]/mx)}%"></i></span><span class="cadn">${cnt[n]}</span></div>`).join("")}</div><p class="note">Weeks start Monday (label = the Monday). Base: ${sd.length} sent applications with a send date; ${cnt.reduce((a,b)=>a+b,0)} of them fall in these 12 weeks (${N-sd.length} sent rows have no date and are left out). Sample dates move with today.</p></div>`;
+  h+=`<div class="box" style="margin-top:14px"><h3>Weekly Cadence: Sends per Week</h3><p class="lede"><b>Bottom line:</b> the last week shown has ${lastW} sends, the week before ${prevW} (${dir}). Average ${avg.toFixed(1)} and median ${med} sends a week over the last 12 weeks.</p><div class="cad">${W.map((w,n)=>`<div class="cadr"><span class="cadl">${w.slice(5)}</span><span class="cadb"><i style="width:${Math.round(100*cnt[n]/mx)}%"></i></span><span class="cadn">${cnt[n]}</span></div>`).join("")}</div><p class="note">Weeks run Sunday to Saturday, Israel time (label = the Sunday). Base: ${sd.length} sent applications with a send date; ${cnt.reduce((a,b)=>a+b,0)} of them fall in these 12 weeks (${N-sd.length} sent rows have no date and are left out). Sample dates move with today.</p></div>`;
   const A=S.map(coAns).filter(v=>v!=null&&v>=0),as=[...A].sort((a,b)=>a-b),q=f=>as.length?as[Math.min(as.length-1,Math.floor(f*(as.length-1)))]:null,am=as.length?(as.length%2?as[(as.length-1)/2]:(as[as.length/2-1]+as[as.length/2])/2):null;
   const BK=[["0-1 days (likely automatic)",v=>v<=1],["2-7 days",v=>v>1&&v<=7],["8-14 days",v=>v>7&&v<=14],["15-30 days",v=>v>14&&v<=30],["Over 30 days",v=>v>30]],bc=BK.map(([n,t])=>[n,A.filter(t).length]),bm=Math.max(1,...bc.map(x=>x[1]));
   h+=`<div class="box" style="margin-top:14px"><h3>Time to Answer: How Long Until They Reply</h3><p class="lede"><b>Bottom line:</b> ${A.length?`median ${Math.round(am*10)/10} days from send to first answer; ${Math.round(100*A.filter(v=>v<=1).length/A.length)}% came in 1 day or less, which usually means an automatic screen.`:"no answer dates yet."}</p><div class="cad">${bc.map(([n,c])=>`<div class="cadr"><span class="cadl cadw">${n}</span><span class="cadb"><i style="width:${Math.round(100*c/bm)}%"></i></span><span class="cadn">${c}</span></div>`).join("")}</div><p class="note">Base: ${A.length} sent applications with both a send date and an answer date (${N-A.length} of ${N} sent have no answer date yet, so they are not in this chart). Answer = the first reply of any kind (rejection, call, interview). 75% of answers came within ${q(0.75)??"-"} days.</p></div>`}
@@ -1507,11 +1507,11 @@ function renderGap(){const el=$("gapbox");if(!el)return;const m=GAP.meta,g=m.gro
 /* ---------- CONVEYOR BELT + CALENDAR. Reads j.steps and j.event. ---------- */
 const SLV={sent:1,call:3,meet:4,task:5,hr:6,offer:7},SKX=[["Sent",1],["First Call",3],["Interview",4],["Home Task or Test",5],["Final HR",6],["Offer",7]];
 const bN=j=>(j.event&&j.event.name)||String(j.company||"").replace(/\s*\(.*?\)\s*/g," ").trim();
-const ilD=t=>new Date(t+72e5).toISOString().slice(0,10),bD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):"";
+const ilP=o=>{const f=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Jerusalem",...o});return t=>f.format(new Date(t))},ilD=ilP({year:"numeric",month:"2-digit",day:"2-digit"}),bD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):"";
 const bLv=j=>{const n=(j.steps||[]).find(s=>s.r==="now")||(j.steps||[]).filter(s=>s.r==="stop"&&s.k!=="sent").pop();return n?SLV[n.k]:dLvl(j)};
 $("kitb").onclick=()=>$("kit").showModal();$("kitx").onclick=()=>$("kit").close();$("kitc").onclick=async e=>{const b=e.currentTarget,x=$("kitt");try{await navigator.clipboard.writeText(x.value);b.textContent="Copied. Now paste it in a new chat"}catch(_){x.focus();x.select();b.textContent="Selected. Press Ctrl+C"}};
 /* DAILY LOG and FOLLOW-UP (Sivan 23 Dec) */
-const ilT=t=>new Date(t+72e5).toISOString().slice(0,16).replace("T"," ");
+const ilT=ilP({year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
 const lgA=(st,r)=>st==="applied"?"Sent":st==="interviewing"?"Got a call":st==="closed"?"Closed"+(RSN[r]?": "+RSN[r].toLowerCase():""):st==="parked"?"Parked"+(RSN[r]?": "+RSN[r].toLowerCase():""):st==="ready"?"Back to the list":String(st||"");
 const lgAdd=(j,a)=>(j.log||[]).concat({at:ilT(Date.now()),a}).slice(-40);
 function lgOf(j){const L=(j.log||[]).map(x=>Object.assign({},x));L.forEach((x,i)=>{if(x.a.startsWith("Undone")){x.u=1;for(let k=i-1;k>=0;k--)if(!L[k].u){L[k].u=1;break}}});L.reverse();const o=j.user_action,has=(d,p)=>L.some(x=>!x.u&&String(x.at).slice(0,10)===d&&x.a.startsWith(p));
@@ -1923,7 +1923,7 @@ function renderSites(){const el=$("sitebox");if(!el||!loaded)return;const cl=(((
   <div class="st2"><div><h3>To do, in this order</h3><ol class="std">${SITES.todo.map(x=>`<li><span>${esc(x[0])}</span><small>${esc(x[1])}</small></li>`).join("")}</ol></div><div><h3>Does everything say the same?</h3><p class="note">${same.length-bad} of ${same.length} are aligned.</p>${same.map(x=>`<div class="smr"><b>${/^https:/.test(x[1]||"")?`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])}</b><span class="pill flat ${x[3]?"ok":"warn"}">${x[3]?"Aligned":"To fix"}</span><p>${esc(x[2])}${x[4]?` <b>${esc(x[4])}</b>`:""}</p></div>`).join("")}</div></div>`}
 /* ---- sent per day, week or month: one line, one average ---- */
 let WKS=[],dG="w";const WG={d:["Day","Days",7],w:["Week","Weeks",4],m:["Month","Months",3]},
- gS=d=>{const t=new Date(d+"T00:00:00Z");if(dG==="w")t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);if(dG==="m")t.setUTCDate(1);return t.toISOString().slice(0,10)},
+ gS=d=>{const t=new Date(d+"T00:00:00Z");if(dG==="w")t.setUTCDate(t.getUTCDate()-t.getUTCDay());if(dG==="m")t.setUTCDate(1);return t.toISOString().slice(0,10)},
  gN=d=>{if(dG!=="m")return coAdd(d,dG==="w"?7:1);const t=new Date(d+"T00:00:00Z");t.setUTCMonth(t.getUTCMonth()+1);return t.toISOString().slice(0,10)},
  gL=d=>dG==="m"?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"}):bD(d);
 let wkP=0;/* 1 = the first point is cut by the period filter */
@@ -1937,7 +1937,7 @@ function wkBox(S,from){const A=S.map(coApplied).filter(Boolean).sort(),b=documen
   const s0=from||A[0],now=gS(ilD(Date.now())),cnt={};A.forEach(d=>{const w=gS(d);cnt[w]=(cnt[w]||0)+1});for(let w=gS(s0);w<=now;w=gN(w))WKS.push([w,cnt[w]||0]);wkP=from&&gS(s0)<s0?1:0;
   const [one,many,rn]=WG[dG],lo=one.toLowerCase(),f=wkF(),nd=S.length-A.length,ok=WKS.length>2&&f.length;let h=`Sent per ${one}`,nt=`Not enough ${many.toLowerCase()} for this choice. Pick a shorter step or a longer period.`;b.className="box wkb";
   if(ok){const av=f.reduce((a,x)=>a+x[1],0)/f.length,l=f.slice(-rn),al=l.reduce((a,x)=>a+x[1],0)/l.length;h+=`: ${al.toFixed(1)} a ${one} in the Last ${l.length===1?"Full "+one:l.length+" "+(dG==="d"?"":"Full ")+many}, ${al>av*1.05?"Above":al<av*.95?"Below":"Same as"} the Average`;
-    nt=`One dot is one ${lo}${dG==="w"?". The date is its Monday":""}. ${dG==="d"?"Today":"This "+lo} is not finished (${WKS[WKS.length-1][1]} so far)${wkP?`, and the first ${lo} is cut by the period`:""}, so ${wkP?"they are":"it is"} not in the average.${nd?` ${nd} sent jobs have no date.`:""}`}
+    nt=`One dot is one ${lo}${dG==="w"?". A week runs Sunday to Saturday. The date is its Sunday":""}. ${dG==="d"?"Today":"This "+lo} is not finished (${WKS[WKS.length-1][1]} so far)${wkP?`, and the first ${lo} is cut by the period`:""}, so ${wkP?"they are":"it is"} not in the average.${nd?` ${nd} sent jobs have no date.`:""}`}
   b.innerHTML=`<div class="wkh"><h3>${h}</h3><select data-wg aria-label="Show by day, week or month">${Object.keys(WG).map(k=>`<option value="${k}"${k===dG?" selected":""}>By ${WG[k][0].toLowerCase()}</option>`).join("")}</select></div>${ok?'<div id="wkc"></div>':""}<p class="note">${nt}</p>`;return b}
 document.addEventListener("change",e=>{if(e.target.dataset&&"wg" in e.target.dataset){dG=e.target.value;renderDash();const s=document.querySelector("[data-wg]");s&&s.focus({preventScroll:true})}});
 let wkW=0;addEventListener("resize",()=>{const e=$("wkc");if(e&&e.clientWidth!==wkW){wkW=e.clientWidth;drawWk()}});
@@ -2089,7 +2089,7 @@ document.addEventListener("keydown",e=>{if((e.key==="/"&&!/INPUT|SELECT|TEXTAREA
 showPage(page,true);
 window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);if(/^find=/.test(h)){try{q=decodeURIComponent(h.slice(5))}catch(e){}tab="all";$("q").value=q;showPage("jobs");renderList()}});
 (async()=>{
-  try{const r=await fetch("data/snapshot.json",{cache:"no-store"});const raw=await r.text(),off=Math.floor((Date.now()+72e5)/864e5)-Date.parse("2026-12-22")/864e5,js=JSON.parse(raw.replace(/\b20\d\d-\d\d-\d\d\b/g,x=>new Date(Date.parse(x)+off*864e5).toISOString().slice(0,10)));/* DEMO: sample dates move with today */snap=js.jobs||[];snap.forEach(j=>{const e=j.event;if(e&&e.in_days!=null){let y=new Date(Date.now()+72e5+e.in_days*864e5);while(y.getUTCDay()>4)y=new Date(+y+864e5);const x=y.toISOString().slice(0,10);e.start=x+"T"+e.at;e.end=x+"T"+e.to;const ns=(j.steps||[]).find(s=>s.r==="now");if(ns)ns.d=x}});meta=js.meta||{};SAVED=Array.isArray(js.saved)?js.saved:[];RECS=Array.isArray(js.recruiters)?js.recruiters:[];loaded=true;fetch("data/word_families.json",{cache:"no-store"}).then(x=>x.json()).then(renderWF).catch(()=>{});try{renderCanon()}catch(e){console.error(e)}renderRes(js.resources);try{renderRemote(js.remote)}catch(e){};merge()}
+  try{const r=await fetch("data/snapshot.json",{cache:"no-store"});const raw=await r.text(),off=Date.parse(ilD(Date.now()))/864e5-Date.parse("2026-12-22")/864e5,js=JSON.parse(raw.replace(/\b20\d\d-\d\d-\d\d\b/g,x=>new Date(Date.parse(x)+off*864e5).toISOString().slice(0,10)));/* DEMO: sample dates move with today */snap=js.jobs||[];snap.forEach(j=>{const e=j.event;if(e&&e.in_days!=null){let y=new Date(Date.now()+72e5+e.in_days*864e5);while(y.getUTCDay()>4)y=new Date(+y+864e5);const x=y.toISOString().slice(0,10);e.start=x+"T"+e.at;e.end=x+"T"+e.to;const ns=(j.steps||[]).find(s=>s.r==="now");if(ns)ns.d=x}});meta=js.meta||{};SAVED=Array.isArray(js.saved)?js.saved:[];RECS=Array.isArray(js.recruiters)?js.recruiters:[];loaded=true;fetch("data/word_families.json",{cache:"no-store"}).then(x=>x.json()).then(renderWF).catch(()=>{});try{renderCanon()}catch(e){console.error(e)}renderRes(js.resources);try{renderRemote(js.remote)}catch(e){};merge()}
   catch(e){$("stamp").textContent="The board data did not load. Reload the page."}
   db=null; /* DEMO: no database, buttons are read-only */
   WP.load(db);
