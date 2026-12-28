@@ -96,6 +96,7 @@ Then swap the demo files for yours. Only `board_snapshot.json` is required. Link
 | `jobs`, `companies`, `people` | One row per job ad, per company, per person. `companies` also counts the jobs and the people. |
 | `job_steps`, `job_requirements`, `job_status_history` | Interview steps, top needs of each ad, status by load. |
 | `companies_to_discover` | Companies from a directory file that you do not have yet. |
+| `recruiters`, `people_i_know` | The same people, already filtered: recruiters only, and friends, past colleagues, mentors and connections. |
 | `edits.companies`, `edits.people` | Type your notes here. A refresh never overwrites them. |
 | `ops.checks`, `ops.load_log` | What needs your eye, and what was loaded. |
 

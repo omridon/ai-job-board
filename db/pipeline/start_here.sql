@@ -1,7 +1,8 @@
 /* ============================================================
-   START HERE. Six queries for the job search database
+   START HERE. Eight queries for the job search database
    Dialect: DuckDB. Run one at a time.
    jobs = one row per job ad, companies = one row per company, people = one row per person
+   recruiters and people_i_know = the same people, filtered
    ============================================================ */
 
 -- 1. Companies where I have a job to send and I know someone. Grain: one row per company
@@ -70,3 +71,25 @@ SELECT k.check_name,
 FROM ops.checks k
 WHERE 1=1
 AND k.bad_rows > 0;
+
+-- 7. Recruiters with a job I can send at their company. Grain: one row per recruiter
+SELECT r.person,
+                r.company,
+                r.last_talk,
+                r.next_step,
+                c.jobs_to_send
+FROM recruiters r
+LEFT JOIN companies c ON c.company_id = r.company_id
+WHERE 1=1
+AND c.jobs_to_send > 0
+ORDER BY 5 DESC, 2;
+
+-- 8. People I know, by company. Grain: one row per person
+SELECT k.person,
+                k.company,
+                k.person_type,
+                k.role,
+                k.how_i_know_them
+FROM people_i_know k
+WHERE 1=1
+ORDER BY 2 NULLS LAST, 1;

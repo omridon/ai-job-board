@@ -159,6 +159,20 @@ LEFT JOIN edits.people e ON e.person_id = p.person_id
 WHERE 1=1
 AND NOT coalesce(e.hide, false);
 
+-- CURATED: recruiters only. The same people, one filter
+CREATE OR REPLACE VIEW recruiters AS
+SELECT p.*
+FROM people p
+WHERE 1=1
+AND p.person_type = 'recruiter';
+
+-- CURATED: people I know. Friends in companies, past colleagues, mentors, community and LinkedIn connections
+CREATE OR REPLACE VIEW people_i_know AS
+SELECT p.*
+FROM people p
+WHERE 1=1
+AND (p.person_type IN ('past colleague', 'works there', 'mentor', 'community') OR p.connected_on IS NOT NULL);
+
 -- Startups from the directory that are not in your companies yet
 CREATE OR REPLACE VIEW companies_to_discover AS
 SELECT d.name AS company, d.sector, d.city, d.stage, d.employees_min, d.employees_max, d.last_round_date, d.one_liner, d.website, d.profile_url
