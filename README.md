@@ -55,7 +55,7 @@ Home, Dashboard, 4 daily pages, More, and the Map on the far right. Everything e
 
 - **Daily log** (Behind the Scenes) stamps every click with date and time, day by day. "I followed up" moves the next check 7 days.
 - **Conveyor Belt** shows every running process as a box: which step it is at, what comes next, and where the others stopped. Every sent CV is a small colored box in the pile. A small calendar holds job events only.
-- **I worked there** is a gold label for jobs at an old employer. The board parks them by itself. List yours in `meta.past_employers`.
+- **I worked there** is a light blue label for jobs at an old employer. The board parks them by itself. List yours in `meta.past_employers`.
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself. **Write to 3 People Today** picks three companies where a good job is open and you know someone. You copy a short message, add the name and send it yourself.
 - **Company facts** on each card: people, startup or public, money raised, and office days. They live in `data/facts.json` (`co`), each with its source. Office days read from the full ad go in `days`, by job id. `mode` on a job (Hybrid, Remote, On-site) comes only from the ad. If it is not known, the card says so.
 - Search with `mode:hybrid` or `startup:yes`.
