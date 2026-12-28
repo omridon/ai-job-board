@@ -34,7 +34,7 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 | Top bar | What is inside |
 |---|---|
 | **Home** | Three questions: Where do we stand? Are we OK? Where are we going? Plus one line to close the loop. |
-| **Dashboard** | One screen: what was sent, a line of CVs sent per day, week or month with its average (weeks run Sunday to Saturday, Israel time), the funnel with a "did not pass" column, what happened to each CV, where you did not pass, and 5 things to do now. Filter by period and role. The rest is folded. |
+| **Dashboard** | One screen: what was sent, a line of CVs sent per day, week or month with its average (weeks run Sunday to Saturday, Israel time), the share that got an answer next to the share that got none, the funnel with a "did not pass" column, where you did not pass, and 5 things to do now. Filter by period and role. The rest is folded. |
 | **Jobs** | To Send, Commute Map, Do I Know Someone?, Company, All Jobs |
 | **In Progress** | Conveyor Belt, Ghosts |
 | **Playbook** | What to do at each step, My Files, Profile, LinkedIn, My Websites, Glossary |
