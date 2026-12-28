@@ -1061,7 +1061,7 @@ function renderTable(rows){
 
 /* ---------- SCREENING ---------- */
 const roleType=j=>{const t=String(j.title||"");if(/not named|not stated|not recorded/i.test(t))return "Role not named";if(/\b(head|vp|director|manager)\b/i.test(t))return "Head or manager";if(/\b(lead|leader)\b/i.test(t))return "Team lead";if(/\b(senior|sr|principal|staff)\b/i.test(t))return "Senior";return "Mid-level"};
-function stageClass(j){const s=String(j.timing&&j.timing.stage||"");if(/^Closed by you/i.test(s))return "own";if(/^Waiting/i.test(s))return "wait";if(/^Outcome not verified/i.test(s))return "unk";if(/^Closed:/i.test(s))return "roleclosed";if(/^Rejected at CV stage|automated assessment/i.test(s))return "cv";return "human"}
+function stageClass(j){if(j.answer_kind)return {cv_no:"cv",job_closed:"roleclosed",first_step:"human"}[j.answer_kind]||"unk";const s=String(j.timing&&j.timing.stage||"");if(j.status==="closed"&&j.closed_reason==="rejected_cv"&&/^(Waiting|Outcome not)/i.test(s))return "cv";if(/^Closed by you/i.test(s))return "own";if(/^Waiting/i.test(s))return "wait";if(/^Outcome not verified/i.test(s))return "unk";if(/^Closed:/i.test(s))return "roleclosed";if(/^Rejected at CV stage|automated assessment/i.test(s))return "cv";return "human"}
 function causeOf(j,repeat){const txt=(String(j.note||"")+" "+String(j.cause_note||"")+" "+String(j.timing.stage||"")).toLowerCase(),rt=roleType(j),s=score(j),d=j.timing.days;
   if(stageClass(j)==="roleclosed"||/position filled|role filled|position closed|no longer open|no longer available|recently filled/.test(txt))return ["Role closed or filled","The mail says the role closed or was filled. Not about your CV."];
   if(rt==="Team lead"||rt==="Head or manager")return ["Level: lead or manager must","Title asks to lead or manage. Managing analysts is not on your CV."];
@@ -1256,7 +1256,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pfam]");if
 let coQ=LS.get("jb2_coq")||"";
 const CO_ST=[[0,"Not sent","mute"],[1,"Sent - waiting","warn"],[2,"Stopped at CV screen","bad"],[3,"Reached HR / recruiter","ok"],[4,"Reached interview","ok"],[5,"Reached home test","ok"],[6,"Reached final HR","ok"],[7,"Got an offer","ok"]];
 function coTxt(j){const t=j.timing||{};return [t.stage,j.close_stage,j.closed_reason,j.cause_note,j.closed_note].filter(Boolean).join(" ").toLowerCase()}
-function coLevel(j){if(j.steps&&j.steps.length)return Math.max(...j.steps.filter(s=>s.r!=="next").map(s=>SLV[s.k]||1));const s=coTxt(j);
+function coLevel(j){if(j.steps&&j.steps.length)return Math.max(...j.steps.filter(s=>s.r!=="next").map(s=>SLV[s.k]||1));if(j.answer_kind==="cv_no")return 2;const s=coTxt(j);
   if(/home assign|home[ _-]?test/.test(s))return 5;
   if(/interview/.test(s)||j.status==="interviewing")return 4;
   if(/passed to a human|hr call|phone call|call invite|recruiter/.test(s))return 3;
@@ -1265,8 +1265,8 @@ function coLevel(j){if(j.steps&&j.steps.length)return Math.max(...j.steps.filter
   return 0}
 function coAdd(d,n){const t=Date.parse(d+"T12:00:00");return isNaN(t)?null:new Date(t+n*864e5).toISOString().slice(0,10)}
 function coApplied(j){if(j.applied)return String(j.applied).slice(0,10);const t=j.timing||{};if(t.answer&&t.days!=null)return coAdd(String(t.answer).slice(0,10),-Math.round(t.days));return null}
-function coAnswer(j){const t=j.timing||{};if(t.answer)return String(t.answer).slice(0,10);if(j.status==="closed"&&/reject/.test(coTxt(j))&&j.closed)return String(j.closed).slice(0,10);return null}
-function coSent(j){return !!(j.applied||["applied","interviewing"].includes(j.status)||(j.timing&&j.timing.stage&&!/^closed by you/i.test(j.timing.stage))||/rejected_cv/.test(j.closed_reason||""))}
+function coAnswer(j){if(j.answer_at)return String(j.answer_at).slice(0,10);const t=j.timing||{};if(t.answer)return String(t.answer).slice(0,10);if(j.status==="closed"&&/reject/.test(coTxt(j))&&j.closed)return String(j.closed).slice(0,10);return null}
+function coSent(j){return !j.dup_of&&!!(j.answer_kind||j.applied||["applied","interviewing"].includes(j.status)||(j.timing&&j.timing.stage&&!/^closed by you/i.test(j.timing.stage))||/rejected_cv/.test(j.closed_reason||""))}
 function coDays(a,b){if(!a||!b)return null;return Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/864e5)}
 function coAns(j){const t=j.timing||{};if(t.days!=null&&coAnswer(j))return Math.round(t.days*10)/10;return coDays(coApplied(j),coAnswer(j))}
 function coMatch(j,q){const n=s=>String(s||"").toLowerCase().replace(/[^a-z0-9֐-׿]/g,"");const k=n(q);return k.length>1&&(n(j.company).includes(k)||n(j.title).includes(k)||n(j.id).includes(k))}
@@ -1346,7 +1346,7 @@ if(!j.link)o.push(`<span class="gnone" title="Searched LinkedIn, the company car
 if(j.live_checked)o.push(`<small class="gchk">Checked ${esc(String(j.live_checked).slice(0,16))}</small>`);
 return o.join("")}
 function isGhost(j){return coSent(j)&&dOut(j)==="ghost"}
-function dOut0(j){const c=j.timing&&j.timing.stage?stageClass(j):null;
+function dOut0(j){const c=j.answer_kind||(j.timing&&j.timing.stage)?stageClass(j):null;
   if(c==="human")return "human";if(c==="cv")return "cv";if(c==="roleclosed")return "closed";if(c==="wait")return "wait";if(c==="unk"||c==="own")return "unk";
   if(j.status==="interviewing")return "human";const l=coLevel(j);if(l>=3)return "human";if(l===2)return "cv";if(j.status==="applied")return "wait";return "unk"}
 /* ANY ORDER (webinar tip, 24 Dec 2026): some companies start with a home test. got(j) = the steps this job had, in any order. */
