@@ -7,7 +7,7 @@ CREATE SCHEMA IF NOT EXISTS clean;
 CREATE SCHEMA IF NOT EXISTS edits;
 CREATE SCHEMA IF NOT EXISTS ops;
 
--- One spelling for a company name: "Harel Insurance Ltd. (client)" and "harel insurance" give the same key
+-- One spelling for a company name: "Brightmoor Insurance Ltd. (client)" and "brightmoor insurance" give the same key
 CREATE OR REPLACE MACRO co_key(s) AS
     regexp_replace(
       regexp_replace(

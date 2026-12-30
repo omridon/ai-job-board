@@ -90,7 +90,7 @@ def feed(board, roles, companies, headlines, today):
         elif old.get("id"):  # it was on the employer's page before, and now it is not
             if not old.get("gone"): gone.append((j["company"], j["title"])); old["gone"] = today
             j["dir"] = old
-    near = lambda a, b, m: a == b or (min(len(a), len(b)) >= m and (a.startswith(b) or b.startswith(a)))  # "Papaya" = "Papaya Gaming"
+    near = lambda a, b, m: a == b or (min(len(a), len(b)) >= m and (a.startswith(b) or b.startswith(a)))  # "Brightmoor" = "Brightmoor Labs"
     known = [(co(j["company"]), ti(j["title"])) for j in jobs]
     on_board = lambda r: any(near(co(r["company"]["name"]), c, 5) and near(ti(r["title"]), t, 12) for c, t in known)
     leads = [{"company": r["company"]["name"], "title": r["title"], "url": r["url"], "city": r["location"], "open": r["openDays"], "risk": r["ghostRisk"], "main": bool(FAMILY.search(r["title"]))}
