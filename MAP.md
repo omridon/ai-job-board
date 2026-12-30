@@ -4,11 +4,12 @@ Paste this in any chat before you talk about the board.
 
 ```
 BOARD MAP - AI Job Board
-Home, Dashboard, Map and 5 doors. Everything else opens inside a door. One name and one code per place. Use these words only.
+Home, Dashboard, Map, Org Chart and 5 doors. Everything else opens inside a door. One name and one code per place. Use these words only.
 
 H HOME - Where do we stand? Are we OK? Where are we going?
 D DASHBOARD - What do the numbers say?
 M MAP - Where is everything?
+O ORG CHART - Who does what?
 1 JOBS - Find it, check it, send it | the job is called: To send, or Parked
   1A To Send - Which job is worth it today?
   1B Commute Map - How long is the drive?
