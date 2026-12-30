@@ -1,4 +1,4 @@
-# 00 - Context interview
+# 00 - Context Interview
 
 Use this to run only the interview, or to run it again when your plans change. It is step 0 and step 1 of `START_HERE_prompt.md`. Attach your CV, then paste:
 

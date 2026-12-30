@@ -1,4 +1,4 @@
-# Prompt 3 - Board writer (one only, runs on a schedule)
+# Prompt 3 - Board Writer (One Only, Runs on a Schedule)
 
 Only this agent writes the board. It checks each lead live, scores it and adds the good ones. Use it with `skill/SKILL.md`.
 

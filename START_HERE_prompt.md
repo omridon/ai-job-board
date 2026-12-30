@@ -1,11 +1,11 @@
-# Build your own AI job board - start here
+# Build Your Own AI Job Board - Start Here
 
 You need two things: an AI assistant (Claude, ChatGPT or another) and your CV. No code. You can stop after any step and still have something that works. The first thing it does is get to know you.
 
 - See what you are building: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi (demo, made-up data)
 - All the code, prompts and templates: https://github.com/omridon/ai-job-board
 
-## What you have after each step
+## What You Have After Each Step
 
 | Step | You have |
 |---|---|
@@ -17,7 +17,7 @@ You need two things: an AI assistant (Claude, ChatGPT or another) and your CV. N
 | 6 | A daily log and follow-up dates |
 | 7 | A board that gets better every week from your answers |
 
-## The prompt
+## The Prompt
 
 Open a new chat. Attach your CV. Copy everything in the box and send it.
 
@@ -90,11 +90,11 @@ STEP 7 - Tune it with me
 If you can schedule tasks, suggest a simple schedule and help me set it up. If you cannot, give me a 10-minute daily checklist. Then, once a week, ask me 3 questions: Which job on the board was a bad match, and why? What did I not use? What is missing? Change my board plan from my answers, show me the change, and wait for my yes.
 ```
 
-## Why it starts with an interview
+## Why It Starts With an Interview
 
 My board fits me. Yours has to fit you. The AI does not know you yet, so first it reads your CV and asks about 10 short questions. Your answers decide the columns, the sources and what a good match means. Ten good minutes here save many later.
 
-## Which rules are general, and which are yours
+## Which Rules Are General, and Which Are Yours
 
 | Keep as they are (good for everyone) | Change to fit you |
 |---|---|
@@ -104,11 +104,11 @@ My board fits me. Yours has to fit you. The AI does not know you yet, so first i
 | One place for the truth: one board, one base CV | The word list: add the words your field uses |
 | Every score shows its arithmetic | Your old employers |
 
-## Moving to another AI
+## Moving to Another AI
 
 Paste "About me" and "My board plan" in the new chat, then write: "Read these. Tell me what you understood in 5 lines. Then continue from step 3."
 
-## If you get stuck, say this
+## If You Get Stuck, Say This
 
 - "Explain this step like I am five."
 - "Ask me better questions. You do not know me well enough yet."
@@ -117,7 +117,7 @@ Paste "About me" and "My board plan" in the new chat, then write: "Read these. T
 - "Show me the arithmetic for that score."
 - "Stop. Show me what I have so far."
 
-## Ideas to add later, one at a time
+## Ideas to Add Later, One at a Time
 
 Paste one line when you are ready:
 
@@ -130,7 +130,7 @@ Paste one line when you are ready:
 - "Learn from my choices: show which kinds of jobs answer me more often. Do not hide any job."
 - "Compare my LinkedIn headline and first lines with the titles in my jobs."
 
-## Want the full version?
+## Want the Full Version?
 
 Give your assistant `skill/SKILL.md` from the repo: all the rules in one file. If it can run Python, add `tools/`: a word check and a CV check that give the same answer every time. The four helper prompts are in `prompts/`, and the empty files are in `templates/`.
 

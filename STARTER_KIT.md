@@ -1,4 +1,4 @@
-# Starter kit
+# Starter Kit
 
 There is now one place to start: **[START_HERE_prompt.md](START_HERE_prompt.md)**
 

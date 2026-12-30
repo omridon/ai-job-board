@@ -3,13 +3,13 @@ name: ai-job-board-curator
 description: Keep a personal AI job board current: collect roles, check, score, close. Use for: update my job board, score this job, close ghosted roles. Not for: writing your CV.
 ---
 
-# AI job board curator
+# AI Job Board Curator
 
 One board holds every role you consider. Agents fill it. You decide and you apply.
 
 The demo board in this repo (`board/`) shows what the result looks like. Its data is made up.
 
-## Fill in your own values first
+## Fill in Your Own Values First
 No "About me" file or board plan yet? Run the interview first: `prompts/00_context_interview.md`. Do not build a board before it. The answers fill these values:
 - `<BOARD_FILE>`: the file or page that holds your board (one row per role). In this repo: `board/data/snapshot.json`.
 - `<LEAD_INBOX>`: the table where new leads wait before a check (a database or a sheet).
@@ -32,7 +32,7 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 8. Keep private data out of shared files: no pay, no offers, no health, no ID numbers, no passwords.
 9. A fact about you comes only from `<CV_FILE>` or `<FACTS_FILE>`. Notes from webinars, courses and prep are never facts about you.
 
-## Row fields
+## Row Fields
 - Company, title, link, status, fit score, CV match score, history label, CV label, age, applicants, source, sent date, close reason, last live check.
 - Steps (for a role in process): a list of steps, each with a name, a date and a result (done, now, next, stopped). Keep the real order. Some companies start with a home test.
 - History label: new company and new role, same company and new role, same company and same role, I worked there.
@@ -45,7 +45,7 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 - Status is one of: ready, applied, interviewing, parked, closed.
 - Close reason is one of: rejected after CV, rejected after interview, no answer, role filled, no longer accepting, company closed, not for me, duplicate, too old, I worked there before.
 
-## Steps for one run
+## Steps for One Run
 1. Read the clock in `<TIME_ZONE>`.
 2. Read `<BOARD_FILE>`. Build a key set of company plus title and every job ID.
 3. Collect new leads from `<SOURCES>`. Keep only titles in `<TITLE_FAMILY>`. Drop titles in `<AVOID_LIST>`.
@@ -55,9 +55,9 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 7. Open each lead's job page. If the page says it is closed, mark the lead closed.
 8. Is the company in `<OLD_EMPLOYERS>`? Set the label "I worked there" and park the role. Stop here for this role.
    If not, search your email for the company name. Set the history label:
-   - green, new company and new role: you never applied there.
-   - yellow, same company and new role: you applied there for another role.
-   - red, same company and same role: you applied or were rejected for this same role.
+   - Green, new company and new role: you never applied there.
+   - Yellow, same company and new role: you applied there for another role.
+   - Red, same company and same role: you applied or were rejected for this same role.
 9. Score the fit: musts you meet divided by all musts, times 100. Show the arithmetic.
    - 80 or more: GO.
    - 70 to 79: CONDITIONAL. Name the one fact to confirm.
@@ -77,7 +77,7 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 14. Save `<BOARD_FILE>`. Check that the row count is the old count plus the rows you added.
 15. Report: new ready roles, rows closed, errors, and what is not verified.
 
-## Ghosted roles
+## Ghosted Roles
 1. A role is a ghost when you sent it more than 14 days ago and got no answer.
 2. Look for the posting on the job site and on the company career page.
 3. Give it a close score from 0 to 100:
@@ -86,7 +86,7 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
    - 15: the posting is still live.
 4. A score of 80 or more means "safe to close". You press Close. The agent does not.
 
-## Tailored CV (one page, one job)
+## Tailored CV (One Page, One Job)
 1. Write in one sentence what the job wants to achieve. Quote the ad line.
 2. Pick the lines in `<CV_FILE>` and `<FACTS_FILE>` that prove it.
 3. Change a line in 4 ways only: move it, cut it, join two true lines, or use the ad's word for the same meaning.
@@ -95,18 +95,18 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 6. Remove stock phrases. Test: could 1,000 people write this line? If yes, say what you did and the number.
 7. The person reads the page out loud and says yes. Nothing is sent before that.
 
-## Funnel in any order
+## Funnel in Any Order
 1. First step = the first thing the company gave you: a call, an interview or a home test.
 2. Count each step on its own: how many roles had it.
 3. Compare each step after the first one with all first steps. Do not compare it with the step above.
 
-## Match and the learner (optional)
+## Match and the Learner (Optional)
 1. Match = 80% fit score + 20% soft skills that your CV shows. The 80 and 20 are a choice. Say so on the board.
 2. Count which kinds of jobs reached a person: title words, fit score 80 or more.
 3. Test the pattern on old answers before you use it. Keep it out of every score until it scores 65 of 100 or more, with at least 30 replies in the test.
 4. Never hide a job because of the learner.
 
-## Words page (optional)
+## Words Page (Optional)
 1. List the words that the ads repeat. Put words with the same meaning in one group.
 2. Write one plain line for each word, and one short example.
 3. Put each word in one group. Keep the groups closed until the person opens one.
@@ -116,12 +116,12 @@ No "About me" file or board plan yet? Run the interview first: `prompts/00_conte
 7. After each recruiter call, add the new words with the label HR and the month. Never add the name of the recruiter or the company.
 8. A word on this page is not a skill on the CV. Rule 9 still applies.
 
-## Health checks (each run)
+## Health Checks (Each Run)
 - Leads waiting in `<LEAD_INBOX>`, and the age of the oldest one.
 - Ready rows with no live check for 4 days or more.
 - Runs that failed, with the exact error.
 
-## Analytics (optional)
+## Analytics (Optional)
 - Build a SQL copy with `db/pipeline/run.py`. It makes three clean tables: jobs, companies, people.
 - Type notes only in the `edits` tables. A refresh keeps them.
 - Read `ops.checks` after each refresh.

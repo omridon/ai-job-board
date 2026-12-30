@@ -1,4 +1,4 @@
-# Prompt 5 - Tailored one-page CV (your own lines, not AI lines)
+# Prompt 5 - Tailored One-Page CV (Your Own Lines, Not AI Lines)
 
 Use it for one job you decided to apply to. Attach your base CV, your confirmed facts and the full ad.
 

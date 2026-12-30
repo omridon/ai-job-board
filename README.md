@@ -1,4 +1,4 @@
-# AI Job Board (demo)
+# AI Job Board (Demo)
 
 A personal job board that AI agents keep up to date, so a job seeker spends time on the best roles, not on searching.
 
@@ -8,7 +8,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 **Want your own? Start here: [START_HERE_prompt.md](START_HERE_prompt.md).** One prompt, one step at a time, no code.
 
-## How it works (one line per step)
+## How It Works (One Line per Step)
 
 1. **Collect** - scheduled AI tasks read job sites, company career pages (ATS feeds), email job alerts and WhatsApp groups 4 times a day.
 2. **Stage** - every new lead lands in one inbox table (a Notion database). Many writers, one reader.
@@ -16,7 +16,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 4. **Serve** - only that one task writes to the board: a single web page plus one JSON data file.
 5. **Analyze** - a small pipeline loads the board and your lists into DuckDB. You get three clean tables: jobs, companies, people.
 
-## Where things live
+## Where Things Live
 
 | Part | Where | Notes |
 |---|---|---|
@@ -27,7 +27,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 | Analytics DB | `db/` (DuckDB) | Jobs, companies and people. Built with `db/pipeline/run.py`. Demo sources, made-up names only. |
 | Job Search AI Kit | `kits/job-search-ai-kit/` | A full copy of Noa Gutman's kit: CV tailoring, interview prep, call debrief, outreach templates. |
 
-## What the board shows
+## What the Board Shows
 
 Home, Dashboard, 5 doors, then the Org Chart and the Map on the far right. Everything else opens only when you ask for it.
 
@@ -79,7 +79,7 @@ Home, Dashboard, 5 doors, then the Org Chart and the Map on the far right. Every
 
 The sample dates move with today, so the demo never looks old. The DuckDB file keeps the fixed dates.
 
-## Run the DuckDB part
+## Run the DuckDB Part
 
 Open `db/demo_job_board.duckdb` in DBeaver or DuckDB. Start with `db/pipeline/start_here.sql` (six queries).
 
@@ -108,7 +108,7 @@ How it works: raw (as it came) > clean (one name per company) > final tables > c
 
 Your real file holds names of people. Keep it on your computer, never in a public repo.
 
-## How the matchmaking works, and why it does not miss a word
+## How the Matchmaking Works, and Why It Does Not Miss a Word
 
 Ads use many words for one skill. `tools/word_families.json` holds the word families, in English and Hebrew.
 
@@ -135,7 +135,7 @@ python3 tools/test_tools.py
 - An AI may still read the ad and list the must-haves. Ask it for a quote from the ad next to each one.
 - Limits: the word list is a start, not a full dictionary. It was built on 13 real ads for data jobs. On 5 ads it had not seen, it read 30 of 34 lines and listed the other 4 for a person. Add the words of your field.
 
-## The three questions, silo architecture and evals
+## The Three Questions, Silo Architecture and Evals
 
 **Three questions for any dashboard or stakeholder:** Are we OK? Where are we going? Did we close the loop? On this board the stakeholder is the job seeker.
 
@@ -161,7 +161,7 @@ My answers go back to the board. That closes the loop.
 | Next, not built | Golden set: a few ads marked by hand, as the answer key |
 | Next, not built | A second AI as judge, after it agrees with those marks |
 
-## Build your own (no code needed)
+## Build Your Own (No Code Needed)
 
 1. Open [START_HERE_prompt.md](START_HERE_prompt.md).
 2. Copy the prompt into a new chat with your AI assistant and attach your CV.
@@ -170,18 +170,18 @@ My answers go back to the board. That closes the loop.
 
 Prefer files? Start from `templates/about_me.md` and `templates/empty_board.json`, and use the prompts in `prompts/` (`00_context_interview.md` runs only the interview, `05_tailor_cv.md` makes a one-page CV from your own lines).
 
-## The skill
+## The Skill
 
 `skill/SKILL.md` is the agent skill behind the board: rules, row fields, the steps of one run, ghost scoring and health checks. Fill in your own values at the top and give it to your AI assistant.
 
-## Also in this repo: Job Search AI Kit, by Noa Gutman
+## Also in This Repo: Job Search AI Kit, by Noa Gutman
 
 The board finds and tracks the roles. Noa's kit helps with the part after that: the CV, the first message, the interview and the debrief. It is copied here unchanged, with her MIT license.
 
 - Read it here: [kits/job-search-ai-kit](kits/job-search-ai-kit/README.md)
 - The original, always the newest: https://github.com/NoaHoffer/job-search-ai-kit
 
-## Rules the agents follow
+## Rules the Agents Follow
 
 - Read only on job sites. Agents never apply, message or connect. The person sends every CV.
 - A role is "ready" only after a live check in a browser in the same run.

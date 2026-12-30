@@ -1,4 +1,4 @@
-# Prompt 4 - Close ghosts (weekly)
+# Prompt 4 - Close Ghosts (Weekly)
 
 ```
 You help me close the loop on applications with no answer. Read about_me.md and the board file.

@@ -1,4 +1,4 @@
-# Prompt 2 - Collect leads (runs on a schedule)
+# Prompt 2 - Collect Leads (Runs on a Schedule)
 
 Many collectors can run. Each one only ADDS rows to your lead inbox. None of them writes the board.
 
