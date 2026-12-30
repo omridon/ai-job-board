@@ -49,7 +49,7 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 - **Click a job** and a side panel opens. It shows the CV match, the fit, the commute and who you know. Everything else is folded.
 - **Commute Map** puts one dot per open job on a real map. Move the slider to see only jobs up to 40 minutes away. Dots move apart, so none hides another. The numbers live in `data/facts.json`. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
 - **Playbook** has 8 steps, from the CV to the offer. Each step has one goal and 3 things to do. Tips and files open below.
-- **Map** draws the same tree as an org chart. Every place has one name and one code. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
+- **Map** shows who does what (the org chart of the person and the agents) and draws the board as a tree. Every place has one name and one code. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
 
 <details>
 <summary>More about the parts</summary>
@@ -132,6 +132,32 @@ python3 tools/test_tools.py
 - An AI may still read the ad and list the must-haves. Ask it for a quote from the ad next to each one.
 - Limits: the word list is a start, not a full dictionary. It was built on 13 real ads for data jobs. On 5 ads it had not seen, it read 30 of 34 lines and listed the other 4 for a person. Add the words of your field.
 
+## The three questions, silo architecture and evals
+
+**Three questions for any dashboard or stakeholder:** Are we OK? Where are we going? Did we close the loop? On this board the stakeholder is the job seeker.
+
+**Silo architecture:** each agent has one job and its own lane, they share one board, and the person decides. In data a "silo" is usually a bad word; here it only means clear lanes. The Map page shows the org chart.
+
+```
+Scouts (social posts, LinkedIn, WhatsApp, career pages)
+   -> Inbox (Notion): every new lead lands here
+   -> Curator checks: still open? seen before? applied before? do I fit?
+   -> Job Board: scored and ranked
+   -> Me: I press send
+My answers go back to the board. That closes the loop.
+```
+
+**Matchmaking with soft skills:** Match = 80% must-haves + 20% soft skills. Example: 0.8 x 86 + 0.2 x 83 = 85. An AI reads the full ad and tags up to 8 soft skills (communication, teamwork, ownership, care for detail, business sense, problem solving, leading people, fast pace). Without the full ad, Match is only the must-haves. The job panel also shows the soft words a simple finder saw in the saved ad text, such as "diligent". The finder is for display and does not change the score.
+
+**Evals (testing the AI):**
+
+| When | Check |
+|---|---|
+| Today | Rules in code: page still open, no duplicate, applied before, math shown |
+| Today | Real results: do high-score jobs answer more often? |
+| Next, not built | Golden set: a few ads marked by hand, as the answer key |
+| Next, not built | A second AI as judge, after it agrees with those marks |
+
 ## Build your own (no code needed)
 
 1. Open [START_HERE_prompt.md](START_HERE_prompt.md).
@@ -171,4 +197,4 @@ MIT. See [LICENSE](LICENSE). The sample data is made up and free to reuse. The k
 
 ## Status
 
-Demo version 2026-12-25. Built with Claude.
+Demo version 2026-12-30. Built with Claude.
