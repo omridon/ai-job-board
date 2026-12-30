@@ -29,7 +29,7 @@ Live demo: https://claude.ai/artifact/8Ff5aJhnxwaXrWozpN6CKi
 
 ## What the board shows
 
-Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens only when you ask for it.
+Home, Dashboard, 5 doors, then the Org Chart and the Map on the far right. Everything else opens only when you ask for it.
 
 | Top bar | What is inside |
 |---|---|
@@ -40,6 +40,7 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 | **Playbook** | What to do at each step, My Files, Profile, LinkedIn, My Websites, Glossary |
 | **Results** | Screening, Gap |
 | **Behind the Scenes** | Daily Log, Channels, Recruiters, Not Sent Yet, Rules |
+| **Org Chart** | The person and the agents, who does what, with lines from the top down. |
 | **Map** | The whole board as a tree. Tap a box to open it. |
 
 - **Tiles** look like a film app. Each door has one color and each page has one icon. On job tiles the picture tells the kind of job: a chart = analyst, a chess knight = lead or manager, a network = data scientist, a cube = data or BI engineer.
@@ -49,7 +50,8 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 - **Click a job** and a side panel opens. It shows the CV match, the fit, the commute and who you know. Everything else is folded.
 - **Commute Map** puts one dot per open job on a real map. Move the slider to see only jobs up to 40 minutes away. Dots move apart, so none hides another. The numbers live in `data/facts.json`. Set `meta.home` to the middle of your city if the board is public. The roads in `data/map.json` cover central Israel, © OpenStreetMap contributors, ODbL.
 - **Playbook** has 8 steps, from the CV to the offer. Each step has one goal and 3 things to do. Tips and files open below.
-- **Map** shows who does what (the org chart of the person and the agents) and draws the board as a tree. Every place has one name and one code. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
+- **Org Chart** shows who does what: the person, the agents and the second opinions.
+- **Map** draws the board as a tree. Every place has one name and one code. Paste [MAP.md](MAP.md) in your chat before you talk about the board.
 
 <details>
 <summary>More about the parts</summary>
@@ -60,9 +62,10 @@ Home, Dashboard, 5 doors, and the Map on the far right. Everything else opens on
 - **Do I Know Someone?** shows how many people you know at each company with an open job, and one tap opens your own LinkedIn connections there. Counts only, never names. It reads nothing from LinkedIn by itself. **Write to 3 People Today** picks three companies where a good job is open and you know someone. You copy a short message, add the name and send it yourself.
 - **Company facts** on each card: people, startup or public, money raised, and office days. They live in `data/facts.json` (`co`), each with its source. Office days read from the full ad go in `days`, by job id. `mode` on a job (Hybrid, Remote, On-site) comes only from the ad. If it is not known, the card says so.
 - Search with `mode:hybrid` or `startup:yes`.
+- **Channels** also has **Target Companies**: your own company lists, which ones have a job feed, open roles and analyst titles. The demo uses made-up companies and lists (`TCO` in the page).
 - **LinkedIn** compares the job ads, the CV and the profile.
 - **Gap** counts what the ads repeat and where the CV does not say it.
-- **My Files** (in the Playbook) keeps saved posts, websites and files, sorted by topic. It also has a database map (ERD): how the companies, jobs and people tables connect.
+- **My Files** (in the Playbook) keeps saved posts, websites and files, sorted by topic. One button shows only the CV bookmarks. It also has a database map (ERD): how the companies, jobs and people tables connect.
 - **My Websites** (in the Playbook) lists every page about you and what each one still needs, so all of them say the same thing.
 - **Search** sits next to the Map. Type a company, a title, a person, a file, a word from an ad or a glossary word, and jump straight to it. Paste a whole job ad to see if it is already on the board. Press / to start. To search inside full ads, put their words in `data/ad_words.json` as `{"job id": "words of the ad"}`.
 - **Glossary** (in the Playbook, and a button on Home) has 130 words from data job ads and from a meetup on AI agents (December 2026). Pick a group and its tiles open: Analytics, Data Governance, Data Engineering, Data Science, AI Engineering, or The Person They Want. Each tile shows the other names of the word. Tap it for the plain meaning, what it gets mixed up with, an example and a line to say out loud. Count the words in all open ads, or only in the ads you sent a CV to. The same words pop up inside each job. **Practice** runs on the same page, 10 words at a time: spot the word, tell it apart, say it out loud. Progress stays in your browser. If your board has a database, keep the paths `practice` and `mentor` readable by the owner only: `practice` saves your progress, and `mentor/tips` can hold your own private notes per word. In the demo, the counts are made up.
